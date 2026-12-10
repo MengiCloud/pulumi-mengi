@@ -96,8 +96,9 @@ mengi.Deployment("web",
 
 ## Development
 
-Needs Go 1.26, Node.js, Python 3.10 or later and the Pulumi CLI; the .NET
-SDK to build the C# package.
+Needs Go 1.26, Node.js, Python 3.10 or later with the tools in
+`scripts/python-tools.txt` (`pip install -r scripts/python-tools.txt`) and
+the Pulumi CLI; the .NET SDK to build the C# package.
 
 ```sh
 make generate      # provider/cmd/pulumi-resource-mengi/schema.json and sdk/ from the Terraform provider
