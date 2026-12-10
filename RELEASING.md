@@ -21,12 +21,15 @@ last release. Nobody picks the number.
    `sdk/vX.Y.Z`, from which Go programs get
    `github.com/MengiCloud/pulumi-mengi/sdk@vX.Y.Z`.
 
-A failed release is finished by rerunning its failed jobs: what is already
-tagged or published stays as it is. A release that finds another one
-finished while it waited fails before tagging: run it again. Pushing a
-`vX.Y.Z` tag on `main` by hand also releases, after the checks and approval,
-but only when it is the version the workflow computes; any other tag fails
-the run.
+A failed release is finished by rerunning its failed jobs, before any other
+release: the tags and the npm, PyPI and NuGet packages already published stay
+as they are, and the plugin archives on the GitHub release are uploaded
+again, rebuilt from the same commit. Once a later release is out, a failed
+one can no longer be finished, and its version stays on only the channels it
+reached. A release that finds another one finished while it waited fails
+before tagging: run it again. Pushing a `vX.Y.Z` tag on `main` by hand also
+releases, after the checks and approval, but only when it is the version the
+workflow computes; any other tag fails the run.
 
 ## Versions
 

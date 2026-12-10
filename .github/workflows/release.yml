@@ -288,6 +288,9 @@ jobs:
       - name: Check that no release came first
         run: |
           fail() { echo "::error::$1"; exit 1; }
+          if [ "$(git rev-parse -q --verify "refs/tags/sdk/$TAG^{commit}" || true)" = "$(git rev-parse HEAD)" ]; then
+            fail "$TAG is released already."
+          fi
           later=$(git tag --list 'sdk/v*' --no-merged HEAD | tr '\n' ' ')
           [ -z "$later" ] || fail "${later}released from a later commit: release main again."
           now=$(scripts/next-version.sh 2> /dev/null) || fail "scripts/next-version.sh failed."
