@@ -12,7 +12,8 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/common/apitype"
 )
 
-// The cluster programs make a Hetzner cluster in nbg1, which the stack
+// The cluster programs make a Hetzner cluster, in nbg1 unless the
+// configuration names another region, which the stack
 // offers offline with Kubernetes 1.35, 1.36 and 1.37. The fake worker
 // provisions a cluster named tfacc-* in some seconds and applies a change
 // as soon; a name containing -fail fails to provision and -lost never
@@ -27,12 +28,12 @@ var clusterLanguages = []language{
 }
 
 // clusterConfig is the configuration the cluster programs read besides
-// the cluster's name and organization: kubernetesMinor, serverType,
-// minNodes, maxNodes, maintenanceWeekday and updateTimeout. A key it lacks
+// the cluster's name and organization: region, kubernetesMinor,
+// serverType, minNodes, maxNodes, maintenanceWeekday and updateTimeout. A key it lacks
 // is left out of the stack's configuration.
 type clusterConfig map[string]string
 
-var clusterConfigKeys = []string{"kubernetesMinor", "serverType", "minNodes", "maxNodes", "maintenanceWeekday",
+var clusterConfigKeys = []string{"region", "kubernetesMinor", "serverType", "minNodes", "maxNodes", "maintenanceWeekday",
 	"updateTimeout"}
 
 // newClusterProgram is newProgram for a cluster program, with a cluster
@@ -187,6 +188,32 @@ func TestAccClusterFailedChange(t *testing.T) {
 	}
 }
 
+// TestAccClusterReplace changes the region, which replaces the cluster: the
+// old one must go first, as the new one takes its name.
+func TestAccClusterReplace(t *testing.T) {
+	for _, lang := range clusterLanguages {
+		t.Run(lang.name, func(t *testing.T) {
+			t.Parallel()
+			p, name := newClusterProgram(t, lang, "")
+			config := clusterConfig{"minNodes": "1", "maxNodes": "3"}
+			p.setCluster(t, config)
+			oldID := outputString(t, p.Up(t).Outputs, "clusterId")
+
+			config["region"] = "fsn1"
+			p.setCluster(t, config)
+			newID := outputString(t, p.Up(t).Outputs, "clusterId")
+			if newID == oldID {
+				t.Fatalf("cluster %s kept its ID %s; want it replaced", name, oldID)
+			}
+			if _, status := clusterStatus(t, oldID); status != http.StatusNotFound {
+				t.Errorf("the replaced cluster %s: HTTP %d, want 404", oldID, status)
+			}
+			wantCluster(t, newID, config)
+			p.Preview(t, optpreview.Refresh(), optpreview.ExpectNoChanges())
+		})
+	}
+}
+
 // TestAccClusterLostChange has the fake worker never apply a change: the up
 // must fail when the update timeout the program sets runs out, and the
 // next preview still show the change.
@@ -223,6 +250,7 @@ type apiCluster struct {
 	ID                 string  `json:"id"`
 	Name               string  `json:"name"`
 	Status             string  `json:"status"`
+	Region             string  `json:"region"`
 	KubernetesMinor    *string `json:"kubernetes_minor"`
 	ServerType         *string `json:"server_type"`
 	MinNodes           *int    `json:"min_nodes"`
@@ -276,6 +304,7 @@ func wantCluster(t *testing.T, id string, config clusterConfig) {
 		return strconv.Itoa(*n)
 	}
 	held := map[string]string{
+		"region":             c.Region,
 		"kubernetesMinor":    str(c.KubernetesMinor),
 		"serverType":         str(c.ServerType),
 		"minNodes":           num(c.MinNodes),

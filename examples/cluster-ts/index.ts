@@ -11,7 +11,7 @@ const cluster = new mengi.Cluster("cluster", {
     name: config.require("clusterName"),
     organizationId: config.require("organizationId"),
     cloudProvider: "hetzner",
-    region: "nbg1",
+    region: config.get("region") ?? "nbg1",
     kubernetesMinor: config.get("kubernetesMinor"),
     serverType: config.get("serverType"),
     autoscalingEnabled: true,
