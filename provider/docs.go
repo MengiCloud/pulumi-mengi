@@ -59,11 +59,25 @@ var pulumiWording = []struct{ from, to string }{
 	},
 	// mengi_deployment, resource and data source
 	{"such as `mengi_secret.example.key`.", "such as the `key` of a secret."},
-	// The example converter has no tostring: an interpolation says the same.
+	// The bridge drops the state of a create that fails, so a deployment
+	// whose delete failed too is no longer in the stack.
 	{
-		"tostring(data.mengi_database.main.connection_port)",
-		`"${data.mengi_database.main.connection_port}"`,
+		"A create that fails deletes what it created and reports the reason.",
+		"A create that fails deletes what it created and reports the reason. If that delete fails too, the " +
+			"error says so and the stack keeps nothing of the deployment: find it in Mengi Cloud and import or " +
+			"delete it before running `pulumi up` again.",
 	},
+	// The example reads var.db_password without declaring it, which the
+	// converted examples then use undeclared.
+	{
+		"data \"mengi_cluster\" \"prod\" {\n  name = \"prod-eu\"\n}\n\nresource \"mengi_secret\" \"db_password\" {",
+		"variable \"db_password\" {\n  type      = string\n  sensitive = true\n}\n\n" +
+			"data \"mengi_cluster\" \"prod\" {\n  name = \"prod-eu\"\n}\n\nresource \"mengi_secret\" \"db_password\" {",
+	},
+	// mengi_database: the example converter has no tostring, and turns an
+	// interpolation into a number or, in C#, into a string of the output
+	// object rather than its value.
+	{"    { name = \"DB_PORT\", value = tostring(data.mengi_database.main.connection_port) },\n", ""},
 }
 
 func pulumiWordingEdit() tfbridge.DocsEdit {

@@ -20,7 +20,7 @@ namespace Pulumi.Mengi.Outputs
         /// <summary>
         /// What the volume is for, as a note.
         /// </summary>
-        public readonly string Purpose;
+        public readonly string? Purpose;
         /// <summary>
         /// Size in GB. Defaults to 10. Clusters on Hetzner and GCP need at least 10, which the API checks when it is applied.
         /// </summary>
@@ -30,7 +30,7 @@ namespace Pulumi.Mengi.Outputs
         private GetDeploymentVolumeResult(
             string path,
 
-            string purpose,
+            string? purpose,
 
             int sizeGb)
         {

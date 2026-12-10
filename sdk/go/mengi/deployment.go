@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// An application deployed to a Mengi Cloud cluster, from a container image or a Helm chart. Create and update wait until the deployment runs. A create that fails deletes what it created and reports the reason. Changing `clusterId`, `deploymentType`, `helmRepoUrl` or `helmChartName` replaces the deployment.
+// An application deployed to a Mengi Cloud cluster, from a container image or a Helm chart. Create and update wait until the deployment runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of the deployment: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `clusterId`, `deploymentType`, `helmRepoUrl` or `helmChartName` replaces the deployment.
 //
 // ## Example Usage
 //
@@ -23,21 +23,24 @@ import (
 //
 //	"github.com/MengiCloud/pulumi-mengi/sdk/go/mengi"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
+//			cfg := config.New(ctx, "")
+//			dbPassword := cfg.Require("dbPassword")
 //			prod, err := mengi.GetCluster(ctx, &mengi.GetClusterArgs{
 //				Name: pulumi.StringRef("prod-eu"),
 //			}, nil)
 //			if err != nil {
 //				return err
 //			}
-//			dbPassword, err := mengi.NewSecret(ctx, "db_password", &mengi.SecretArgs{
+//			dbPasswordSecret, err := mengi.NewSecret(ctx, "db_password", &mengi.SecretArgs{
 //				Name:           pulumi.String("DB_PASSWORD"),
 //				OrganizationId: pulumi.String(prod.OrganizationId),
-//				Value:          pulumi.Any(dbPasswordConfig),
+//				Value:          pulumi.String(dbPassword),
 //			})
 //			if err != nil {
 //				return err
@@ -55,7 +58,7 @@ import (
 //					},
 //					&mengi.DeploymentEnvironmentVariableArgs{
 //						Name:      pulumi.String("DB_PASSWORD"),
-//						SecretRef: dbPassword.Key,
+//						SecretRef: dbPasswordSecret.Key,
 //					},
 //				},
 //				Volumes: mengi.DeploymentVolumeArray{

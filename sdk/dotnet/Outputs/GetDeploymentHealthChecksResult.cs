@@ -16,23 +16,23 @@ namespace Pulumi.Mengi.Outputs
         /// <summary>
         /// Restarts the container while it fails.
         /// </summary>
-        public readonly Outputs.GetDeploymentHealthChecksLivenessResult Liveness;
+        public readonly Outputs.GetDeploymentHealthChecksLivenessResult? Liveness;
         /// <summary>
         /// Takes the container out of service while it fails.
         /// </summary>
-        public readonly Outputs.GetDeploymentHealthChecksReadinessResult Readiness;
+        public readonly Outputs.GetDeploymentHealthChecksReadinessResult? Readiness;
         /// <summary>
         /// Holds off the other checks until it succeeds once, for apps that start slowly: `FailureThreshold` times `PeriodSeconds` is the longest start-up time.
         /// </summary>
-        public readonly Outputs.GetDeploymentHealthChecksStartupResult Startup;
+        public readonly Outputs.GetDeploymentHealthChecksStartupResult? Startup;
 
         [OutputConstructor]
         private GetDeploymentHealthChecksResult(
-            Outputs.GetDeploymentHealthChecksLivenessResult liveness,
+            Outputs.GetDeploymentHealthChecksLivenessResult? liveness,
 
-            Outputs.GetDeploymentHealthChecksReadinessResult readiness,
+            Outputs.GetDeploymentHealthChecksReadinessResult? readiness,
 
-            Outputs.GetDeploymentHealthChecksStartupResult startup)
+            Outputs.GetDeploymentHealthChecksStartupResult? startup)
         {
             Liveness = liveness;
             Readiness = readiness;

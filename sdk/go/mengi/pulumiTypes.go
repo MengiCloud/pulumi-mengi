@@ -1463,11 +1463,11 @@ func (o DeploymentVolumeArrayOutput) Index(i pulumi.IntInput) DeploymentVolumeOu
 
 type GetDeploymentAdditionalPort struct {
 	// Port name: 1 to 15 lower-case letters, digits or `-`, with at least one letter, not starting or ending with `-`, and not `http`. Unset means `port-<port>`.
-	Name string `pulumi:"name"`
+	Name *string `pulumi:"name"`
 	// Container port.
 	Port int `pulumi:"port"`
 	// `TCP` or `UDP`. Unset means TCP.
-	Protocol string `pulumi:"protocol"`
+	Protocol *string `pulumi:"protocol"`
 }
 
 // GetDeploymentAdditionalPortInput is an input type that accepts GetDeploymentAdditionalPortArgs and GetDeploymentAdditionalPortOutput values.
@@ -1483,11 +1483,11 @@ type GetDeploymentAdditionalPortInput interface {
 
 type GetDeploymentAdditionalPortArgs struct {
 	// Port name: 1 to 15 lower-case letters, digits or `-`, with at least one letter, not starting or ending with `-`, and not `http`. Unset means `port-<port>`.
-	Name pulumi.StringInput `pulumi:"name"`
+	Name pulumi.StringPtrInput `pulumi:"name"`
 	// Container port.
 	Port pulumi.IntInput `pulumi:"port"`
 	// `TCP` or `UDP`. Unset means TCP.
-	Protocol pulumi.StringInput `pulumi:"protocol"`
+	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
 }
 
 func (GetDeploymentAdditionalPortArgs) ElementType() reflect.Type {
@@ -1542,8 +1542,8 @@ func (o GetDeploymentAdditionalPortOutput) ToGetDeploymentAdditionalPortOutputWi
 }
 
 // Port name: 1 to 15 lower-case letters, digits or `-`, with at least one letter, not starting or ending with `-`, and not `http`. Unset means `port-<port>`.
-func (o GetDeploymentAdditionalPortOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDeploymentAdditionalPort) string { return v.Name }).(pulumi.StringOutput)
+func (o GetDeploymentAdditionalPortOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetDeploymentAdditionalPort) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
 // Container port.
@@ -1552,8 +1552,8 @@ func (o GetDeploymentAdditionalPortOutput) Port() pulumi.IntOutput {
 }
 
 // `TCP` or `UDP`. Unset means TCP.
-func (o GetDeploymentAdditionalPortOutput) Protocol() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDeploymentAdditionalPort) string { return v.Protocol }).(pulumi.StringOutput)
+func (o GetDeploymentAdditionalPortOutput) Protocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetDeploymentAdditionalPort) *string { return v.Protocol }).(pulumi.StringPtrOutput)
 }
 
 type GetDeploymentAdditionalPortArrayOutput struct{ *pulumi.OutputState }
@@ -1617,6 +1617,47 @@ func (i GetDeploymentBackupsArgs) ToGetDeploymentBackupsOutputWithContext(ctx co
 	return pulumi.ToOutputWithContext(ctx, i).(GetDeploymentBackupsOutput)
 }
 
+func (i GetDeploymentBackupsArgs) ToGetDeploymentBackupsPtrOutput() GetDeploymentBackupsPtrOutput {
+	return i.ToGetDeploymentBackupsPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeploymentBackupsArgs) ToGetDeploymentBackupsPtrOutputWithContext(ctx context.Context) GetDeploymentBackupsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeploymentBackupsOutput).ToGetDeploymentBackupsPtrOutputWithContext(ctx)
+}
+
+// GetDeploymentBackupsPtrInput is an input type that accepts GetDeploymentBackupsArgs, GetDeploymentBackupsPtr and GetDeploymentBackupsPtrOutput values.
+// You can construct a concrete instance of `GetDeploymentBackupsPtrInput` via:
+//
+//	        GetDeploymentBackupsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeploymentBackupsPtrInput interface {
+	pulumi.Input
+
+	ToGetDeploymentBackupsPtrOutput() GetDeploymentBackupsPtrOutput
+	ToGetDeploymentBackupsPtrOutputWithContext(context.Context) GetDeploymentBackupsPtrOutput
+}
+
+type getDeploymentBackupsPtrType GetDeploymentBackupsArgs
+
+func GetDeploymentBackupsPtr(v *GetDeploymentBackupsArgs) GetDeploymentBackupsPtrInput {
+	return (*getDeploymentBackupsPtrType)(v)
+}
+
+func (*getDeploymentBackupsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeploymentBackups)(nil)).Elem()
+}
+
+func (i *getDeploymentBackupsPtrType) ToGetDeploymentBackupsPtrOutput() GetDeploymentBackupsPtrOutput {
+	return i.ToGetDeploymentBackupsPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeploymentBackupsPtrType) ToGetDeploymentBackupsPtrOutputWithContext(ctx context.Context) GetDeploymentBackupsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeploymentBackupsPtrOutput)
+}
+
 type GetDeploymentBackupsOutput struct{ *pulumi.OutputState }
 
 func (GetDeploymentBackupsOutput) ElementType() reflect.Type {
@@ -1629,6 +1670,16 @@ func (o GetDeploymentBackupsOutput) ToGetDeploymentBackupsOutput() GetDeployment
 
 func (o GetDeploymentBackupsOutput) ToGetDeploymentBackupsOutputWithContext(ctx context.Context) GetDeploymentBackupsOutput {
 	return o
+}
+
+func (o GetDeploymentBackupsOutput) ToGetDeploymentBackupsPtrOutput() GetDeploymentBackupsPtrOutput {
+	return o.ToGetDeploymentBackupsPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeploymentBackupsOutput) ToGetDeploymentBackupsPtrOutputWithContext(ctx context.Context) GetDeploymentBackupsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeploymentBackups) *GetDeploymentBackups {
+		return &v
+	}).(GetDeploymentBackupsPtrOutput)
 }
 
 // Whether backups run. Defaults to false.
@@ -1646,13 +1697,67 @@ func (o GetDeploymentBackupsOutput) Schedule() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeploymentBackups) string { return v.Schedule }).(pulumi.StringOutput)
 }
 
+type GetDeploymentBackupsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeploymentBackupsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeploymentBackups)(nil)).Elem()
+}
+
+func (o GetDeploymentBackupsPtrOutput) ToGetDeploymentBackupsPtrOutput() GetDeploymentBackupsPtrOutput {
+	return o
+}
+
+func (o GetDeploymentBackupsPtrOutput) ToGetDeploymentBackupsPtrOutputWithContext(ctx context.Context) GetDeploymentBackupsPtrOutput {
+	return o
+}
+
+func (o GetDeploymentBackupsPtrOutput) Elem() GetDeploymentBackupsOutput {
+	return o.ApplyT(func(v *GetDeploymentBackups) GetDeploymentBackups {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeploymentBackups
+		return ret
+	}).(GetDeploymentBackupsOutput)
+}
+
+// Whether backups run. Defaults to false.
+func (o GetDeploymentBackupsPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentBackups) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Days a backup is kept, 1 to 90. Defaults to 7.
+func (o GetDeploymentBackupsPtrOutput) RetentionDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentBackups) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.RetentionDays
+	}).(pulumi.IntPtrOutput)
+}
+
+// `hourly`, `daily` or `weekly`. Defaults to `daily`.
+func (o GetDeploymentBackupsPtrOutput) Schedule() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentBackups) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Schedule
+	}).(pulumi.StringPtrOutput)
+}
+
 type GetDeploymentEnvironmentVariable struct {
 	// Environment variable name: letters, digits, `_`, `-` and `.` only.
 	Name string `pulumi:"name"`
 	// Key of a stored secret to read the value from, such as the `key` of a secret.
-	SecretRef string `pulumi:"secretRef"`
+	SecretRef *string `pulumi:"secretRef"`
 	// Plain value. Exactly one of `value` and `secretRef` must be set.
-	Value string `pulumi:"value"`
+	Value *string `pulumi:"value"`
 }
 
 // GetDeploymentEnvironmentVariableInput is an input type that accepts GetDeploymentEnvironmentVariableArgs and GetDeploymentEnvironmentVariableOutput values.
@@ -1670,9 +1775,9 @@ type GetDeploymentEnvironmentVariableArgs struct {
 	// Environment variable name: letters, digits, `_`, `-` and `.` only.
 	Name pulumi.StringInput `pulumi:"name"`
 	// Key of a stored secret to read the value from, such as the `key` of a secret.
-	SecretRef pulumi.StringInput `pulumi:"secretRef"`
+	SecretRef pulumi.StringPtrInput `pulumi:"secretRef"`
 	// Plain value. Exactly one of `value` and `secretRef` must be set.
-	Value pulumi.StringInput `pulumi:"value"`
+	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
 func (GetDeploymentEnvironmentVariableArgs) ElementType() reflect.Type {
@@ -1732,13 +1837,13 @@ func (o GetDeploymentEnvironmentVariableOutput) Name() pulumi.StringOutput {
 }
 
 // Key of a stored secret to read the value from, such as the `key` of a secret.
-func (o GetDeploymentEnvironmentVariableOutput) SecretRef() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDeploymentEnvironmentVariable) string { return v.SecretRef }).(pulumi.StringOutput)
+func (o GetDeploymentEnvironmentVariableOutput) SecretRef() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetDeploymentEnvironmentVariable) *string { return v.SecretRef }).(pulumi.StringPtrOutput)
 }
 
 // Plain value. Exactly one of `value` and `secretRef` must be set.
-func (o GetDeploymentEnvironmentVariableOutput) Value() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDeploymentEnvironmentVariable) string { return v.Value }).(pulumi.StringOutput)
+func (o GetDeploymentEnvironmentVariableOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetDeploymentEnvironmentVariable) *string { return v.Value }).(pulumi.StringPtrOutput)
 }
 
 type GetDeploymentEnvironmentVariableArrayOutput struct{ *pulumi.OutputState }
@@ -1763,11 +1868,11 @@ func (o GetDeploymentEnvironmentVariableArrayOutput) Index(i pulumi.IntInput) Ge
 
 type GetDeploymentHealthChecks struct {
 	// Restarts the container while it fails.
-	Liveness GetDeploymentHealthChecksLiveness `pulumi:"liveness"`
+	Liveness *GetDeploymentHealthChecksLiveness `pulumi:"liveness"`
 	// Takes the container out of service while it fails.
-	Readiness GetDeploymentHealthChecksReadiness `pulumi:"readiness"`
+	Readiness *GetDeploymentHealthChecksReadiness `pulumi:"readiness"`
 	// Holds off the other checks until it succeeds once, for apps that start slowly: `failureThreshold` times `periodSeconds` is the longest start-up time.
-	Startup GetDeploymentHealthChecksStartup `pulumi:"startup"`
+	Startup *GetDeploymentHealthChecksStartup `pulumi:"startup"`
 }
 
 // GetDeploymentHealthChecksInput is an input type that accepts GetDeploymentHealthChecksArgs and GetDeploymentHealthChecksOutput values.
@@ -1783,11 +1888,11 @@ type GetDeploymentHealthChecksInput interface {
 
 type GetDeploymentHealthChecksArgs struct {
 	// Restarts the container while it fails.
-	Liveness GetDeploymentHealthChecksLivenessInput `pulumi:"liveness"`
+	Liveness GetDeploymentHealthChecksLivenessPtrInput `pulumi:"liveness"`
 	// Takes the container out of service while it fails.
-	Readiness GetDeploymentHealthChecksReadinessInput `pulumi:"readiness"`
+	Readiness GetDeploymentHealthChecksReadinessPtrInput `pulumi:"readiness"`
 	// Holds off the other checks until it succeeds once, for apps that start slowly: `failureThreshold` times `periodSeconds` is the longest start-up time.
-	Startup GetDeploymentHealthChecksStartupInput `pulumi:"startup"`
+	Startup GetDeploymentHealthChecksStartupPtrInput `pulumi:"startup"`
 }
 
 func (GetDeploymentHealthChecksArgs) ElementType() reflect.Type {
@@ -1800,6 +1905,47 @@ func (i GetDeploymentHealthChecksArgs) ToGetDeploymentHealthChecksOutput() GetDe
 
 func (i GetDeploymentHealthChecksArgs) ToGetDeploymentHealthChecksOutputWithContext(ctx context.Context) GetDeploymentHealthChecksOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetDeploymentHealthChecksOutput)
+}
+
+func (i GetDeploymentHealthChecksArgs) ToGetDeploymentHealthChecksPtrOutput() GetDeploymentHealthChecksPtrOutput {
+	return i.ToGetDeploymentHealthChecksPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeploymentHealthChecksArgs) ToGetDeploymentHealthChecksPtrOutputWithContext(ctx context.Context) GetDeploymentHealthChecksPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeploymentHealthChecksOutput).ToGetDeploymentHealthChecksPtrOutputWithContext(ctx)
+}
+
+// GetDeploymentHealthChecksPtrInput is an input type that accepts GetDeploymentHealthChecksArgs, GetDeploymentHealthChecksPtr and GetDeploymentHealthChecksPtrOutput values.
+// You can construct a concrete instance of `GetDeploymentHealthChecksPtrInput` via:
+//
+//	        GetDeploymentHealthChecksArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeploymentHealthChecksPtrInput interface {
+	pulumi.Input
+
+	ToGetDeploymentHealthChecksPtrOutput() GetDeploymentHealthChecksPtrOutput
+	ToGetDeploymentHealthChecksPtrOutputWithContext(context.Context) GetDeploymentHealthChecksPtrOutput
+}
+
+type getDeploymentHealthChecksPtrType GetDeploymentHealthChecksArgs
+
+func GetDeploymentHealthChecksPtr(v *GetDeploymentHealthChecksArgs) GetDeploymentHealthChecksPtrInput {
+	return (*getDeploymentHealthChecksPtrType)(v)
+}
+
+func (*getDeploymentHealthChecksPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeploymentHealthChecks)(nil)).Elem()
+}
+
+func (i *getDeploymentHealthChecksPtrType) ToGetDeploymentHealthChecksPtrOutput() GetDeploymentHealthChecksPtrOutput {
+	return i.ToGetDeploymentHealthChecksPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeploymentHealthChecksPtrType) ToGetDeploymentHealthChecksPtrOutputWithContext(ctx context.Context) GetDeploymentHealthChecksPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeploymentHealthChecksPtrOutput)
 }
 
 type GetDeploymentHealthChecksOutput struct{ *pulumi.OutputState }
@@ -1816,36 +1962,100 @@ func (o GetDeploymentHealthChecksOutput) ToGetDeploymentHealthChecksOutputWithCo
 	return o
 }
 
+func (o GetDeploymentHealthChecksOutput) ToGetDeploymentHealthChecksPtrOutput() GetDeploymentHealthChecksPtrOutput {
+	return o.ToGetDeploymentHealthChecksPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeploymentHealthChecksOutput) ToGetDeploymentHealthChecksPtrOutputWithContext(ctx context.Context) GetDeploymentHealthChecksPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeploymentHealthChecks) *GetDeploymentHealthChecks {
+		return &v
+	}).(GetDeploymentHealthChecksPtrOutput)
+}
+
 // Restarts the container while it fails.
-func (o GetDeploymentHealthChecksOutput) Liveness() GetDeploymentHealthChecksLivenessOutput {
-	return o.ApplyT(func(v GetDeploymentHealthChecks) GetDeploymentHealthChecksLiveness { return v.Liveness }).(GetDeploymentHealthChecksLivenessOutput)
+func (o GetDeploymentHealthChecksOutput) Liveness() GetDeploymentHealthChecksLivenessPtrOutput {
+	return o.ApplyT(func(v GetDeploymentHealthChecks) *GetDeploymentHealthChecksLiveness { return v.Liveness }).(GetDeploymentHealthChecksLivenessPtrOutput)
 }
 
 // Takes the container out of service while it fails.
-func (o GetDeploymentHealthChecksOutput) Readiness() GetDeploymentHealthChecksReadinessOutput {
-	return o.ApplyT(func(v GetDeploymentHealthChecks) GetDeploymentHealthChecksReadiness { return v.Readiness }).(GetDeploymentHealthChecksReadinessOutput)
+func (o GetDeploymentHealthChecksOutput) Readiness() GetDeploymentHealthChecksReadinessPtrOutput {
+	return o.ApplyT(func(v GetDeploymentHealthChecks) *GetDeploymentHealthChecksReadiness { return v.Readiness }).(GetDeploymentHealthChecksReadinessPtrOutput)
 }
 
 // Holds off the other checks until it succeeds once, for apps that start slowly: `failureThreshold` times `periodSeconds` is the longest start-up time.
-func (o GetDeploymentHealthChecksOutput) Startup() GetDeploymentHealthChecksStartupOutput {
-	return o.ApplyT(func(v GetDeploymentHealthChecks) GetDeploymentHealthChecksStartup { return v.Startup }).(GetDeploymentHealthChecksStartupOutput)
+func (o GetDeploymentHealthChecksOutput) Startup() GetDeploymentHealthChecksStartupPtrOutput {
+	return o.ApplyT(func(v GetDeploymentHealthChecks) *GetDeploymentHealthChecksStartup { return v.Startup }).(GetDeploymentHealthChecksStartupPtrOutput)
+}
+
+type GetDeploymentHealthChecksPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeploymentHealthChecksPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeploymentHealthChecks)(nil)).Elem()
+}
+
+func (o GetDeploymentHealthChecksPtrOutput) ToGetDeploymentHealthChecksPtrOutput() GetDeploymentHealthChecksPtrOutput {
+	return o
+}
+
+func (o GetDeploymentHealthChecksPtrOutput) ToGetDeploymentHealthChecksPtrOutputWithContext(ctx context.Context) GetDeploymentHealthChecksPtrOutput {
+	return o
+}
+
+func (o GetDeploymentHealthChecksPtrOutput) Elem() GetDeploymentHealthChecksOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecks) GetDeploymentHealthChecks {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeploymentHealthChecks
+		return ret
+	}).(GetDeploymentHealthChecksOutput)
+}
+
+// Restarts the container while it fails.
+func (o GetDeploymentHealthChecksPtrOutput) Liveness() GetDeploymentHealthChecksLivenessPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecks) *GetDeploymentHealthChecksLiveness {
+		if v == nil {
+			return nil
+		}
+		return v.Liveness
+	}).(GetDeploymentHealthChecksLivenessPtrOutput)
+}
+
+// Takes the container out of service while it fails.
+func (o GetDeploymentHealthChecksPtrOutput) Readiness() GetDeploymentHealthChecksReadinessPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecks) *GetDeploymentHealthChecksReadiness {
+		if v == nil {
+			return nil
+		}
+		return v.Readiness
+	}).(GetDeploymentHealthChecksReadinessPtrOutput)
+}
+
+// Holds off the other checks until it succeeds once, for apps that start slowly: `failureThreshold` times `periodSeconds` is the longest start-up time.
+func (o GetDeploymentHealthChecksPtrOutput) Startup() GetDeploymentHealthChecksStartupPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecks) *GetDeploymentHealthChecksStartup {
+		if v == nil {
+			return nil
+		}
+		return v.Startup
+	}).(GetDeploymentHealthChecksStartupPtrOutput)
 }
 
 type GetDeploymentHealthChecksLiveness struct {
 	// Whether the check runs. Defaults to true.
 	Enabled bool `pulumi:"enabled"`
 	// Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.
-	FailureThreshold int `pulumi:"failureThreshold"`
+	FailureThreshold *int `pulumi:"failureThreshold"`
 	// Seconds before the first check, 0 to 3600. Unset keeps the platform default.
-	InitialDelaySeconds int `pulumi:"initialDelaySeconds"`
+	InitialDelaySeconds *int `pulumi:"initialDelaySeconds"`
 	// Path an `http` check requests. Unset keeps the detected endpoint.
-	Path string `pulumi:"path"`
+	Path *string `pulumi:"path"`
 	// Seconds between checks, 1 to 3600. Unset keeps the platform default.
-	PeriodSeconds int `pulumi:"periodSeconds"`
+	PeriodSeconds *int `pulumi:"periodSeconds"`
 	// Seconds a check may take, 1 to 3600. Unset keeps the platform default.
-	TimeoutSeconds int `pulumi:"timeoutSeconds"`
+	TimeoutSeconds *int `pulumi:"timeoutSeconds"`
 	// `http` or `tcp`. Unset keeps the detected type.
-	Type string `pulumi:"type"`
+	Type *string `pulumi:"type"`
 }
 
 // GetDeploymentHealthChecksLivenessInput is an input type that accepts GetDeploymentHealthChecksLivenessArgs and GetDeploymentHealthChecksLivenessOutput values.
@@ -1863,17 +2073,17 @@ type GetDeploymentHealthChecksLivenessArgs struct {
 	// Whether the check runs. Defaults to true.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 	// Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.
-	FailureThreshold pulumi.IntInput `pulumi:"failureThreshold"`
+	FailureThreshold pulumi.IntPtrInput `pulumi:"failureThreshold"`
 	// Seconds before the first check, 0 to 3600. Unset keeps the platform default.
-	InitialDelaySeconds pulumi.IntInput `pulumi:"initialDelaySeconds"`
+	InitialDelaySeconds pulumi.IntPtrInput `pulumi:"initialDelaySeconds"`
 	// Path an `http` check requests. Unset keeps the detected endpoint.
-	Path pulumi.StringInput `pulumi:"path"`
+	Path pulumi.StringPtrInput `pulumi:"path"`
 	// Seconds between checks, 1 to 3600. Unset keeps the platform default.
-	PeriodSeconds pulumi.IntInput `pulumi:"periodSeconds"`
+	PeriodSeconds pulumi.IntPtrInput `pulumi:"periodSeconds"`
 	// Seconds a check may take, 1 to 3600. Unset keeps the platform default.
-	TimeoutSeconds pulumi.IntInput `pulumi:"timeoutSeconds"`
+	TimeoutSeconds pulumi.IntPtrInput `pulumi:"timeoutSeconds"`
 	// `http` or `tcp`. Unset keeps the detected type.
-	Type pulumi.StringInput `pulumi:"type"`
+	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
 func (GetDeploymentHealthChecksLivenessArgs) ElementType() reflect.Type {
@@ -1886,6 +2096,47 @@ func (i GetDeploymentHealthChecksLivenessArgs) ToGetDeploymentHealthChecksLivene
 
 func (i GetDeploymentHealthChecksLivenessArgs) ToGetDeploymentHealthChecksLivenessOutputWithContext(ctx context.Context) GetDeploymentHealthChecksLivenessOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetDeploymentHealthChecksLivenessOutput)
+}
+
+func (i GetDeploymentHealthChecksLivenessArgs) ToGetDeploymentHealthChecksLivenessPtrOutput() GetDeploymentHealthChecksLivenessPtrOutput {
+	return i.ToGetDeploymentHealthChecksLivenessPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeploymentHealthChecksLivenessArgs) ToGetDeploymentHealthChecksLivenessPtrOutputWithContext(ctx context.Context) GetDeploymentHealthChecksLivenessPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeploymentHealthChecksLivenessOutput).ToGetDeploymentHealthChecksLivenessPtrOutputWithContext(ctx)
+}
+
+// GetDeploymentHealthChecksLivenessPtrInput is an input type that accepts GetDeploymentHealthChecksLivenessArgs, GetDeploymentHealthChecksLivenessPtr and GetDeploymentHealthChecksLivenessPtrOutput values.
+// You can construct a concrete instance of `GetDeploymentHealthChecksLivenessPtrInput` via:
+//
+//	        GetDeploymentHealthChecksLivenessArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeploymentHealthChecksLivenessPtrInput interface {
+	pulumi.Input
+
+	ToGetDeploymentHealthChecksLivenessPtrOutput() GetDeploymentHealthChecksLivenessPtrOutput
+	ToGetDeploymentHealthChecksLivenessPtrOutputWithContext(context.Context) GetDeploymentHealthChecksLivenessPtrOutput
+}
+
+type getDeploymentHealthChecksLivenessPtrType GetDeploymentHealthChecksLivenessArgs
+
+func GetDeploymentHealthChecksLivenessPtr(v *GetDeploymentHealthChecksLivenessArgs) GetDeploymentHealthChecksLivenessPtrInput {
+	return (*getDeploymentHealthChecksLivenessPtrType)(v)
+}
+
+func (*getDeploymentHealthChecksLivenessPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeploymentHealthChecksLiveness)(nil)).Elem()
+}
+
+func (i *getDeploymentHealthChecksLivenessPtrType) ToGetDeploymentHealthChecksLivenessPtrOutput() GetDeploymentHealthChecksLivenessPtrOutput {
+	return i.ToGetDeploymentHealthChecksLivenessPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeploymentHealthChecksLivenessPtrType) ToGetDeploymentHealthChecksLivenessPtrOutputWithContext(ctx context.Context) GetDeploymentHealthChecksLivenessPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeploymentHealthChecksLivenessPtrOutput)
 }
 
 type GetDeploymentHealthChecksLivenessOutput struct{ *pulumi.OutputState }
@@ -1902,56 +2153,160 @@ func (o GetDeploymentHealthChecksLivenessOutput) ToGetDeploymentHealthChecksLive
 	return o
 }
 
+func (o GetDeploymentHealthChecksLivenessOutput) ToGetDeploymentHealthChecksLivenessPtrOutput() GetDeploymentHealthChecksLivenessPtrOutput {
+	return o.ToGetDeploymentHealthChecksLivenessPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeploymentHealthChecksLivenessOutput) ToGetDeploymentHealthChecksLivenessPtrOutputWithContext(ctx context.Context) GetDeploymentHealthChecksLivenessPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeploymentHealthChecksLiveness) *GetDeploymentHealthChecksLiveness {
+		return &v
+	}).(GetDeploymentHealthChecksLivenessPtrOutput)
+}
+
 // Whether the check runs. Defaults to true.
 func (o GetDeploymentHealthChecksLivenessOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDeploymentHealthChecksLiveness) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
 // Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.
-func (o GetDeploymentHealthChecksLivenessOutput) FailureThreshold() pulumi.IntOutput {
-	return o.ApplyT(func(v GetDeploymentHealthChecksLiveness) int { return v.FailureThreshold }).(pulumi.IntOutput)
+func (o GetDeploymentHealthChecksLivenessOutput) FailureThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetDeploymentHealthChecksLiveness) *int { return v.FailureThreshold }).(pulumi.IntPtrOutput)
 }
 
 // Seconds before the first check, 0 to 3600. Unset keeps the platform default.
-func (o GetDeploymentHealthChecksLivenessOutput) InitialDelaySeconds() pulumi.IntOutput {
-	return o.ApplyT(func(v GetDeploymentHealthChecksLiveness) int { return v.InitialDelaySeconds }).(pulumi.IntOutput)
+func (o GetDeploymentHealthChecksLivenessOutput) InitialDelaySeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetDeploymentHealthChecksLiveness) *int { return v.InitialDelaySeconds }).(pulumi.IntPtrOutput)
 }
 
 // Path an `http` check requests. Unset keeps the detected endpoint.
-func (o GetDeploymentHealthChecksLivenessOutput) Path() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDeploymentHealthChecksLiveness) string { return v.Path }).(pulumi.StringOutput)
+func (o GetDeploymentHealthChecksLivenessOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetDeploymentHealthChecksLiveness) *string { return v.Path }).(pulumi.StringPtrOutput)
 }
 
 // Seconds between checks, 1 to 3600. Unset keeps the platform default.
-func (o GetDeploymentHealthChecksLivenessOutput) PeriodSeconds() pulumi.IntOutput {
-	return o.ApplyT(func(v GetDeploymentHealthChecksLiveness) int { return v.PeriodSeconds }).(pulumi.IntOutput)
+func (o GetDeploymentHealthChecksLivenessOutput) PeriodSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetDeploymentHealthChecksLiveness) *int { return v.PeriodSeconds }).(pulumi.IntPtrOutput)
 }
 
 // Seconds a check may take, 1 to 3600. Unset keeps the platform default.
-func (o GetDeploymentHealthChecksLivenessOutput) TimeoutSeconds() pulumi.IntOutput {
-	return o.ApplyT(func(v GetDeploymentHealthChecksLiveness) int { return v.TimeoutSeconds }).(pulumi.IntOutput)
+func (o GetDeploymentHealthChecksLivenessOutput) TimeoutSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetDeploymentHealthChecksLiveness) *int { return v.TimeoutSeconds }).(pulumi.IntPtrOutput)
 }
 
 // `http` or `tcp`. Unset keeps the detected type.
-func (o GetDeploymentHealthChecksLivenessOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDeploymentHealthChecksLiveness) string { return v.Type }).(pulumi.StringOutput)
+func (o GetDeploymentHealthChecksLivenessOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetDeploymentHealthChecksLiveness) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type GetDeploymentHealthChecksLivenessPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeploymentHealthChecksLivenessPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeploymentHealthChecksLiveness)(nil)).Elem()
+}
+
+func (o GetDeploymentHealthChecksLivenessPtrOutput) ToGetDeploymentHealthChecksLivenessPtrOutput() GetDeploymentHealthChecksLivenessPtrOutput {
+	return o
+}
+
+func (o GetDeploymentHealthChecksLivenessPtrOutput) ToGetDeploymentHealthChecksLivenessPtrOutputWithContext(ctx context.Context) GetDeploymentHealthChecksLivenessPtrOutput {
+	return o
+}
+
+func (o GetDeploymentHealthChecksLivenessPtrOutput) Elem() GetDeploymentHealthChecksLivenessOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksLiveness) GetDeploymentHealthChecksLiveness {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeploymentHealthChecksLiveness
+		return ret
+	}).(GetDeploymentHealthChecksLivenessOutput)
+}
+
+// Whether the check runs. Defaults to true.
+func (o GetDeploymentHealthChecksLivenessPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksLiveness) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.
+func (o GetDeploymentHealthChecksLivenessPtrOutput) FailureThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksLiveness) *int {
+		if v == nil {
+			return nil
+		}
+		return v.FailureThreshold
+	}).(pulumi.IntPtrOutput)
+}
+
+// Seconds before the first check, 0 to 3600. Unset keeps the platform default.
+func (o GetDeploymentHealthChecksLivenessPtrOutput) InitialDelaySeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksLiveness) *int {
+		if v == nil {
+			return nil
+		}
+		return v.InitialDelaySeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// Path an `http` check requests. Unset keeps the detected endpoint.
+func (o GetDeploymentHealthChecksLivenessPtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksLiveness) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+// Seconds between checks, 1 to 3600. Unset keeps the platform default.
+func (o GetDeploymentHealthChecksLivenessPtrOutput) PeriodSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksLiveness) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PeriodSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// Seconds a check may take, 1 to 3600. Unset keeps the platform default.
+func (o GetDeploymentHealthChecksLivenessPtrOutput) TimeoutSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksLiveness) *int {
+		if v == nil {
+			return nil
+		}
+		return v.TimeoutSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// `http` or `tcp`. Unset keeps the detected type.
+func (o GetDeploymentHealthChecksLivenessPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksLiveness) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
 }
 
 type GetDeploymentHealthChecksReadiness struct {
 	// Whether the check runs. Defaults to true.
 	Enabled bool `pulumi:"enabled"`
 	// Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.
-	FailureThreshold int `pulumi:"failureThreshold"`
+	FailureThreshold *int `pulumi:"failureThreshold"`
 	// Seconds before the first check, 0 to 3600. Unset keeps the platform default.
-	InitialDelaySeconds int `pulumi:"initialDelaySeconds"`
+	InitialDelaySeconds *int `pulumi:"initialDelaySeconds"`
 	// Path an `http` check requests. Unset keeps the detected endpoint.
-	Path string `pulumi:"path"`
+	Path *string `pulumi:"path"`
 	// Seconds between checks, 1 to 3600. Unset keeps the platform default.
-	PeriodSeconds int `pulumi:"periodSeconds"`
+	PeriodSeconds *int `pulumi:"periodSeconds"`
 	// Seconds a check may take, 1 to 3600. Unset keeps the platform default.
-	TimeoutSeconds int `pulumi:"timeoutSeconds"`
+	TimeoutSeconds *int `pulumi:"timeoutSeconds"`
 	// `http` or `tcp`. Unset keeps the detected type.
-	Type string `pulumi:"type"`
+	Type *string `pulumi:"type"`
 }
 
 // GetDeploymentHealthChecksReadinessInput is an input type that accepts GetDeploymentHealthChecksReadinessArgs and GetDeploymentHealthChecksReadinessOutput values.
@@ -1969,17 +2324,17 @@ type GetDeploymentHealthChecksReadinessArgs struct {
 	// Whether the check runs. Defaults to true.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 	// Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.
-	FailureThreshold pulumi.IntInput `pulumi:"failureThreshold"`
+	FailureThreshold pulumi.IntPtrInput `pulumi:"failureThreshold"`
 	// Seconds before the first check, 0 to 3600. Unset keeps the platform default.
-	InitialDelaySeconds pulumi.IntInput `pulumi:"initialDelaySeconds"`
+	InitialDelaySeconds pulumi.IntPtrInput `pulumi:"initialDelaySeconds"`
 	// Path an `http` check requests. Unset keeps the detected endpoint.
-	Path pulumi.StringInput `pulumi:"path"`
+	Path pulumi.StringPtrInput `pulumi:"path"`
 	// Seconds between checks, 1 to 3600. Unset keeps the platform default.
-	PeriodSeconds pulumi.IntInput `pulumi:"periodSeconds"`
+	PeriodSeconds pulumi.IntPtrInput `pulumi:"periodSeconds"`
 	// Seconds a check may take, 1 to 3600. Unset keeps the platform default.
-	TimeoutSeconds pulumi.IntInput `pulumi:"timeoutSeconds"`
+	TimeoutSeconds pulumi.IntPtrInput `pulumi:"timeoutSeconds"`
 	// `http` or `tcp`. Unset keeps the detected type.
-	Type pulumi.StringInput `pulumi:"type"`
+	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
 func (GetDeploymentHealthChecksReadinessArgs) ElementType() reflect.Type {
@@ -1992,6 +2347,47 @@ func (i GetDeploymentHealthChecksReadinessArgs) ToGetDeploymentHealthChecksReadi
 
 func (i GetDeploymentHealthChecksReadinessArgs) ToGetDeploymentHealthChecksReadinessOutputWithContext(ctx context.Context) GetDeploymentHealthChecksReadinessOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetDeploymentHealthChecksReadinessOutput)
+}
+
+func (i GetDeploymentHealthChecksReadinessArgs) ToGetDeploymentHealthChecksReadinessPtrOutput() GetDeploymentHealthChecksReadinessPtrOutput {
+	return i.ToGetDeploymentHealthChecksReadinessPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeploymentHealthChecksReadinessArgs) ToGetDeploymentHealthChecksReadinessPtrOutputWithContext(ctx context.Context) GetDeploymentHealthChecksReadinessPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeploymentHealthChecksReadinessOutput).ToGetDeploymentHealthChecksReadinessPtrOutputWithContext(ctx)
+}
+
+// GetDeploymentHealthChecksReadinessPtrInput is an input type that accepts GetDeploymentHealthChecksReadinessArgs, GetDeploymentHealthChecksReadinessPtr and GetDeploymentHealthChecksReadinessPtrOutput values.
+// You can construct a concrete instance of `GetDeploymentHealthChecksReadinessPtrInput` via:
+//
+//	        GetDeploymentHealthChecksReadinessArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeploymentHealthChecksReadinessPtrInput interface {
+	pulumi.Input
+
+	ToGetDeploymentHealthChecksReadinessPtrOutput() GetDeploymentHealthChecksReadinessPtrOutput
+	ToGetDeploymentHealthChecksReadinessPtrOutputWithContext(context.Context) GetDeploymentHealthChecksReadinessPtrOutput
+}
+
+type getDeploymentHealthChecksReadinessPtrType GetDeploymentHealthChecksReadinessArgs
+
+func GetDeploymentHealthChecksReadinessPtr(v *GetDeploymentHealthChecksReadinessArgs) GetDeploymentHealthChecksReadinessPtrInput {
+	return (*getDeploymentHealthChecksReadinessPtrType)(v)
+}
+
+func (*getDeploymentHealthChecksReadinessPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeploymentHealthChecksReadiness)(nil)).Elem()
+}
+
+func (i *getDeploymentHealthChecksReadinessPtrType) ToGetDeploymentHealthChecksReadinessPtrOutput() GetDeploymentHealthChecksReadinessPtrOutput {
+	return i.ToGetDeploymentHealthChecksReadinessPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeploymentHealthChecksReadinessPtrType) ToGetDeploymentHealthChecksReadinessPtrOutputWithContext(ctx context.Context) GetDeploymentHealthChecksReadinessPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeploymentHealthChecksReadinessPtrOutput)
 }
 
 type GetDeploymentHealthChecksReadinessOutput struct{ *pulumi.OutputState }
@@ -2008,56 +2404,160 @@ func (o GetDeploymentHealthChecksReadinessOutput) ToGetDeploymentHealthChecksRea
 	return o
 }
 
+func (o GetDeploymentHealthChecksReadinessOutput) ToGetDeploymentHealthChecksReadinessPtrOutput() GetDeploymentHealthChecksReadinessPtrOutput {
+	return o.ToGetDeploymentHealthChecksReadinessPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeploymentHealthChecksReadinessOutput) ToGetDeploymentHealthChecksReadinessPtrOutputWithContext(ctx context.Context) GetDeploymentHealthChecksReadinessPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeploymentHealthChecksReadiness) *GetDeploymentHealthChecksReadiness {
+		return &v
+	}).(GetDeploymentHealthChecksReadinessPtrOutput)
+}
+
 // Whether the check runs. Defaults to true.
 func (o GetDeploymentHealthChecksReadinessOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDeploymentHealthChecksReadiness) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
 // Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.
-func (o GetDeploymentHealthChecksReadinessOutput) FailureThreshold() pulumi.IntOutput {
-	return o.ApplyT(func(v GetDeploymentHealthChecksReadiness) int { return v.FailureThreshold }).(pulumi.IntOutput)
+func (o GetDeploymentHealthChecksReadinessOutput) FailureThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetDeploymentHealthChecksReadiness) *int { return v.FailureThreshold }).(pulumi.IntPtrOutput)
 }
 
 // Seconds before the first check, 0 to 3600. Unset keeps the platform default.
-func (o GetDeploymentHealthChecksReadinessOutput) InitialDelaySeconds() pulumi.IntOutput {
-	return o.ApplyT(func(v GetDeploymentHealthChecksReadiness) int { return v.InitialDelaySeconds }).(pulumi.IntOutput)
+func (o GetDeploymentHealthChecksReadinessOutput) InitialDelaySeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetDeploymentHealthChecksReadiness) *int { return v.InitialDelaySeconds }).(pulumi.IntPtrOutput)
 }
 
 // Path an `http` check requests. Unset keeps the detected endpoint.
-func (o GetDeploymentHealthChecksReadinessOutput) Path() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDeploymentHealthChecksReadiness) string { return v.Path }).(pulumi.StringOutput)
+func (o GetDeploymentHealthChecksReadinessOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetDeploymentHealthChecksReadiness) *string { return v.Path }).(pulumi.StringPtrOutput)
 }
 
 // Seconds between checks, 1 to 3600. Unset keeps the platform default.
-func (o GetDeploymentHealthChecksReadinessOutput) PeriodSeconds() pulumi.IntOutput {
-	return o.ApplyT(func(v GetDeploymentHealthChecksReadiness) int { return v.PeriodSeconds }).(pulumi.IntOutput)
+func (o GetDeploymentHealthChecksReadinessOutput) PeriodSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetDeploymentHealthChecksReadiness) *int { return v.PeriodSeconds }).(pulumi.IntPtrOutput)
 }
 
 // Seconds a check may take, 1 to 3600. Unset keeps the platform default.
-func (o GetDeploymentHealthChecksReadinessOutput) TimeoutSeconds() pulumi.IntOutput {
-	return o.ApplyT(func(v GetDeploymentHealthChecksReadiness) int { return v.TimeoutSeconds }).(pulumi.IntOutput)
+func (o GetDeploymentHealthChecksReadinessOutput) TimeoutSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetDeploymentHealthChecksReadiness) *int { return v.TimeoutSeconds }).(pulumi.IntPtrOutput)
 }
 
 // `http` or `tcp`. Unset keeps the detected type.
-func (o GetDeploymentHealthChecksReadinessOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDeploymentHealthChecksReadiness) string { return v.Type }).(pulumi.StringOutput)
+func (o GetDeploymentHealthChecksReadinessOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetDeploymentHealthChecksReadiness) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type GetDeploymentHealthChecksReadinessPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeploymentHealthChecksReadinessPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeploymentHealthChecksReadiness)(nil)).Elem()
+}
+
+func (o GetDeploymentHealthChecksReadinessPtrOutput) ToGetDeploymentHealthChecksReadinessPtrOutput() GetDeploymentHealthChecksReadinessPtrOutput {
+	return o
+}
+
+func (o GetDeploymentHealthChecksReadinessPtrOutput) ToGetDeploymentHealthChecksReadinessPtrOutputWithContext(ctx context.Context) GetDeploymentHealthChecksReadinessPtrOutput {
+	return o
+}
+
+func (o GetDeploymentHealthChecksReadinessPtrOutput) Elem() GetDeploymentHealthChecksReadinessOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksReadiness) GetDeploymentHealthChecksReadiness {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeploymentHealthChecksReadiness
+		return ret
+	}).(GetDeploymentHealthChecksReadinessOutput)
+}
+
+// Whether the check runs. Defaults to true.
+func (o GetDeploymentHealthChecksReadinessPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksReadiness) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.
+func (o GetDeploymentHealthChecksReadinessPtrOutput) FailureThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksReadiness) *int {
+		if v == nil {
+			return nil
+		}
+		return v.FailureThreshold
+	}).(pulumi.IntPtrOutput)
+}
+
+// Seconds before the first check, 0 to 3600. Unset keeps the platform default.
+func (o GetDeploymentHealthChecksReadinessPtrOutput) InitialDelaySeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksReadiness) *int {
+		if v == nil {
+			return nil
+		}
+		return v.InitialDelaySeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// Path an `http` check requests. Unset keeps the detected endpoint.
+func (o GetDeploymentHealthChecksReadinessPtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksReadiness) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+// Seconds between checks, 1 to 3600. Unset keeps the platform default.
+func (o GetDeploymentHealthChecksReadinessPtrOutput) PeriodSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksReadiness) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PeriodSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// Seconds a check may take, 1 to 3600. Unset keeps the platform default.
+func (o GetDeploymentHealthChecksReadinessPtrOutput) TimeoutSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksReadiness) *int {
+		if v == nil {
+			return nil
+		}
+		return v.TimeoutSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// `http` or `tcp`. Unset keeps the detected type.
+func (o GetDeploymentHealthChecksReadinessPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksReadiness) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
 }
 
 type GetDeploymentHealthChecksStartup struct {
 	// Whether the check runs. Defaults to true.
 	Enabled bool `pulumi:"enabled"`
 	// Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.
-	FailureThreshold int `pulumi:"failureThreshold"`
+	FailureThreshold *int `pulumi:"failureThreshold"`
 	// Seconds before the first check, 0 to 3600. Unset keeps the platform default.
-	InitialDelaySeconds int `pulumi:"initialDelaySeconds"`
+	InitialDelaySeconds *int `pulumi:"initialDelaySeconds"`
 	// Path an `http` check requests. Unset keeps the detected endpoint.
-	Path string `pulumi:"path"`
+	Path *string `pulumi:"path"`
 	// Seconds between checks, 1 to 3600. Unset keeps the platform default.
-	PeriodSeconds int `pulumi:"periodSeconds"`
+	PeriodSeconds *int `pulumi:"periodSeconds"`
 	// Seconds a check may take, 1 to 3600. Unset keeps the platform default.
-	TimeoutSeconds int `pulumi:"timeoutSeconds"`
+	TimeoutSeconds *int `pulumi:"timeoutSeconds"`
 	// `http` or `tcp`. Unset keeps the detected type.
-	Type string `pulumi:"type"`
+	Type *string `pulumi:"type"`
 }
 
 // GetDeploymentHealthChecksStartupInput is an input type that accepts GetDeploymentHealthChecksStartupArgs and GetDeploymentHealthChecksStartupOutput values.
@@ -2075,17 +2575,17 @@ type GetDeploymentHealthChecksStartupArgs struct {
 	// Whether the check runs. Defaults to true.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 	// Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.
-	FailureThreshold pulumi.IntInput `pulumi:"failureThreshold"`
+	FailureThreshold pulumi.IntPtrInput `pulumi:"failureThreshold"`
 	// Seconds before the first check, 0 to 3600. Unset keeps the platform default.
-	InitialDelaySeconds pulumi.IntInput `pulumi:"initialDelaySeconds"`
+	InitialDelaySeconds pulumi.IntPtrInput `pulumi:"initialDelaySeconds"`
 	// Path an `http` check requests. Unset keeps the detected endpoint.
-	Path pulumi.StringInput `pulumi:"path"`
+	Path pulumi.StringPtrInput `pulumi:"path"`
 	// Seconds between checks, 1 to 3600. Unset keeps the platform default.
-	PeriodSeconds pulumi.IntInput `pulumi:"periodSeconds"`
+	PeriodSeconds pulumi.IntPtrInput `pulumi:"periodSeconds"`
 	// Seconds a check may take, 1 to 3600. Unset keeps the platform default.
-	TimeoutSeconds pulumi.IntInput `pulumi:"timeoutSeconds"`
+	TimeoutSeconds pulumi.IntPtrInput `pulumi:"timeoutSeconds"`
 	// `http` or `tcp`. Unset keeps the detected type.
-	Type pulumi.StringInput `pulumi:"type"`
+	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
 func (GetDeploymentHealthChecksStartupArgs) ElementType() reflect.Type {
@@ -2098,6 +2598,47 @@ func (i GetDeploymentHealthChecksStartupArgs) ToGetDeploymentHealthChecksStartup
 
 func (i GetDeploymentHealthChecksStartupArgs) ToGetDeploymentHealthChecksStartupOutputWithContext(ctx context.Context) GetDeploymentHealthChecksStartupOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetDeploymentHealthChecksStartupOutput)
+}
+
+func (i GetDeploymentHealthChecksStartupArgs) ToGetDeploymentHealthChecksStartupPtrOutput() GetDeploymentHealthChecksStartupPtrOutput {
+	return i.ToGetDeploymentHealthChecksStartupPtrOutputWithContext(context.Background())
+}
+
+func (i GetDeploymentHealthChecksStartupArgs) ToGetDeploymentHealthChecksStartupPtrOutputWithContext(ctx context.Context) GetDeploymentHealthChecksStartupPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeploymentHealthChecksStartupOutput).ToGetDeploymentHealthChecksStartupPtrOutputWithContext(ctx)
+}
+
+// GetDeploymentHealthChecksStartupPtrInput is an input type that accepts GetDeploymentHealthChecksStartupArgs, GetDeploymentHealthChecksStartupPtr and GetDeploymentHealthChecksStartupPtrOutput values.
+// You can construct a concrete instance of `GetDeploymentHealthChecksStartupPtrInput` via:
+//
+//	        GetDeploymentHealthChecksStartupArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDeploymentHealthChecksStartupPtrInput interface {
+	pulumi.Input
+
+	ToGetDeploymentHealthChecksStartupPtrOutput() GetDeploymentHealthChecksStartupPtrOutput
+	ToGetDeploymentHealthChecksStartupPtrOutputWithContext(context.Context) GetDeploymentHealthChecksStartupPtrOutput
+}
+
+type getDeploymentHealthChecksStartupPtrType GetDeploymentHealthChecksStartupArgs
+
+func GetDeploymentHealthChecksStartupPtr(v *GetDeploymentHealthChecksStartupArgs) GetDeploymentHealthChecksStartupPtrInput {
+	return (*getDeploymentHealthChecksStartupPtrType)(v)
+}
+
+func (*getDeploymentHealthChecksStartupPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeploymentHealthChecksStartup)(nil)).Elem()
+}
+
+func (i *getDeploymentHealthChecksStartupPtrType) ToGetDeploymentHealthChecksStartupPtrOutput() GetDeploymentHealthChecksStartupPtrOutput {
+	return i.ToGetDeploymentHealthChecksStartupPtrOutputWithContext(context.Background())
+}
+
+func (i *getDeploymentHealthChecksStartupPtrType) ToGetDeploymentHealthChecksStartupPtrOutputWithContext(ctx context.Context) GetDeploymentHealthChecksStartupPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDeploymentHealthChecksStartupPtrOutput)
 }
 
 type GetDeploymentHealthChecksStartupOutput struct{ *pulumi.OutputState }
@@ -2114,46 +2655,150 @@ func (o GetDeploymentHealthChecksStartupOutput) ToGetDeploymentHealthChecksStart
 	return o
 }
 
+func (o GetDeploymentHealthChecksStartupOutput) ToGetDeploymentHealthChecksStartupPtrOutput() GetDeploymentHealthChecksStartupPtrOutput {
+	return o.ToGetDeploymentHealthChecksStartupPtrOutputWithContext(context.Background())
+}
+
+func (o GetDeploymentHealthChecksStartupOutput) ToGetDeploymentHealthChecksStartupPtrOutputWithContext(ctx context.Context) GetDeploymentHealthChecksStartupPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDeploymentHealthChecksStartup) *GetDeploymentHealthChecksStartup {
+		return &v
+	}).(GetDeploymentHealthChecksStartupPtrOutput)
+}
+
 // Whether the check runs. Defaults to true.
 func (o GetDeploymentHealthChecksStartupOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDeploymentHealthChecksStartup) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
 // Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.
-func (o GetDeploymentHealthChecksStartupOutput) FailureThreshold() pulumi.IntOutput {
-	return o.ApplyT(func(v GetDeploymentHealthChecksStartup) int { return v.FailureThreshold }).(pulumi.IntOutput)
+func (o GetDeploymentHealthChecksStartupOutput) FailureThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetDeploymentHealthChecksStartup) *int { return v.FailureThreshold }).(pulumi.IntPtrOutput)
 }
 
 // Seconds before the first check, 0 to 3600. Unset keeps the platform default.
-func (o GetDeploymentHealthChecksStartupOutput) InitialDelaySeconds() pulumi.IntOutput {
-	return o.ApplyT(func(v GetDeploymentHealthChecksStartup) int { return v.InitialDelaySeconds }).(pulumi.IntOutput)
+func (o GetDeploymentHealthChecksStartupOutput) InitialDelaySeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetDeploymentHealthChecksStartup) *int { return v.InitialDelaySeconds }).(pulumi.IntPtrOutput)
 }
 
 // Path an `http` check requests. Unset keeps the detected endpoint.
-func (o GetDeploymentHealthChecksStartupOutput) Path() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDeploymentHealthChecksStartup) string { return v.Path }).(pulumi.StringOutput)
+func (o GetDeploymentHealthChecksStartupOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetDeploymentHealthChecksStartup) *string { return v.Path }).(pulumi.StringPtrOutput)
 }
 
 // Seconds between checks, 1 to 3600. Unset keeps the platform default.
-func (o GetDeploymentHealthChecksStartupOutput) PeriodSeconds() pulumi.IntOutput {
-	return o.ApplyT(func(v GetDeploymentHealthChecksStartup) int { return v.PeriodSeconds }).(pulumi.IntOutput)
+func (o GetDeploymentHealthChecksStartupOutput) PeriodSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetDeploymentHealthChecksStartup) *int { return v.PeriodSeconds }).(pulumi.IntPtrOutput)
 }
 
 // Seconds a check may take, 1 to 3600. Unset keeps the platform default.
-func (o GetDeploymentHealthChecksStartupOutput) TimeoutSeconds() pulumi.IntOutput {
-	return o.ApplyT(func(v GetDeploymentHealthChecksStartup) int { return v.TimeoutSeconds }).(pulumi.IntOutput)
+func (o GetDeploymentHealthChecksStartupOutput) TimeoutSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetDeploymentHealthChecksStartup) *int { return v.TimeoutSeconds }).(pulumi.IntPtrOutput)
 }
 
 // `http` or `tcp`. Unset keeps the detected type.
-func (o GetDeploymentHealthChecksStartupOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDeploymentHealthChecksStartup) string { return v.Type }).(pulumi.StringOutput)
+func (o GetDeploymentHealthChecksStartupOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetDeploymentHealthChecksStartup) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type GetDeploymentHealthChecksStartupPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDeploymentHealthChecksStartupPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDeploymentHealthChecksStartup)(nil)).Elem()
+}
+
+func (o GetDeploymentHealthChecksStartupPtrOutput) ToGetDeploymentHealthChecksStartupPtrOutput() GetDeploymentHealthChecksStartupPtrOutput {
+	return o
+}
+
+func (o GetDeploymentHealthChecksStartupPtrOutput) ToGetDeploymentHealthChecksStartupPtrOutputWithContext(ctx context.Context) GetDeploymentHealthChecksStartupPtrOutput {
+	return o
+}
+
+func (o GetDeploymentHealthChecksStartupPtrOutput) Elem() GetDeploymentHealthChecksStartupOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksStartup) GetDeploymentHealthChecksStartup {
+		if v != nil {
+			return *v
+		}
+		var ret GetDeploymentHealthChecksStartup
+		return ret
+	}).(GetDeploymentHealthChecksStartupOutput)
+}
+
+// Whether the check runs. Defaults to true.
+func (o GetDeploymentHealthChecksStartupPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksStartup) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.
+func (o GetDeploymentHealthChecksStartupPtrOutput) FailureThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksStartup) *int {
+		if v == nil {
+			return nil
+		}
+		return v.FailureThreshold
+	}).(pulumi.IntPtrOutput)
+}
+
+// Seconds before the first check, 0 to 3600. Unset keeps the platform default.
+func (o GetDeploymentHealthChecksStartupPtrOutput) InitialDelaySeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksStartup) *int {
+		if v == nil {
+			return nil
+		}
+		return v.InitialDelaySeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// Path an `http` check requests. Unset keeps the detected endpoint.
+func (o GetDeploymentHealthChecksStartupPtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksStartup) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+// Seconds between checks, 1 to 3600. Unset keeps the platform default.
+func (o GetDeploymentHealthChecksStartupPtrOutput) PeriodSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksStartup) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PeriodSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// Seconds a check may take, 1 to 3600. Unset keeps the platform default.
+func (o GetDeploymentHealthChecksStartupPtrOutput) TimeoutSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksStartup) *int {
+		if v == nil {
+			return nil
+		}
+		return v.TimeoutSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// `http` or `tcp`. Unset keeps the detected type.
+func (o GetDeploymentHealthChecksStartupPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDeploymentHealthChecksStartup) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
 }
 
 type GetDeploymentVolume struct {
 	// Absolute path the volume is mounted at in the container.
 	Path string `pulumi:"path"`
 	// What the volume is for, as a note.
-	Purpose string `pulumi:"purpose"`
+	Purpose *string `pulumi:"purpose"`
 	// Size in GB. Defaults to 10. Clusters on Hetzner and GCP need at least 10, which the API checks when it is applied.
 	SizeGb int `pulumi:"sizeGb"`
 }
@@ -2173,7 +2818,7 @@ type GetDeploymentVolumeArgs struct {
 	// Absolute path the volume is mounted at in the container.
 	Path pulumi.StringInput `pulumi:"path"`
 	// What the volume is for, as a note.
-	Purpose pulumi.StringInput `pulumi:"purpose"`
+	Purpose pulumi.StringPtrInput `pulumi:"purpose"`
 	// Size in GB. Defaults to 10. Clusters on Hetzner and GCP need at least 10, which the API checks when it is applied.
 	SizeGb pulumi.IntInput `pulumi:"sizeGb"`
 }
@@ -2235,8 +2880,8 @@ func (o GetDeploymentVolumeOutput) Path() pulumi.StringOutput {
 }
 
 // What the volume is for, as a note.
-func (o GetDeploymentVolumeOutput) Purpose() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDeploymentVolume) string { return v.Purpose }).(pulumi.StringOutput)
+func (o GetDeploymentVolumeOutput) Purpose() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetDeploymentVolume) *string { return v.Purpose }).(pulumi.StringPtrOutput)
 }
 
 // Size in GB. Defaults to 10. Clusters on Hetzner and GCP need at least 10, which the API checks when it is applied.
@@ -2284,12 +2929,17 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentAdditionalPortInput)(nil)).Elem(), GetDeploymentAdditionalPortArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentAdditionalPortArrayInput)(nil)).Elem(), GetDeploymentAdditionalPortArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentBackupsInput)(nil)).Elem(), GetDeploymentBackupsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentBackupsPtrInput)(nil)).Elem(), GetDeploymentBackupsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentEnvironmentVariableInput)(nil)).Elem(), GetDeploymentEnvironmentVariableArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentEnvironmentVariableArrayInput)(nil)).Elem(), GetDeploymentEnvironmentVariableArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentHealthChecksInput)(nil)).Elem(), GetDeploymentHealthChecksArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentHealthChecksPtrInput)(nil)).Elem(), GetDeploymentHealthChecksArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentHealthChecksLivenessInput)(nil)).Elem(), GetDeploymentHealthChecksLivenessArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentHealthChecksLivenessPtrInput)(nil)).Elem(), GetDeploymentHealthChecksLivenessArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentHealthChecksReadinessInput)(nil)).Elem(), GetDeploymentHealthChecksReadinessArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentHealthChecksReadinessPtrInput)(nil)).Elem(), GetDeploymentHealthChecksReadinessArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentHealthChecksStartupInput)(nil)).Elem(), GetDeploymentHealthChecksStartupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentHealthChecksStartupPtrInput)(nil)).Elem(), GetDeploymentHealthChecksStartupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentVolumeInput)(nil)).Elem(), GetDeploymentVolumeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentVolumeArrayInput)(nil)).Elem(), GetDeploymentVolumeArray{})
 	pulumi.RegisterOutputType(DeploymentAdditionalPortOutput{})
@@ -2311,12 +2961,17 @@ func init() {
 	pulumi.RegisterOutputType(GetDeploymentAdditionalPortOutput{})
 	pulumi.RegisterOutputType(GetDeploymentAdditionalPortArrayOutput{})
 	pulumi.RegisterOutputType(GetDeploymentBackupsOutput{})
+	pulumi.RegisterOutputType(GetDeploymentBackupsPtrOutput{})
 	pulumi.RegisterOutputType(GetDeploymentEnvironmentVariableOutput{})
 	pulumi.RegisterOutputType(GetDeploymentEnvironmentVariableArrayOutput{})
 	pulumi.RegisterOutputType(GetDeploymentHealthChecksOutput{})
+	pulumi.RegisterOutputType(GetDeploymentHealthChecksPtrOutput{})
 	pulumi.RegisterOutputType(GetDeploymentHealthChecksLivenessOutput{})
+	pulumi.RegisterOutputType(GetDeploymentHealthChecksLivenessPtrOutput{})
 	pulumi.RegisterOutputType(GetDeploymentHealthChecksReadinessOutput{})
+	pulumi.RegisterOutputType(GetDeploymentHealthChecksReadinessPtrOutput{})
 	pulumi.RegisterOutputType(GetDeploymentHealthChecksStartupOutput{})
+	pulumi.RegisterOutputType(GetDeploymentHealthChecksStartupPtrOutput{})
 	pulumi.RegisterOutputType(GetDeploymentVolumeOutput{})
 	pulumi.RegisterOutputType(GetDeploymentVolumeArrayOutput{})
 }

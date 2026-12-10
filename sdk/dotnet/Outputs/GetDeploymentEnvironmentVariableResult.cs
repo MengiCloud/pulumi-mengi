@@ -20,19 +20,19 @@ namespace Pulumi.Mengi.Outputs
         /// <summary>
         /// Key of a stored secret to read the value from, such as the `Key` of a secret.
         /// </summary>
-        public readonly string SecretRef;
+        public readonly string? SecretRef;
         /// <summary>
         /// Plain value. Exactly one of `Value` and `SecretRef` must be set.
         /// </summary>
-        public readonly string Value;
+        public readonly string? Value;
 
         [OutputConstructor]
         private GetDeploymentEnvironmentVariableResult(
             string name,
 
-            string secretRef,
+            string? secretRef,
 
-            string value)
+            string? value)
         {
             Name = name;
             SecretRef = secretRef;

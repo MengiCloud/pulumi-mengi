@@ -88,14 +88,16 @@ mengi.Deployment("web",
   refresh. `valueWo` is sent to the API and never read back: Pulumi cannot see
   a change to it, so raise `valueWoVersion` to send a new value.
 - Creating a deployment waits until it runs. If it fails, the provider
-  deletes it again, reports why, and leaves nothing behind.
+  deletes it again and reports why. If that delete fails too, the error says
+  so and the stack keeps nothing of the deployment: find it in Mengi Cloud and
+  import or delete it before running `pulumi up` again.
 - Resources import by ID: `pulumi import mengi:index/deployment:Deployment web <id>`,
   and `<organization_id>/<NAME>` for a secret.
 
 ## Development
 
-Needs Go 1.26, Node.js, Python 3 and the Pulumi CLI; the .NET SDK to build
-the C# package.
+Needs Go 1.26, Node.js, Python 3.10 or later and the Pulumi CLI; the .NET
+SDK to build the C# package.
 
 ```sh
 make generate      # provider/cmd/pulumi-resource-mengi/schema.json and sdk/ from the Terraform provider

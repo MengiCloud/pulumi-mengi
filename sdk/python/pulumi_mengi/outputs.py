@@ -642,25 +642,19 @@ class DeploymentVolume(dict):
 @pulumi.output_type
 class GetDeploymentAdditionalPortResult(dict):
     def __init__(__self__, *,
-                 name: _builtins.str,
                  port: _builtins.int,
-                 protocol: _builtins.str):
+                 name: Optional[_builtins.str] = None,
+                 protocol: Optional[_builtins.str] = None):
         """
-        :param _builtins.str name: Port name: 1 to 15 lower-case letters, digits or `-`, with at least one letter, not starting or ending with `-`, and not `http`. Unset means `port-<port>`.
         :param _builtins.int port: Container port.
+        :param _builtins.str name: Port name: 1 to 15 lower-case letters, digits or `-`, with at least one letter, not starting or ending with `-`, and not `http`. Unset means `port-<port>`.
         :param _builtins.str protocol: `TCP` or `UDP`. Unset means TCP.
         """
-        pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "port", port)
-        pulumi.set(__self__, "protocol", protocol)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> _builtins.str:
-        """
-        Port name: 1 to 15 lower-case letters, digits or `-`, with at least one letter, not starting or ending with `-`, and not `http`. Unset means `port-<port>`.
-        """
-        return pulumi.get(self, "name")
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if protocol is not None:
+            pulumi.set(__self__, "protocol", protocol)
 
     @_builtins.property
     @pulumi.getter
@@ -672,7 +666,15 @@ class GetDeploymentAdditionalPortResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def protocol(self) -> _builtins.str:
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Port name: 1 to 15 lower-case letters, digits or `-`, with at least one letter, not starting or ending with `-`, and not `http`. Unset means `port-<port>`.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> Optional[_builtins.str]:
         """
         `TCP` or `UDP`. Unset means TCP.
         """
@@ -723,16 +725,18 @@ class GetDeploymentBackupsResult(dict):
 class GetDeploymentEnvironmentVariableResult(dict):
     def __init__(__self__, *,
                  name: _builtins.str,
-                 secret_ref: _builtins.str,
-                 value: _builtins.str):
+                 secret_ref: Optional[_builtins.str] = None,
+                 value: Optional[_builtins.str] = None):
         """
         :param _builtins.str name: Environment variable name: letters, digits, `_`, `-` and `.` only.
         :param _builtins.str secret_ref: Key of a stored secret to read the value from, such as the `key` of a secret.
         :param _builtins.str value: Plain value. Exactly one of `value` and `secret_ref` must be set.
         """
         pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "secret_ref", secret_ref)
-        pulumi.set(__self__, "value", value)
+        if secret_ref is not None:
+            pulumi.set(__self__, "secret_ref", secret_ref)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
@@ -744,7 +748,7 @@ class GetDeploymentEnvironmentVariableResult(dict):
 
     @_builtins.property
     @pulumi.getter(name="secretRef")
-    def secret_ref(self) -> _builtins.str:
+    def secret_ref(self) -> Optional[_builtins.str]:
         """
         Key of a stored secret to read the value from, such as the `key` of a secret.
         """
@@ -752,7 +756,7 @@ class GetDeploymentEnvironmentVariableResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> Optional[_builtins.str]:
         """
         Plain value. Exactly one of `value` and `secret_ref` must be set.
         """
@@ -762,21 +766,24 @@ class GetDeploymentEnvironmentVariableResult(dict):
 @pulumi.output_type
 class GetDeploymentHealthChecksResult(dict):
     def __init__(__self__, *,
-                 liveness: 'outputs.GetDeploymentHealthChecksLivenessResult',
-                 readiness: 'outputs.GetDeploymentHealthChecksReadinessResult',
-                 startup: 'outputs.GetDeploymentHealthChecksStartupResult'):
+                 liveness: Optional['outputs.GetDeploymentHealthChecksLivenessResult'] = None,
+                 readiness: Optional['outputs.GetDeploymentHealthChecksReadinessResult'] = None,
+                 startup: Optional['outputs.GetDeploymentHealthChecksStartupResult'] = None):
         """
         :param 'GetDeploymentHealthChecksLivenessArgs' liveness: Restarts the container while it fails.
         :param 'GetDeploymentHealthChecksReadinessArgs' readiness: Takes the container out of service while it fails.
         :param 'GetDeploymentHealthChecksStartupArgs' startup: Holds off the other checks until it succeeds once, for apps that start slowly: `failure_threshold` times `period_seconds` is the longest start-up time.
         """
-        pulumi.set(__self__, "liveness", liveness)
-        pulumi.set(__self__, "readiness", readiness)
-        pulumi.set(__self__, "startup", startup)
+        if liveness is not None:
+            pulumi.set(__self__, "liveness", liveness)
+        if readiness is not None:
+            pulumi.set(__self__, "readiness", readiness)
+        if startup is not None:
+            pulumi.set(__self__, "startup", startup)
 
     @_builtins.property
     @pulumi.getter
-    def liveness(self) -> 'outputs.GetDeploymentHealthChecksLivenessResult':
+    def liveness(self) -> Optional['outputs.GetDeploymentHealthChecksLivenessResult']:
         """
         Restarts the container while it fails.
         """
@@ -784,7 +791,7 @@ class GetDeploymentHealthChecksResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def readiness(self) -> 'outputs.GetDeploymentHealthChecksReadinessResult':
+    def readiness(self) -> Optional['outputs.GetDeploymentHealthChecksReadinessResult']:
         """
         Takes the container out of service while it fails.
         """
@@ -792,7 +799,7 @@ class GetDeploymentHealthChecksResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def startup(self) -> 'outputs.GetDeploymentHealthChecksStartupResult':
+    def startup(self) -> Optional['outputs.GetDeploymentHealthChecksStartupResult']:
         """
         Holds off the other checks until it succeeds once, for apps that start slowly: `failure_threshold` times `period_seconds` is the longest start-up time.
         """
@@ -803,12 +810,12 @@ class GetDeploymentHealthChecksResult(dict):
 class GetDeploymentHealthChecksLivenessResult(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool,
-                 failure_threshold: _builtins.int,
-                 initial_delay_seconds: _builtins.int,
-                 path: _builtins.str,
-                 period_seconds: _builtins.int,
-                 timeout_seconds: _builtins.int,
-                 type: _builtins.str):
+                 failure_threshold: Optional[_builtins.int] = None,
+                 initial_delay_seconds: Optional[_builtins.int] = None,
+                 path: Optional[_builtins.str] = None,
+                 period_seconds: Optional[_builtins.int] = None,
+                 timeout_seconds: Optional[_builtins.int] = None,
+                 type: Optional[_builtins.str] = None):
         """
         :param _builtins.bool enabled: Whether the check runs. Defaults to true.
         :param _builtins.int failure_threshold: Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.
@@ -819,12 +826,18 @@ class GetDeploymentHealthChecksLivenessResult(dict):
         :param _builtins.str type: `http` or `tcp`. Unset keeps the detected type.
         """
         pulumi.set(__self__, "enabled", enabled)
-        pulumi.set(__self__, "failure_threshold", failure_threshold)
-        pulumi.set(__self__, "initial_delay_seconds", initial_delay_seconds)
-        pulumi.set(__self__, "path", path)
-        pulumi.set(__self__, "period_seconds", period_seconds)
-        pulumi.set(__self__, "timeout_seconds", timeout_seconds)
-        pulumi.set(__self__, "type", type)
+        if failure_threshold is not None:
+            pulumi.set(__self__, "failure_threshold", failure_threshold)
+        if initial_delay_seconds is not None:
+            pulumi.set(__self__, "initial_delay_seconds", initial_delay_seconds)
+        if path is not None:
+            pulumi.set(__self__, "path", path)
+        if period_seconds is not None:
+            pulumi.set(__self__, "period_seconds", period_seconds)
+        if timeout_seconds is not None:
+            pulumi.set(__self__, "timeout_seconds", timeout_seconds)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter
@@ -836,7 +849,7 @@ class GetDeploymentHealthChecksLivenessResult(dict):
 
     @_builtins.property
     @pulumi.getter(name="failureThreshold")
-    def failure_threshold(self) -> _builtins.int:
+    def failure_threshold(self) -> Optional[_builtins.int]:
         """
         Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.
         """
@@ -844,7 +857,7 @@ class GetDeploymentHealthChecksLivenessResult(dict):
 
     @_builtins.property
     @pulumi.getter(name="initialDelaySeconds")
-    def initial_delay_seconds(self) -> _builtins.int:
+    def initial_delay_seconds(self) -> Optional[_builtins.int]:
         """
         Seconds before the first check, 0 to 3600. Unset keeps the platform default.
         """
@@ -852,7 +865,7 @@ class GetDeploymentHealthChecksLivenessResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def path(self) -> _builtins.str:
+    def path(self) -> Optional[_builtins.str]:
         """
         Path an `http` check requests. Unset keeps the detected endpoint.
         """
@@ -860,7 +873,7 @@ class GetDeploymentHealthChecksLivenessResult(dict):
 
     @_builtins.property
     @pulumi.getter(name="periodSeconds")
-    def period_seconds(self) -> _builtins.int:
+    def period_seconds(self) -> Optional[_builtins.int]:
         """
         Seconds between checks, 1 to 3600. Unset keeps the platform default.
         """
@@ -868,7 +881,7 @@ class GetDeploymentHealthChecksLivenessResult(dict):
 
     @_builtins.property
     @pulumi.getter(name="timeoutSeconds")
-    def timeout_seconds(self) -> _builtins.int:
+    def timeout_seconds(self) -> Optional[_builtins.int]:
         """
         Seconds a check may take, 1 to 3600. Unset keeps the platform default.
         """
@@ -876,7 +889,7 @@ class GetDeploymentHealthChecksLivenessResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> Optional[_builtins.str]:
         """
         `http` or `tcp`. Unset keeps the detected type.
         """
@@ -887,12 +900,12 @@ class GetDeploymentHealthChecksLivenessResult(dict):
 class GetDeploymentHealthChecksReadinessResult(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool,
-                 failure_threshold: _builtins.int,
-                 initial_delay_seconds: _builtins.int,
-                 path: _builtins.str,
-                 period_seconds: _builtins.int,
-                 timeout_seconds: _builtins.int,
-                 type: _builtins.str):
+                 failure_threshold: Optional[_builtins.int] = None,
+                 initial_delay_seconds: Optional[_builtins.int] = None,
+                 path: Optional[_builtins.str] = None,
+                 period_seconds: Optional[_builtins.int] = None,
+                 timeout_seconds: Optional[_builtins.int] = None,
+                 type: Optional[_builtins.str] = None):
         """
         :param _builtins.bool enabled: Whether the check runs. Defaults to true.
         :param _builtins.int failure_threshold: Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.
@@ -903,12 +916,18 @@ class GetDeploymentHealthChecksReadinessResult(dict):
         :param _builtins.str type: `http` or `tcp`. Unset keeps the detected type.
         """
         pulumi.set(__self__, "enabled", enabled)
-        pulumi.set(__self__, "failure_threshold", failure_threshold)
-        pulumi.set(__self__, "initial_delay_seconds", initial_delay_seconds)
-        pulumi.set(__self__, "path", path)
-        pulumi.set(__self__, "period_seconds", period_seconds)
-        pulumi.set(__self__, "timeout_seconds", timeout_seconds)
-        pulumi.set(__self__, "type", type)
+        if failure_threshold is not None:
+            pulumi.set(__self__, "failure_threshold", failure_threshold)
+        if initial_delay_seconds is not None:
+            pulumi.set(__self__, "initial_delay_seconds", initial_delay_seconds)
+        if path is not None:
+            pulumi.set(__self__, "path", path)
+        if period_seconds is not None:
+            pulumi.set(__self__, "period_seconds", period_seconds)
+        if timeout_seconds is not None:
+            pulumi.set(__self__, "timeout_seconds", timeout_seconds)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter
@@ -920,7 +939,7 @@ class GetDeploymentHealthChecksReadinessResult(dict):
 
     @_builtins.property
     @pulumi.getter(name="failureThreshold")
-    def failure_threshold(self) -> _builtins.int:
+    def failure_threshold(self) -> Optional[_builtins.int]:
         """
         Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.
         """
@@ -928,7 +947,7 @@ class GetDeploymentHealthChecksReadinessResult(dict):
 
     @_builtins.property
     @pulumi.getter(name="initialDelaySeconds")
-    def initial_delay_seconds(self) -> _builtins.int:
+    def initial_delay_seconds(self) -> Optional[_builtins.int]:
         """
         Seconds before the first check, 0 to 3600. Unset keeps the platform default.
         """
@@ -936,7 +955,7 @@ class GetDeploymentHealthChecksReadinessResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def path(self) -> _builtins.str:
+    def path(self) -> Optional[_builtins.str]:
         """
         Path an `http` check requests. Unset keeps the detected endpoint.
         """
@@ -944,7 +963,7 @@ class GetDeploymentHealthChecksReadinessResult(dict):
 
     @_builtins.property
     @pulumi.getter(name="periodSeconds")
-    def period_seconds(self) -> _builtins.int:
+    def period_seconds(self) -> Optional[_builtins.int]:
         """
         Seconds between checks, 1 to 3600. Unset keeps the platform default.
         """
@@ -952,7 +971,7 @@ class GetDeploymentHealthChecksReadinessResult(dict):
 
     @_builtins.property
     @pulumi.getter(name="timeoutSeconds")
-    def timeout_seconds(self) -> _builtins.int:
+    def timeout_seconds(self) -> Optional[_builtins.int]:
         """
         Seconds a check may take, 1 to 3600. Unset keeps the platform default.
         """
@@ -960,7 +979,7 @@ class GetDeploymentHealthChecksReadinessResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> Optional[_builtins.str]:
         """
         `http` or `tcp`. Unset keeps the detected type.
         """
@@ -971,12 +990,12 @@ class GetDeploymentHealthChecksReadinessResult(dict):
 class GetDeploymentHealthChecksStartupResult(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool,
-                 failure_threshold: _builtins.int,
-                 initial_delay_seconds: _builtins.int,
-                 path: _builtins.str,
-                 period_seconds: _builtins.int,
-                 timeout_seconds: _builtins.int,
-                 type: _builtins.str):
+                 failure_threshold: Optional[_builtins.int] = None,
+                 initial_delay_seconds: Optional[_builtins.int] = None,
+                 path: Optional[_builtins.str] = None,
+                 period_seconds: Optional[_builtins.int] = None,
+                 timeout_seconds: Optional[_builtins.int] = None,
+                 type: Optional[_builtins.str] = None):
         """
         :param _builtins.bool enabled: Whether the check runs. Defaults to true.
         :param _builtins.int failure_threshold: Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.
@@ -987,12 +1006,18 @@ class GetDeploymentHealthChecksStartupResult(dict):
         :param _builtins.str type: `http` or `tcp`. Unset keeps the detected type.
         """
         pulumi.set(__self__, "enabled", enabled)
-        pulumi.set(__self__, "failure_threshold", failure_threshold)
-        pulumi.set(__self__, "initial_delay_seconds", initial_delay_seconds)
-        pulumi.set(__self__, "path", path)
-        pulumi.set(__self__, "period_seconds", period_seconds)
-        pulumi.set(__self__, "timeout_seconds", timeout_seconds)
-        pulumi.set(__self__, "type", type)
+        if failure_threshold is not None:
+            pulumi.set(__self__, "failure_threshold", failure_threshold)
+        if initial_delay_seconds is not None:
+            pulumi.set(__self__, "initial_delay_seconds", initial_delay_seconds)
+        if path is not None:
+            pulumi.set(__self__, "path", path)
+        if period_seconds is not None:
+            pulumi.set(__self__, "period_seconds", period_seconds)
+        if timeout_seconds is not None:
+            pulumi.set(__self__, "timeout_seconds", timeout_seconds)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter
@@ -1004,7 +1029,7 @@ class GetDeploymentHealthChecksStartupResult(dict):
 
     @_builtins.property
     @pulumi.getter(name="failureThreshold")
-    def failure_threshold(self) -> _builtins.int:
+    def failure_threshold(self) -> Optional[_builtins.int]:
         """
         Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.
         """
@@ -1012,7 +1037,7 @@ class GetDeploymentHealthChecksStartupResult(dict):
 
     @_builtins.property
     @pulumi.getter(name="initialDelaySeconds")
-    def initial_delay_seconds(self) -> _builtins.int:
+    def initial_delay_seconds(self) -> Optional[_builtins.int]:
         """
         Seconds before the first check, 0 to 3600. Unset keeps the platform default.
         """
@@ -1020,7 +1045,7 @@ class GetDeploymentHealthChecksStartupResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def path(self) -> _builtins.str:
+    def path(self) -> Optional[_builtins.str]:
         """
         Path an `http` check requests. Unset keeps the detected endpoint.
         """
@@ -1028,7 +1053,7 @@ class GetDeploymentHealthChecksStartupResult(dict):
 
     @_builtins.property
     @pulumi.getter(name="periodSeconds")
-    def period_seconds(self) -> _builtins.int:
+    def period_seconds(self) -> Optional[_builtins.int]:
         """
         Seconds between checks, 1 to 3600. Unset keeps the platform default.
         """
@@ -1036,7 +1061,7 @@ class GetDeploymentHealthChecksStartupResult(dict):
 
     @_builtins.property
     @pulumi.getter(name="timeoutSeconds")
-    def timeout_seconds(self) -> _builtins.int:
+    def timeout_seconds(self) -> Optional[_builtins.int]:
         """
         Seconds a check may take, 1 to 3600. Unset keeps the platform default.
         """
@@ -1044,7 +1069,7 @@ class GetDeploymentHealthChecksStartupResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> Optional[_builtins.str]:
         """
         `http` or `tcp`. Unset keeps the detected type.
         """
@@ -1055,16 +1080,17 @@ class GetDeploymentHealthChecksStartupResult(dict):
 class GetDeploymentVolumeResult(dict):
     def __init__(__self__, *,
                  path: _builtins.str,
-                 purpose: _builtins.str,
-                 size_gb: _builtins.int):
+                 size_gb: _builtins.int,
+                 purpose: Optional[_builtins.str] = None):
         """
         :param _builtins.str path: Absolute path the volume is mounted at in the container.
-        :param _builtins.str purpose: What the volume is for, as a note.
         :param _builtins.int size_gb: Size in GB. Defaults to 10. Clusters on Hetzner and GCP need at least 10, which the API checks when it is applied.
+        :param _builtins.str purpose: What the volume is for, as a note.
         """
         pulumi.set(__self__, "path", path)
-        pulumi.set(__self__, "purpose", purpose)
         pulumi.set(__self__, "size_gb", size_gb)
+        if purpose is not None:
+            pulumi.set(__self__, "purpose", purpose)
 
     @_builtins.property
     @pulumi.getter
@@ -1075,19 +1101,19 @@ class GetDeploymentVolumeResult(dict):
         return pulumi.get(self, "path")
 
     @_builtins.property
-    @pulumi.getter
-    def purpose(self) -> _builtins.str:
-        """
-        What the volume is for, as a note.
-        """
-        return pulumi.get(self, "purpose")
-
-    @_builtins.property
     @pulumi.getter(name="sizeGb")
     def size_gb(self) -> _builtins.int:
         """
         Size in GB. Defaults to 10. Clusters on Hetzner and GCP need at least 10, which the API checks when it is applied.
         """
         return pulumi.get(self, "size_gb")
+
+    @_builtins.property
+    @pulumi.getter
+    def purpose(self) -> Optional[_builtins.str]:
+        """
+        What the volume is for, as a note.
+        """
+        return pulumi.get(self, "purpose")
 
 

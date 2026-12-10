@@ -7,7 +7,7 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * An application deployed to a Mengi Cloud cluster, from a container image or a Helm chart. Create and update wait until the deployment runs. A create that fails deletes what it created and reports the reason. Changing `clusterId`, `deploymentType`, `helmRepoUrl` or `helmChartName` replaces the deployment.
+ * An application deployed to a Mengi Cloud cluster, from a container image or a Helm chart. Create and update wait until the deployment runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of the deployment: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `clusterId`, `deploymentType`, `helmRepoUrl` or `helmChartName` replaces the deployment.
  *
  * ## Example Usage
  *
@@ -15,13 +15,15 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as mengi from "@mengicloud/pulumi";
  *
+ * const config = new pulumi.Config();
+ * const dbPassword = config.require("dbPassword");
  * const prod = mengi.getCluster({
  *     name: "prod-eu",
  * });
- * const dbPassword = new mengi.Secret("db_password", {
+ * const dbPasswordSecret = new mengi.Secret("db_password", {
  *     name: "DB_PASSWORD",
  *     organizationId: prod.then(prod => prod.organizationId),
- *     value: dbPasswordConfig,
+ *     value: dbPassword,
  * });
  * const web = new mengi.Deployment("web", {
  *     name: "web",
@@ -36,7 +38,7 @@ import * as utilities from "./utilities";
  *         },
  *         {
  *             name: "DB_PASSWORD",
- *             secretRef: dbPassword.key,
+ *             secretRef: dbPasswordSecret.key,
  *         },
  *     ],
  *     volumes: [{

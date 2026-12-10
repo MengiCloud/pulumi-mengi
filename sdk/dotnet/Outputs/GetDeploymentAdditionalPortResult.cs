@@ -16,7 +16,7 @@ namespace Pulumi.Mengi.Outputs
         /// <summary>
         /// Port name: 1 to 15 lower-case letters, digits or `-`, with at least one letter, not starting or ending with `-`, and not `Http`. Unset means `port-&lt;port&gt;`.
         /// </summary>
-        public readonly string Name;
+        public readonly string? Name;
         /// <summary>
         /// Container port.
         /// </summary>
@@ -24,15 +24,15 @@ namespace Pulumi.Mengi.Outputs
         /// <summary>
         /// `TCP` or `UDP`. Unset means TCP.
         /// </summary>
-        public readonly string Protocol;
+        public readonly string? Protocol;
 
         [OutputConstructor]
         private GetDeploymentAdditionalPortResult(
-            string name,
+            string? name,
 
             int port,
 
-            string protocol)
+            string? protocol)
         {
             Name = name;
             Port = port;

@@ -62,7 +62,7 @@ type LookupDeploymentResult struct {
 	// Replaces the image's CMD. Docker deployments only.
 	Args []string `pulumi:"args"`
 	// Scheduled backups of the deployment: its workload configuration, secrets and volume data. Turning them on needs a dedicated cluster.
-	Backups GetDeploymentBackups `pulumi:"backups"`
+	Backups *GetDeploymentBackups `pulumi:"backups"`
 	// ID of the cluster the deployment runs on.
 	ClusterId string `pulumi:"clusterId"`
 	// Replaces the image's ENTRYPOINT. It runs without a shell: for one, use `["sh", "-c"]` and put the script in `args`. Docker deployments only.
@@ -86,7 +86,7 @@ type LookupDeploymentResult struct {
 	// Whether this deployment answers the DNS failover health probe, so that DNS failover follows its health. Turn it on for one deployment per cluster.
 	FailoverHealthRoute bool `pulumi:"failoverHealthRoute"`
 	// Container health checks. A check left out keeps automatic detection and the platform's default timings. Set at least one check.
-	HealthChecks GetDeploymentHealthChecks `pulumi:"healthChecks"`
+	HealthChecks *GetDeploymentHealthChecks `pulumi:"healthChecks"`
 	// Name of the Helm chart. Required when `deploymentType` is `helm`.
 	HelmChartName string `pulumi:"helmChartName"`
 	// Version of the Helm chart.
@@ -166,8 +166,8 @@ func (o LookupDeploymentResultOutput) Args() pulumi.StringArrayOutput {
 }
 
 // Scheduled backups of the deployment: its workload configuration, secrets and volume data. Turning them on needs a dedicated cluster.
-func (o LookupDeploymentResultOutput) Backups() GetDeploymentBackupsOutput {
-	return o.ApplyT(func(v LookupDeploymentResult) GetDeploymentBackups { return v.Backups }).(GetDeploymentBackupsOutput)
+func (o LookupDeploymentResultOutput) Backups() GetDeploymentBackupsPtrOutput {
+	return o.ApplyT(func(v LookupDeploymentResult) *GetDeploymentBackups { return v.Backups }).(GetDeploymentBackupsPtrOutput)
 }
 
 // ID of the cluster the deployment runs on.
@@ -226,8 +226,8 @@ func (o LookupDeploymentResultOutput) FailoverHealthRoute() pulumi.BoolOutput {
 }
 
 // Container health checks. A check left out keeps automatic detection and the platform's default timings. Set at least one check.
-func (o LookupDeploymentResultOutput) HealthChecks() GetDeploymentHealthChecksOutput {
-	return o.ApplyT(func(v LookupDeploymentResult) GetDeploymentHealthChecks { return v.HealthChecks }).(GetDeploymentHealthChecksOutput)
+func (o LookupDeploymentResultOutput) HealthChecks() GetDeploymentHealthChecksPtrOutput {
+	return o.ApplyT(func(v LookupDeploymentResult) *GetDeploymentHealthChecks { return v.HealthChecks }).(GetDeploymentHealthChecksPtrOutput)
 }
 
 // Name of the Helm chart. Required when `deploymentType` is `helm`.

@@ -177,7 +177,7 @@ export interface GetDeploymentAdditionalPort {
     /**
      * Port name: 1 to 15 lower-case letters, digits or `-`, with at least one letter, not starting or ending with `-`, and not `http`. Unset means `port-<port>`.
      */
-    name: string;
+    name?: string;
     /**
      * Container port.
      */
@@ -185,7 +185,7 @@ export interface GetDeploymentAdditionalPort {
     /**
      * `TCP` or `UDP`. Unset means TCP.
      */
-    protocol: string;
+    protocol?: string;
 }
 
 export interface GetDeploymentBackups {
@@ -211,26 +211,26 @@ export interface GetDeploymentEnvironmentVariable {
     /**
      * Key of a stored secret to read the value from, such as the `key` of a secret.
      */
-    secretRef: string;
+    secretRef?: string;
     /**
      * Plain value. Exactly one of `value` and `secretRef` must be set.
      */
-    value: string;
+    value?: string;
 }
 
 export interface GetDeploymentHealthChecks {
     /**
      * Restarts the container while it fails.
      */
-    liveness: outputs.GetDeploymentHealthChecksLiveness;
+    liveness?: outputs.GetDeploymentHealthChecksLiveness;
     /**
      * Takes the container out of service while it fails.
      */
-    readiness: outputs.GetDeploymentHealthChecksReadiness;
+    readiness?: outputs.GetDeploymentHealthChecksReadiness;
     /**
      * Holds off the other checks until it succeeds once, for apps that start slowly: `failureThreshold` times `periodSeconds` is the longest start-up time.
      */
-    startup: outputs.GetDeploymentHealthChecksStartup;
+    startup?: outputs.GetDeploymentHealthChecksStartup;
 }
 
 export interface GetDeploymentHealthChecksLiveness {
@@ -241,27 +241,27 @@ export interface GetDeploymentHealthChecksLiveness {
     /**
      * Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.
      */
-    failureThreshold: number;
+    failureThreshold?: number;
     /**
      * Seconds before the first check, 0 to 3600. Unset keeps the platform default.
      */
-    initialDelaySeconds: number;
+    initialDelaySeconds?: number;
     /**
      * Path an `http` check requests. Unset keeps the detected endpoint.
      */
-    path: string;
+    path?: string;
     /**
      * Seconds between checks, 1 to 3600. Unset keeps the platform default.
      */
-    periodSeconds: number;
+    periodSeconds?: number;
     /**
      * Seconds a check may take, 1 to 3600. Unset keeps the platform default.
      */
-    timeoutSeconds: number;
+    timeoutSeconds?: number;
     /**
      * `http` or `tcp`. Unset keeps the detected type.
      */
-    type: string;
+    type?: string;
 }
 
 export interface GetDeploymentHealthChecksReadiness {
@@ -272,27 +272,27 @@ export interface GetDeploymentHealthChecksReadiness {
     /**
      * Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.
      */
-    failureThreshold: number;
+    failureThreshold?: number;
     /**
      * Seconds before the first check, 0 to 3600. Unset keeps the platform default.
      */
-    initialDelaySeconds: number;
+    initialDelaySeconds?: number;
     /**
      * Path an `http` check requests. Unset keeps the detected endpoint.
      */
-    path: string;
+    path?: string;
     /**
      * Seconds between checks, 1 to 3600. Unset keeps the platform default.
      */
-    periodSeconds: number;
+    periodSeconds?: number;
     /**
      * Seconds a check may take, 1 to 3600. Unset keeps the platform default.
      */
-    timeoutSeconds: number;
+    timeoutSeconds?: number;
     /**
      * `http` or `tcp`. Unset keeps the detected type.
      */
-    type: string;
+    type?: string;
 }
 
 export interface GetDeploymentHealthChecksStartup {
@@ -303,27 +303,27 @@ export interface GetDeploymentHealthChecksStartup {
     /**
      * Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.
      */
-    failureThreshold: number;
+    failureThreshold?: number;
     /**
      * Seconds before the first check, 0 to 3600. Unset keeps the platform default.
      */
-    initialDelaySeconds: number;
+    initialDelaySeconds?: number;
     /**
      * Path an `http` check requests. Unset keeps the detected endpoint.
      */
-    path: string;
+    path?: string;
     /**
      * Seconds between checks, 1 to 3600. Unset keeps the platform default.
      */
-    periodSeconds: number;
+    periodSeconds?: number;
     /**
      * Seconds a check may take, 1 to 3600. Unset keeps the platform default.
      */
-    timeoutSeconds: number;
+    timeoutSeconds?: number;
     /**
      * `http` or `tcp`. Unset keeps the detected type.
      */
-    type: string;
+    type?: string;
 }
 
 export interface GetDeploymentVolume {
@@ -334,7 +334,7 @@ export interface GetDeploymentVolume {
     /**
      * What the volume is for, as a note.
      */
-    purpose: string;
+    purpose?: string;
     /**
      * Size in GB. Defaults to 10. Clusters on Hetzner and GCP need at least 10, which the API checks when it is applied.
      */

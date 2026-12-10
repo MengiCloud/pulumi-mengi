@@ -43,10 +43,6 @@ import (
 //						Value: pulumi.String(main.ConnectionHost),
 //					},
 //					&mengi.DeploymentEnvironmentVariableArgs{
-//						Name:  pulumi.String("DB_PORT"),
-//						Value: pulumi.Int(main.ConnectionPort),
-//					},
-//					&mengi.DeploymentEnvironmentVariableArgs{
 //						Name:  pulumi.String("DB_NAME"),
 //						Value: pulumi.String(main.DatabaseName),
 //					},

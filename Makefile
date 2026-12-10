@@ -27,8 +27,9 @@ schema: tfgen
 	bin/$(TFGEN) schema --out provider/cmd/$(PROVIDER)
 
 # Each SDK directory is rewritten whole, so nothing a resource no longer
-# needs stays behind. sdk/go.mod sits outside them.
-sdks: tfgen
+# needs stays behind. sdk/go.mod sits outside them. The SDKs are generated
+# from the schema on disk, so it comes first, also under make -j.
+sdks: schema
 	rm -rf sdk/nodejs sdk/python sdk/go sdk/dotnet
 	bin/$(TFGEN) nodejs --out sdk/nodejs/
 	bin/$(TFGEN) python --out sdk/python/

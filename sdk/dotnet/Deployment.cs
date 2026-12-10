@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Mengi
 {
     /// <summary>
-    /// An application deployed to a Mengi Cloud cluster, from a container image or a Helm chart. Create and update wait until the deployment runs. A create that fails deletes what it created and reports the reason. Changing `ClusterId`, `DeploymentType`, `HelmRepoUrl` or `HelmChartName` replaces the deployment.
+    /// An application deployed to a Mengi Cloud cluster, from a container image or a Helm chart. Create and update wait until the deployment runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of the deployment: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `ClusterId`, `DeploymentType`, `HelmRepoUrl` or `HelmChartName` replaces the deployment.
     /// 
     /// ## Example Usage
     /// 
@@ -22,16 +22,18 @@ namespace Pulumi.Mengi
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
+    ///     var config = new Config();
+    ///     var dbPassword = config.Require("dbPassword");
     ///     var prod = Mengi.GetCluster.Invoke(new()
     ///     {
     ///         Name = "prod-eu",
     ///     });
     /// 
-    ///     var dbPassword = new Mengi.Secret("db_password", new()
+    ///     var dbPasswordSecret = new Mengi.Secret("db_password", new()
     ///     {
     ///         Name = "DB_PASSWORD",
     ///         OrganizationId = prod.Apply(getClusterResult =&gt; getClusterResult.OrganizationId),
-    ///         Value = dbPasswordConfig,
+    ///         Value = dbPassword,
     ///     });
     /// 
     ///     var web = new Mengi.Deployment("web", new()
@@ -51,7 +53,7 @@ namespace Pulumi.Mengi
     ///             new Mengi.Inputs.DeploymentEnvironmentVariableArgs
     ///             {
     ///                 Name = "DB_PASSWORD",
-    ///                 SecretRef = dbPassword.Key,
+    ///                 SecretRef = dbPasswordSecret.Key,
     ///             },
     ///         },
     ///         Volumes = new[]

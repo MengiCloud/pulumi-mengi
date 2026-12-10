@@ -43,11 +43,6 @@ namespace Pulumi.Mengi
         ///             },
         ///             new Mengi.Inputs.DeploymentEnvironmentVariableArgs
         ///             {
-        ///                 Name = "DB_PORT",
-        ///                 Value = main.Apply(getDatabaseResult =&gt; getDatabaseResult.ConnectionPort),
-        ///             },
-        ///             new Mengi.Inputs.DeploymentEnvironmentVariableArgs
-        ///             {
         ///                 Name = "DB_NAME",
         ///                 Value = main.Apply(getDatabaseResult =&gt; getDatabaseResult.DatabaseName),
         ///             },
@@ -92,11 +87,6 @@ namespace Pulumi.Mengi
         ///             },
         ///             new Mengi.Inputs.DeploymentEnvironmentVariableArgs
         ///             {
-        ///                 Name = "DB_PORT",
-        ///                 Value = main.Apply(getDatabaseResult =&gt; getDatabaseResult.ConnectionPort),
-        ///             },
-        ///             new Mengi.Inputs.DeploymentEnvironmentVariableArgs
-        ///             {
         ///                 Name = "DB_NAME",
         ///                 Value = main.Apply(getDatabaseResult =&gt; getDatabaseResult.DatabaseName),
         ///             },
@@ -138,11 +128,6 @@ namespace Pulumi.Mengi
         ///             {
         ///                 Name = "DB_HOST",
         ///                 Value = main.Apply(getDatabaseResult =&gt; getDatabaseResult.ConnectionHost),
-        ///             },
-        ///             new Mengi.Inputs.DeploymentEnvironmentVariableArgs
-        ///             {
-        ///                 Name = "DB_PORT",
-        ///                 Value = main.Apply(getDatabaseResult =&gt; getDatabaseResult.ConnectionPort),
         ///             },
         ///             new Mengi.Inputs.DeploymentEnvironmentVariableArgs
         ///             {

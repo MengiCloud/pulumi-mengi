@@ -187,7 +187,7 @@ class GetDatabaseResult:
 
     @_builtins.property
     @pulumi.getter
-    def extensions(self) -> Sequence[_builtins.str]:
+    def extensions(self) -> Optional[Sequence[_builtins.str]]:
         """
         Database extensions that are installed.
         """
@@ -335,10 +335,6 @@ def get_database(id: Optional[_builtins.str] = None,
                 "value": main.connection_host,
             },
             {
-                "name": "DB_PORT",
-                "value": main.connection_port,
-            },
-            {
                 "name": "DB_NAME",
                 "value": main.database_name,
             },
@@ -397,10 +393,6 @@ def get_database_output(id: pulumi.Input[Optional[_builtins.str]] = None,
             {
                 "name": "DB_HOST",
                 "value": main.connection_host,
-            },
-            {
-                "name": "DB_PORT",
-                "value": main.connection_port,
             },
             {
                 "name": "DB_NAME",

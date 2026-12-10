@@ -45,15 +45,15 @@ export interface GetDeploymentResult {
     /**
      * Extra container ports, reachable inside the cluster through the deployment's service. The ingress keeps routing to `containerPort`.
      */
-    readonly additionalPorts: outputs.GetDeploymentAdditionalPort[];
+    readonly additionalPorts?: outputs.GetDeploymentAdditionalPort[];
     /**
      * Replaces the image's CMD. Docker deployments only.
      */
-    readonly args: string[];
+    readonly args?: string[];
     /**
      * Scheduled backups of the deployment: its workload configuration, secrets and volume data. Turning them on needs a dedicated cluster.
      */
-    readonly backups: outputs.GetDeploymentBackups;
+    readonly backups?: outputs.GetDeploymentBackups;
     /**
      * ID of the cluster the deployment runs on.
      */
@@ -61,7 +61,7 @@ export interface GetDeploymentResult {
     /**
      * Replaces the image's ENTRYPOINT. It runs without a shell: for one, use `["sh", "-c"]` and put the script in `args`. Docker deployments only.
      */
-    readonly command: string[];
+    readonly command?: string[];
     /**
      * Port the container listens on. Defaults to 8080.
      */
@@ -93,7 +93,7 @@ export interface GetDeploymentResult {
     /**
      * Environment variables of the container.
      */
-    readonly environmentVariables: outputs.GetDeploymentEnvironmentVariable[];
+    readonly environmentVariables?: outputs.GetDeploymentEnvironmentVariable[];
     /**
      * Whether this deployment answers the DNS failover health probe, so that DNS failover follows its health. Turn it on for one deployment per cluster.
      */
@@ -101,7 +101,7 @@ export interface GetDeploymentResult {
     /**
      * Container health checks. A check left out keeps automatic detection and the platform's default timings. Set at least one check.
      */
-    readonly healthChecks: outputs.GetDeploymentHealthChecks;
+    readonly healthChecks?: outputs.GetDeploymentHealthChecks;
     /**
      * Name of the Helm chart. Required when `deploymentType` is `helm`.
      */
@@ -173,7 +173,7 @@ export interface GetDeploymentResult {
     /**
      * Persistent volumes mounted into the container.
      */
-    readonly volumes: outputs.GetDeploymentVolume[];
+    readonly volumes?: outputs.GetDeploymentVolume[];
 }
 /**
  * Reads a deployment by its ID.

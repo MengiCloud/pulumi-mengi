@@ -20,43 +20,43 @@ namespace Pulumi.Mengi.Outputs
         /// <summary>
         /// Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.
         /// </summary>
-        public readonly int FailureThreshold;
+        public readonly int? FailureThreshold;
         /// <summary>
         /// Seconds before the first check, 0 to 3600. Unset keeps the platform default.
         /// </summary>
-        public readonly int InitialDelaySeconds;
+        public readonly int? InitialDelaySeconds;
         /// <summary>
         /// Path an `Http` check requests. Unset keeps the detected endpoint.
         /// </summary>
-        public readonly string Path;
+        public readonly string? Path;
         /// <summary>
         /// Seconds between checks, 1 to 3600. Unset keeps the platform default.
         /// </summary>
-        public readonly int PeriodSeconds;
+        public readonly int? PeriodSeconds;
         /// <summary>
         /// Seconds a check may take, 1 to 3600. Unset keeps the platform default.
         /// </summary>
-        public readonly int TimeoutSeconds;
+        public readonly int? TimeoutSeconds;
         /// <summary>
         /// `Http` or `Tcp`. Unset keeps the detected type.
         /// </summary>
-        public readonly string Type;
+        public readonly string? Type;
 
         [OutputConstructor]
         private GetDeploymentHealthChecksLivenessResult(
             bool enabled,
 
-            int failureThreshold,
+            int? failureThreshold,
 
-            int initialDelaySeconds,
+            int? initialDelaySeconds,
 
-            string path,
+            string? path,
 
-            int periodSeconds,
+            int? periodSeconds,
 
-            int timeoutSeconds,
+            int? timeoutSeconds,
 
-            string type)
+            string? type)
         {
             Enabled = enabled;
             FailureThreshold = failureThreshold;

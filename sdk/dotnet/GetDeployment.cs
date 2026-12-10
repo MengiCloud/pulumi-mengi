@@ -140,7 +140,7 @@ namespace Pulumi.Mengi
         /// <summary>
         /// Scheduled backups of the deployment: its workload configuration, secrets and volume data. Turning them on needs a dedicated cluster.
         /// </summary>
-        public readonly Outputs.GetDeploymentBackupsResult Backups;
+        public readonly Outputs.GetDeploymentBackupsResult? Backups;
         /// <summary>
         /// ID of the cluster the deployment runs on.
         /// </summary>
@@ -188,7 +188,7 @@ namespace Pulumi.Mengi
         /// <summary>
         /// Container health checks. A check left out keeps automatic detection and the platform's default timings. Set at least one check.
         /// </summary>
-        public readonly Outputs.GetDeploymentHealthChecksResult HealthChecks;
+        public readonly Outputs.GetDeploymentHealthChecksResult? HealthChecks;
         /// <summary>
         /// Name of the Helm chart. Required when `DeploymentType` is `Helm`.
         /// </summary>
@@ -268,7 +268,7 @@ namespace Pulumi.Mengi
 
             ImmutableArray<string> args,
 
-            Outputs.GetDeploymentBackupsResult backups,
+            Outputs.GetDeploymentBackupsResult? backups,
 
             string clusterId,
 
@@ -292,7 +292,7 @@ namespace Pulumi.Mengi
 
             bool failoverHealthRoute,
 
-            Outputs.GetDeploymentHealthChecksResult healthChecks,
+            Outputs.GetDeploymentHealthChecksResult? healthChecks,
 
             string helmChartName,
 

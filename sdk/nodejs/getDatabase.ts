@@ -26,10 +26,6 @@ import * as utilities from "./utilities";
  *             value: main.then(main => main.connectionHost),
  *         },
  *         {
- *             name: "DB_PORT",
- *             value: main.then(main => main.connectionPort),
- *         },
- *         {
  *             name: "DB_NAME",
  *             value: main.then(main => main.databaseName),
  *         },
@@ -105,7 +101,7 @@ export interface GetDatabaseResult {
     /**
      * Database extensions that are installed.
      */
-    readonly extensions: string[];
+    readonly extensions?: string[];
     /**
      * Whether the database is reachable from outside the cluster.
      */
@@ -171,10 +167,6 @@ export interface GetDatabaseResult {
  *         {
  *             name: "DB_HOST",
  *             value: main.then(main => main.connectionHost),
- *         },
- *         {
- *             name: "DB_PORT",
- *             value: main.then(main => main.connectionPort),
  *         },
  *         {
  *             name: "DB_NAME",

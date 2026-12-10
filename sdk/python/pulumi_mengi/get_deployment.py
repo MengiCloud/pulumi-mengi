@@ -130,7 +130,7 @@ class GetDeploymentResult:
 
     @_builtins.property
     @pulumi.getter(name="additionalPorts")
-    def additional_ports(self) -> Sequence['outputs.GetDeploymentAdditionalPortResult']:
+    def additional_ports(self) -> Optional[Sequence['outputs.GetDeploymentAdditionalPortResult']]:
         """
         Extra container ports, reachable inside the cluster through the deployment's service. The ingress keeps routing to `container_port`.
         """
@@ -138,7 +138,7 @@ class GetDeploymentResult:
 
     @_builtins.property
     @pulumi.getter
-    def args(self) -> Sequence[_builtins.str]:
+    def args(self) -> Optional[Sequence[_builtins.str]]:
         """
         Replaces the image's CMD. Docker deployments only.
         """
@@ -146,7 +146,7 @@ class GetDeploymentResult:
 
     @_builtins.property
     @pulumi.getter
-    def backups(self) -> 'outputs.GetDeploymentBackupsResult':
+    def backups(self) -> Optional['outputs.GetDeploymentBackupsResult']:
         """
         Scheduled backups of the deployment: its workload configuration, secrets and volume data. Turning them on needs a dedicated cluster.
         """
@@ -162,7 +162,7 @@ class GetDeploymentResult:
 
     @_builtins.property
     @pulumi.getter
-    def command(self) -> Sequence[_builtins.str]:
+    def command(self) -> Optional[Sequence[_builtins.str]]:
         """
         Replaces the image's ENTRYPOINT. It runs without a shell: for one, use `["sh", "-c"]` and put the script in `args`. Docker deployments only.
         """
@@ -226,7 +226,7 @@ class GetDeploymentResult:
 
     @_builtins.property
     @pulumi.getter(name="environmentVariables")
-    def environment_variables(self) -> Sequence['outputs.GetDeploymentEnvironmentVariableResult']:
+    def environment_variables(self) -> Optional[Sequence['outputs.GetDeploymentEnvironmentVariableResult']]:
         """
         Environment variables of the container.
         """
@@ -242,7 +242,7 @@ class GetDeploymentResult:
 
     @_builtins.property
     @pulumi.getter(name="healthChecks")
-    def health_checks(self) -> 'outputs.GetDeploymentHealthChecksResult':
+    def health_checks(self) -> Optional['outputs.GetDeploymentHealthChecksResult']:
         """
         Container health checks. A check left out keeps automatic detection and the platform's default timings. Set at least one check.
         """
@@ -386,7 +386,7 @@ class GetDeploymentResult:
 
     @_builtins.property
     @pulumi.getter
-    def volumes(self) -> Sequence['outputs.GetDeploymentVolumeResult']:
+    def volumes(self) -> Optional[Sequence['outputs.GetDeploymentVolumeResult']]:
         """
         Persistent volumes mounted into the container.
         """

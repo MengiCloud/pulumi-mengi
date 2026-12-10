@@ -18,7 +18,11 @@ var Version = "0.0.0-alpha.0+dev"
 
 // deploymentFields keeps command singular, as in the Terraform provider and
 // the container spec: the bridge would otherwise name the list "commands".
-var deploymentFields = map[string]*tfbridge.SchemaInfo{"command": {Name: "command"}}
+// Each caller gets its own map: markNullableLookupResults adds to the data
+// source's.
+func deploymentFields() map[string]*tfbridge.SchemaInfo {
+	return map[string]*tfbridge.SchemaInfo{"command": {Name: "command"}}
+}
 
 // Provider maps the Terraform provider to the Pulumi package mengi: each
 // mengi_<name> resource becomes mengi:index:<Name>, each data source
@@ -44,10 +48,10 @@ func Provider() tfbridge.ProviderInfo {
 			return append([]tfbridge.DocsEdit{pulumiWordingEdit()}, defaults...)
 		}},
 		Resources: map[string]*tfbridge.ResourceInfo{
-			"mengi_deployment": {Fields: deploymentFields},
+			"mengi_deployment": {Fields: deploymentFields()},
 		},
 		DataSources: map[string]*tfbridge.DataSourceInfo{
-			"mengi_deployment": {Fields: deploymentFields},
+			"mengi_deployment": {Fields: deploymentFields()},
 		},
 		JavaScript: &tfbridge.JavaScriptInfo{
 			PackageName: "@mengicloud/pulumi",
@@ -55,6 +59,8 @@ func Provider() tfbridge.ProviderInfo {
 		Python: &tfbridge.PythonInfo{
 			PackageName: "pulumi_mengi",
 			PyProject:   struct{ Enabled bool }{Enabled: true},
+			// The oldest Python the pulumi package the SDK needs supports.
+			PythonRequires: ">=3.10",
 		},
 		Golang: &tfbridge.GolangInfo{
 			ImportBasePath:                 "github.com/MengiCloud/pulumi-mengi/sdk/go/mengi",
@@ -66,5 +72,8 @@ func Provider() tfbridge.ProviderInfo {
 		},
 	}
 	p.MustComputeTokens(tokens.SingleModule("mengi_", "index", tokens.MakeStandard("mengi")))
+	if err := markNullableLookupResults(&p); err != nil {
+		panic(err)
+	}
 	return p
 }
