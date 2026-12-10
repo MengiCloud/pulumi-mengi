@@ -1,0 +1,152 @@
+package examples
+
+import (
+	"net/http"
+	"os"
+	"strings"
+	"testing"
+
+	"github.com/pulumi/pulumi/sdk/v3/go/auto/optpreview"
+)
+
+const (
+	deploymentType = "mengi:index/deployment:Deployment"
+	secretType     = "mengi:index/secret:Secret"
+)
+
+// TestAccLifecycle runs each SDK's program through create, a refresh that
+// finds nothing to change, an update, an import of what it created, and a
+// destroy, checking each step against the API.
+func TestAccLifecycle(t *testing.T) {
+	for _, lang := range languages {
+		t.Run(lang.name, func(t *testing.T) {
+			t.Parallel()
+			p := newProgram(t, lang, "")
+
+			up := p.Up(t)
+			deploymentID := outputString(t, up.Outputs, "deploymentId")
+			passwordID := outputString(t, up.Outputs, "passwordId")
+			for key, want := range map[string]string{
+				"clusterName":      os.Getenv(envAccClusterName),
+				"organizationSlug": os.Getenv(envAccOrganizationSlug),
+				"runningImage":     "nginx:1.27",
+			} {
+				if got := outputString(t, up.Outputs, key); got != want {
+					t.Errorf("output %s = %q, want %q", key, got, want)
+				}
+			}
+			p.wantDeployment(t, deploymentID, "nginx:1.27")
+			p.wantSecretValue(t, p.passwordName, p.password)
+			p.wantSecretValue(t, p.tokenName, p.token)
+			p.Preview(t, optpreview.Refresh(), optpreview.ExpectNoChanges())
+
+			// A new token is sent only once its version changes: the
+			// provider never reads it back, so it cannot see the change.
+			p.SetConfig(t, "image", "nginx:1.28")
+			newToken := "token-" + randomID(t)
+			p.setSecretConfig(t, "token", newToken)
+			p.SetConfig(t, "tokenVersion", "2")
+			up = p.Up(t)
+			if got := outputString(t, up.Outputs, "runningImage"); got != "nginx:1.28" {
+				t.Errorf("runningImage after the update = %q, want nginx:1.28", got)
+			}
+			p.wantDeployment(t, deploymentID, "nginx:1.28")
+			p.wantSecretValue(t, p.tokenName, newToken)
+			p.Preview(t, optpreview.Refresh(), optpreview.ExpectNoChanges())
+			p.wantNoPlaintext(t, map[string]string{
+				"the password": p.password, "the first token": p.token, "the second token": newToken,
+				"the API key": os.Getenv(envAPIKey),
+			})
+
+			// Forget the deployment and the password, then import both.
+			// An import does not read a secret's value, so the next up
+			// sends it once; nothing is created or replaced.
+			for _, r := range []struct{ typ, name string }{{deploymentType, "web"}, {secretType, "password"}} {
+				res := p.resource(t, r.typ, r.name)
+				if res == nil {
+					t.Fatalf("%s %s is not in the state", r.typ, r.name)
+				}
+				p.pulumi(t, "state", "delete", string(res.URN), "--yes")
+			}
+			p.Import(t, secretType, "password", passwordID, "")
+			p.Import(t, deploymentType, "web", deploymentID, "")
+			up = p.Up(t)
+			changes := *up.Summary.ResourceChanges
+			for op, n := range changes {
+				if op != "same" && op != "update" {
+					t.Errorf("up after the import: %d %s, want only same and update", n, op)
+				}
+			}
+			if n := changes["update"]; n != 1 {
+				t.Errorf("up after the import updated %d resources, want 1: the password's value", n)
+			}
+			p.Preview(t, optpreview.Refresh(), optpreview.ExpectNoChanges())
+			p.wantDeployment(t, deploymentID, "nginx:1.28")
+
+			p.Destroy(t)
+			if _, status := deploymentStatus(t, deploymentID); status != http.StatusNotFound {
+				t.Errorf("deployment %s after destroy: HTTP %d, want 404", deploymentID, status)
+			}
+			for _, name := range []string{p.passwordName, p.tokenName} {
+				if status := api(t, secretPath(name), nil); status != http.StatusNotFound {
+					t.Errorf("secret %s after destroy: HTTP %d, want 404", name, status)
+				}
+			}
+		})
+	}
+}
+
+// TestAccFailedCreateLeavesNothing has the fake worker fail the deployment
+// while its create waits: the up must fail, and neither the state nor the
+// API may keep the deployment.
+func TestAccFailedCreateLeavesNothing(t *testing.T) {
+	for _, lang := range languages {
+		t.Run(lang.name, func(t *testing.T) {
+			t.Parallel()
+			p := newProgram(t, lang, "-fail")
+
+			_, err := p.UpErr(t)
+			if err == nil {
+				t.Fatal("up succeeded; the fake worker fails every deployment whose name contains -fail")
+			}
+			if !strings.Contains(err.Error(), "fake worker: the image could not be pulled") {
+				t.Errorf("up failed without the deployment's error: %v", err)
+			}
+			if r := p.resource(t, deploymentType, "web"); r != nil {
+				t.Errorf("the failed deployment is in the state as %s", r.ID)
+			}
+			if left := deploymentsNamed(t, p.deploymentName); len(left) > 0 {
+				t.Errorf("the failed deployment is left in the API: %+v", left)
+			}
+		})
+	}
+}
+
+func (p *program) wantDeployment(t *testing.T, id, image string) {
+	t.Helper()
+	d, status := deploymentStatus(t, id)
+	if status != http.StatusOK || d.Status != "running" || d.DockerImage != image {
+		t.Errorf("deployment %s: HTTP %d, status %q, image %q; want 200, running, %s",
+			id, status, d.Status, d.DockerImage, image)
+	}
+}
+
+func (p *program) wantSecretValue(t *testing.T, name, want string) {
+	t.Helper()
+	if got, status := secretValue(t, name); status != http.StatusOK || got != want {
+		t.Errorf("secret %s: HTTP %d, value %q; want 200, %q", name, status, got, want)
+	}
+}
+
+// wantNoPlaintext checks that no value of secrets is in the state in plain
+// text. A failure names the value, never prints it.
+func (p *program) wantNoPlaintext(t *testing.T, secrets map[string]string) {
+	t.Helper()
+	// Not ExportStack: the Automation API exports with --show-secrets.
+	state := p.pulumi(t, "stack", "export")
+	for what, v := range secrets {
+		if strings.Contains(state, v) {
+			t.Errorf("the state holds %s in plain text", what)
+		}
+	}
+}

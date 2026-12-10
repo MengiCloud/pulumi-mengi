@@ -1,0 +1,21 @@
+[project]
+  name = "pulumi_mengi"
+  description = "Manage Mengi Cloud deployments, secrets and more."
+  dependencies = ["packaging>=24.0", "pulumi>=3.269.0,<4.0.0", "semver>=2.8.1", "typing-extensions>=4.11,<5; python_version < \"3.11\""]
+  keywords = ["mengi", "kubernetes", "category/cloud"]
+  license = "MPL-2.0"
+  readme = "README.md"
+  requires-python = ">=3.10"
+  version = "0.0.0"
+  [project.urls]
+    Homepage = "https://mengi.cloud"
+    Repository = "https://github.com/MengiCloud/pulumi-mengi"
+
+[build-system]
+  requires = ["setuptools>=77.0"]
+  build-backend = "setuptools.build_meta"
+
+[tool]
+  [tool.setuptools]
+    [tool.setuptools.package-data]
+      pulumi_mengi = ["py.typed", "pulumi-plugin.json"]

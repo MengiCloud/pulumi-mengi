@@ -1,0 +1,9 @@
+# Build output
+/bin/
+/dist/
+sdk/nodejs/package-lock.json
+sdk/python/bin/
+sdk/dotnet/version.txt
+
+# Acceptance test stack state
+/.acc/

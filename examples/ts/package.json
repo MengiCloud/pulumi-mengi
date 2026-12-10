@@ -1,0 +1,11 @@
+{
+    "name": "mengi-example-ts",
+    "main": "index.ts",
+    "devDependencies": {
+        "@types/node": "^20"
+    },
+    "dependencies": {
+        "@mengicloud/pulumi": "latest",
+        "@pulumi/pulumi": "^3.0.0"
+    }
+}
