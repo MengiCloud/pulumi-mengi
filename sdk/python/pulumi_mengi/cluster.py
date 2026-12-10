@@ -1075,7 +1075,7 @@ class Cluster(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="egressIp")
-    def egress_ip(self) -> pulumi.Output[_builtins.str]:
+    def egress_ip(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Fixed IP address the cluster's outbound traffic comes from, when it has one.
         """
@@ -1083,7 +1083,7 @@ class Cluster(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def endpoint(self) -> pulumi.Output[_builtins.str]:
+    def endpoint(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         URL of the cluster's Kubernetes API server, from `kubeconfig`.
         """
@@ -1091,7 +1091,7 @@ class Cluster(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def kubeconfig(self) -> pulumi.Output[_builtins.str]:
+    def kubeconfig(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Kubeconfig with administrator access to the cluster; null until it has one, and when the API key's user is not an administrator of the cluster's organization.
         """

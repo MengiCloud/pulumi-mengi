@@ -107,15 +107,15 @@ export class Cluster extends pulumi.CustomResource {
     /**
      * Fixed IP address the cluster's outbound traffic comes from, when it has one.
      */
-    declare public /*out*/ readonly egressIp: pulumi.Output<string>;
+    declare public /*out*/ readonly egressIp: pulumi.Output<string | undefined>;
     /**
      * URL of the cluster's Kubernetes API server, from `kubeconfig`.
      */
-    declare public /*out*/ readonly endpoint: pulumi.Output<string>;
+    declare public /*out*/ readonly endpoint: pulumi.Output<string | undefined>;
     /**
      * Kubeconfig with administrator access to the cluster; null until it has one, and when the API key's user is not an administrator of the cluster's organization.
      */
-    declare public /*out*/ readonly kubeconfig: pulumi.Output<string>;
+    declare public /*out*/ readonly kubeconfig: pulumi.Output<string | undefined>;
     /**
      * Kubernetes minor version, such as `1.36`. Unset at create, the cloud provider's default. Setting it to the next minor version upgrades the cluster: one minor version at a time, never down. It changes once an upgrade completes.
      */

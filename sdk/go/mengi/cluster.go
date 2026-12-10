@@ -81,11 +81,11 @@ type Cluster struct {
 	// ID of a validated DNS credential whose domain the cluster manages DNS records in. Unset, none: removing it detaches the credential.
 	DnsCredentialId pulumi.StringPtrOutput `pulumi:"dnsCredentialId"`
 	// Fixed IP address the cluster's outbound traffic comes from, when it has one.
-	EgressIp pulumi.StringOutput `pulumi:"egressIp"`
+	EgressIp pulumi.StringPtrOutput `pulumi:"egressIp"`
 	// URL of the cluster's Kubernetes API server, from `kubeconfig`.
-	Endpoint pulumi.StringOutput `pulumi:"endpoint"`
+	Endpoint pulumi.StringPtrOutput `pulumi:"endpoint"`
 	// Kubeconfig with administrator access to the cluster; null until it has one, and when the API key's user is not an administrator of the cluster's organization.
-	Kubeconfig pulumi.StringOutput `pulumi:"kubeconfig"`
+	Kubeconfig pulumi.StringPtrOutput `pulumi:"kubeconfig"`
 	// Kubernetes minor version, such as `1.36`. Unset at create, the cloud provider's default. Setting it to the next minor version upgrades the cluster: one minor version at a time, never down. It changes once an upgrade completes.
 	KubernetesMinor pulumi.StringOutput `pulumi:"kubernetesMinor"`
 	// Kubernetes release the cluster was built with or last upgraded to, as its cloud provider names it.
@@ -461,18 +461,18 @@ func (o ClusterOutput) DnsCredentialId() pulumi.StringPtrOutput {
 }
 
 // Fixed IP address the cluster's outbound traffic comes from, when it has one.
-func (o ClusterOutput) EgressIp() pulumi.StringOutput {
-	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.EgressIp }).(pulumi.StringOutput)
+func (o ClusterOutput) EgressIp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.EgressIp }).(pulumi.StringPtrOutput)
 }
 
 // URL of the cluster's Kubernetes API server, from `kubeconfig`.
-func (o ClusterOutput) Endpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.Endpoint }).(pulumi.StringOutput)
+func (o ClusterOutput) Endpoint() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.Endpoint }).(pulumi.StringPtrOutput)
 }
 
 // Kubeconfig with administrator access to the cluster; null until it has one, and when the API key's user is not an administrator of the cluster's organization.
-func (o ClusterOutput) Kubeconfig() pulumi.StringOutput {
-	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.Kubeconfig }).(pulumi.StringOutput)
+func (o ClusterOutput) Kubeconfig() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.Kubeconfig }).(pulumi.StringPtrOutput)
 }
 
 // Kubernetes minor version, such as `1.36`. Unset at create, the cloud provider's default. Setting it to the next minor version upgrades the cluster: one minor version at a time, never down. It changes once an upgrade completes.
