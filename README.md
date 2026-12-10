@@ -121,3 +121,5 @@ make provider build_nodejs build_python
 make testacc ACC_ENV=<terraform-provider-mengi>/.acc/env
 <terraform-provider-mengi>/scripts/acc-stack.sh down
 ```
+
+Releases are made by the Release workflow; [RELEASING.md](RELEASING.md) says how.
