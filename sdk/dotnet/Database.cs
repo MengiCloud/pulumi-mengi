@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Mengi
 {
     /// <summary>
-    /// A managed PostgreSQL or MySQL database on a Mengi Cloud cluster. Create and update wait until the database runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `Name`, `ClusterId`, `Engine`, `EngineVersion`, `Tier`, `DatabaseName` or `RestoreFromDatabaseId` replaces the database, which deletes its data: the `Protect` resource option guards against that. A database whose last change failed (status `Error`) gets the change again on the next `pulumi up`, which retries it. The password is not part of it: it is in the Kubernetes secret `ConnectionSecretName` in the cluster, and among the organization's secrets for deployments to reference.
+    /// A managed PostgreSQL or MySQL database on a Mengi Cloud cluster. Create and update wait until the database runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `Name`, `ClusterId`, `Engine`, `EngineVersion`, `Tier`, `DatabaseName` or `RestoreFromDatabaseId` replaces the database, which deletes its data: the `Protect` resource option guards against that. A database whose last change failed (status `Error`) gets the change again on the next `pulumi up --refresh`, which retries it. Destroying a member of a replication group fails and deletes nothing: the platform would delete the whole group. The password is not part of it: it is in the Kubernetes secret `ConnectionSecretName` in the cluster, and among the organization's secrets for deployments to reference.
     /// 
     /// ## Example Usage
     /// 
@@ -145,7 +145,7 @@ namespace Pulumi.Mengi
         public Output<string> EngineVersion { get; private set; } = null!;
 
         /// <summary>
-        /// PostgreSQL extensions to load when the server starts, such as `PgStatStatements`. MySQL ignores them.
+        /// PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
         /// </summary>
         [Output("extensions")]
         public Output<ImmutableArray<string>> Extensions { get; private set; } = null!;
@@ -321,7 +321,7 @@ namespace Pulumi.Mengi
         private InputList<string>? _extensions;
 
         /// <summary>
-        /// PostgreSQL extensions to load when the server starts, such as `PgStatStatements`. MySQL ignores them.
+        /// PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
         /// </summary>
         public InputList<string> Extensions
         {
@@ -455,7 +455,7 @@ namespace Pulumi.Mengi
         private InputList<string>? _extensions;
 
         /// <summary>
-        /// PostgreSQL extensions to load when the server starts, such as `PgStatStatements`. MySQL ignores them.
+        /// PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
         /// </summary>
         public InputList<string> Extensions
         {

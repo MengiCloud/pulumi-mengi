@@ -99,7 +99,7 @@ export interface GetDatabaseResult {
      */
     readonly engineVersion: string;
     /**
-     * PostgreSQL extensions to load when the server starts, such as `pgStatStatements`. MySQL ignores them.
+     * PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
      */
     readonly extensions?: string[];
     /**

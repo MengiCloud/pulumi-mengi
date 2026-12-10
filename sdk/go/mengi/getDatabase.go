@@ -96,7 +96,7 @@ type LookupDatabaseResult struct {
 	Engine string `pulumi:"engine"`
 	// Version of the database engine: a PostgreSQL version such as `17`, or MySQL `8.0` or `8.4`. Unset picks the platform's default version.
 	EngineVersion string `pulumi:"engineVersion"`
-	// PostgreSQL extensions to load when the server starts, such as `pgStatStatements`. MySQL ignores them.
+	// PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
 	Extensions []string `pulumi:"extensions"`
 	// Whether the database is reachable from outside the cluster, at `externalHost`. Defaults to false.
 	ExternalAccess bool `pulumi:"externalAccess"`
@@ -207,7 +207,7 @@ func (o LookupDatabaseResultOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDatabaseResult) string { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// PostgreSQL extensions to load when the server starts, such as `pgStatStatements`. MySQL ignores them.
+// PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
 func (o LookupDatabaseResultOutput) Extensions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupDatabaseResult) []string { return v.Extensions }).(pulumi.StringArrayOutput)
 }

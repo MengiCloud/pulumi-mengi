@@ -222,7 +222,7 @@ namespace Pulumi.Mengi
         /// </summary>
         public readonly string EngineVersion;
         /// <summary>
-        /// PostgreSQL extensions to load when the server starts, such as `PgStatStatements`. MySQL ignores them.
+        /// PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
         /// </summary>
         public readonly ImmutableArray<string> Extensions;
         /// <summary>

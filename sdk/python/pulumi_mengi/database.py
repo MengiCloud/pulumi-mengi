@@ -50,7 +50,7 @@ class DatabaseArgs:
         :param pulumi.Input[_builtins.float] cpu_request: CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.
         :param pulumi.Input[_builtins.str] database_name: Name of the database inside the instance. For MySQL: letters, digits and underscores, not starting with a digit, at most 64 characters, and not a word MySQL reserves. Defaults to `app`.
         :param pulumi.Input[_builtins.str] engine_version: Version of the database engine: a PostgreSQL version such as `17`, or MySQL `8.0` or `8.4`. Unset picks the platform's default version.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] extensions: PostgreSQL extensions to load when the server starts, such as `pg_stat_statements`. MySQL ignores them.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] extensions: PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
         :param pulumi.Input[_builtins.bool] external_access: Whether the database is reachable from outside the cluster, at `external_host`. Defaults to false.
         :param pulumi.Input[_builtins.int] max_connections: Most client connections the database accepts. Defaults to 100.
         :param pulumi.Input[_builtins.int] memory_request_mb: Memory reserved for each instance, in MB. Defaults to 512.
@@ -203,7 +203,7 @@ class DatabaseArgs:
     @pulumi.getter
     def extensions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        PostgreSQL extensions to load when the server starts, such as `pg_stat_statements`. MySQL ignores them.
+        PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
         """
         return pulumi.get(self, "extensions")
 
@@ -337,7 +337,7 @@ class _DatabaseState:
         :param pulumi.Input[_builtins.str] database_name: Name of the database inside the instance. For MySQL: letters, digits and underscores, not starting with a digit, at most 64 characters, and not a word MySQL reserves. Defaults to `app`.
         :param pulumi.Input[_builtins.str] engine: `postgresql` or `mysql`.
         :param pulumi.Input[_builtins.str] engine_version: Version of the database engine: a PostgreSQL version such as `17`, or MySQL `8.0` or `8.4`. Unset picks the platform's default version.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] extensions: PostgreSQL extensions to load when the server starts, such as `pg_stat_statements`. MySQL ignores them.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] extensions: PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
         :param pulumi.Input[_builtins.bool] external_access: Whether the database is reachable from outside the cluster, at `external_host`. Defaults to false.
         :param pulumi.Input[_builtins.str] external_host: Host name to connect to from outside the cluster, while `external_access` is on.
         :param pulumi.Input[_builtins.int] max_connections: Most client connections the database accepts. Defaults to 100.
@@ -536,7 +536,7 @@ class _DatabaseState:
     @pulumi.getter
     def extensions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        PostgreSQL extensions to load when the server starts, such as `pg_stat_statements`. MySQL ignores them.
+        PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
         """
         return pulumi.get(self, "extensions")
 
@@ -714,7 +714,7 @@ class Database(pulumi.CustomResource):
                  timeouts: pulumi.Input[Optional[Union['DatabaseTimeoutsArgs', 'DatabaseTimeoutsArgsDict', 'outputs.DatabaseTimeouts']]] = None,
                  __props__=None):
         """
-        A managed PostgreSQL or MySQL database on a Mengi Cloud cluster. Create and update wait until the database runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `name`, `cluster_id`, `engine`, `engine_version`, `tier`, `database_name` or `restore_from_database_id` replaces the database, which deletes its data: the `protect` resource option guards against that. A database whose last change failed (status `error`) gets the change again on the next `pulumi up`, which retries it. The password is not part of it: it is in the Kubernetes secret `connection_secret_name` in the cluster, and among the organization's secrets for deployments to reference.
+        A managed PostgreSQL or MySQL database on a Mengi Cloud cluster. Create and update wait until the database runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `name`, `cluster_id`, `engine`, `engine_version`, `tier`, `database_name` or `restore_from_database_id` replaces the database, which deletes its data: the `protect` resource option guards against that. A database whose last change failed (status `error`) gets the change again on the next `pulumi up --refresh`, which retries it. Destroying a member of a replication group fails and deletes nothing: the platform would delete the whole group. The password is not part of it: it is in the Kubernetes secret `connection_secret_name` in the cluster, and among the organization's secrets for deployments to reference.
 
         ## Example Usage
 
@@ -769,7 +769,7 @@ class Database(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] database_name: Name of the database inside the instance. For MySQL: letters, digits and underscores, not starting with a digit, at most 64 characters, and not a word MySQL reserves. Defaults to `app`.
         :param pulumi.Input[_builtins.str] engine: `postgresql` or `mysql`.
         :param pulumi.Input[_builtins.str] engine_version: Version of the database engine: a PostgreSQL version such as `17`, or MySQL `8.0` or `8.4`. Unset picks the platform's default version.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] extensions: PostgreSQL extensions to load when the server starts, such as `pg_stat_statements`. MySQL ignores them.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] extensions: PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
         :param pulumi.Input[_builtins.bool] external_access: Whether the database is reachable from outside the cluster, at `external_host`. Defaults to false.
         :param pulumi.Input[_builtins.int] max_connections: Most client connections the database accepts. Defaults to 100.
         :param pulumi.Input[_builtins.int] memory_request_mb: Memory reserved for each instance, in MB. Defaults to 512.
@@ -786,7 +786,7 @@ class Database(pulumi.CustomResource):
                  args: DatabaseArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        A managed PostgreSQL or MySQL database on a Mengi Cloud cluster. Create and update wait until the database runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `name`, `cluster_id`, `engine`, `engine_version`, `tier`, `database_name` or `restore_from_database_id` replaces the database, which deletes its data: the `protect` resource option guards against that. A database whose last change failed (status `error`) gets the change again on the next `pulumi up`, which retries it. The password is not part of it: it is in the Kubernetes secret `connection_secret_name` in the cluster, and among the organization's secrets for deployments to reference.
+        A managed PostgreSQL or MySQL database on a Mengi Cloud cluster. Create and update wait until the database runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `name`, `cluster_id`, `engine`, `engine_version`, `tier`, `database_name` or `restore_from_database_id` replaces the database, which deletes its data: the `protect` resource option guards against that. A database whose last change failed (status `error`) gets the change again on the next `pulumi up --refresh`, which retries it. Destroying a member of a replication group fails and deletes nothing: the platform would delete the whole group. The password is not part of it: it is in the Kubernetes secret `connection_secret_name` in the cluster, and among the organization's secrets for deployments to reference.
 
         ## Example Usage
 
@@ -954,7 +954,7 @@ class Database(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] database_name: Name of the database inside the instance. For MySQL: letters, digits and underscores, not starting with a digit, at most 64 characters, and not a word MySQL reserves. Defaults to `app`.
         :param pulumi.Input[_builtins.str] engine: `postgresql` or `mysql`.
         :param pulumi.Input[_builtins.str] engine_version: Version of the database engine: a PostgreSQL version such as `17`, or MySQL `8.0` or `8.4`. Unset picks the platform's default version.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] extensions: PostgreSQL extensions to load when the server starts, such as `pg_stat_statements`. MySQL ignores them.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] extensions: PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
         :param pulumi.Input[_builtins.bool] external_access: Whether the database is reachable from outside the cluster, at `external_host`. Defaults to false.
         :param pulumi.Input[_builtins.str] external_host: Host name to connect to from outside the cluster, while `external_access` is on.
         :param pulumi.Input[_builtins.int] max_connections: Most client connections the database accepts. Defaults to 100.
@@ -1144,7 +1144,7 @@ class Database(pulumi.CustomResource):
     @pulumi.getter
     def extensions(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        PostgreSQL extensions to load when the server starts, such as `pg_stat_statements`. MySQL ignores them.
+        PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
         """
         return pulumi.get(self, "extensions")
 

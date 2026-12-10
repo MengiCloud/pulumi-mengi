@@ -7,7 +7,7 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * A managed PostgreSQL or MySQL database on a Mengi Cloud cluster. Create and update wait until the database runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `name`, `clusterId`, `engine`, `engineVersion`, `tier`, `databaseName` or `restoreFromDatabaseId` replaces the database, which deletes its data: the `protect` resource option guards against that. A database whose last change failed (status `error`) gets the change again on the next `pulumi up`, which retries it. The password is not part of it: it is in the Kubernetes secret `connectionSecretName` in the cluster, and among the organization's secrets for deployments to reference.
+ * A managed PostgreSQL or MySQL database on a Mengi Cloud cluster. Create and update wait until the database runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `name`, `clusterId`, `engine`, `engineVersion`, `tier`, `databaseName` or `restoreFromDatabaseId` replaces the database, which deletes its data: the `protect` resource option guards against that. A database whose last change failed (status `error`) gets the change again on the next `pulumi up --refresh`, which retries it. Destroying a member of a replication group fails and deletes nothing: the platform would delete the whole group. The password is not part of it: it is in the Kubernetes secret `connectionSecretName` in the cluster, and among the organization's secrets for deployments to reference.
  *
  * ## Example Usage
  *
@@ -139,7 +139,7 @@ export class Database extends pulumi.CustomResource {
      */
     declare public readonly engineVersion: pulumi.Output<string>;
     /**
-     * PostgreSQL extensions to load when the server starts, such as `pgStatStatements`. MySQL ignores them.
+     * PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
      */
     declare public readonly extensions: pulumi.Output<string[] | undefined>;
     /**
@@ -318,7 +318,7 @@ export interface DatabaseState {
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
-     * PostgreSQL extensions to load when the server starts, such as `pgStatStatements`. MySQL ignores them.
+     * PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
      */
     extensions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -408,7 +408,7 @@ export interface DatabaseArgs {
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
-     * PostgreSQL extensions to load when the server starts, such as `pgStatStatements`. MySQL ignores them.
+     * PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
      */
     extensions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

@@ -80,8 +80,11 @@ var pulumiWording = []struct{ from, to string }{
 	{"    { name = \"DB_PORT\", value = tostring(data.mengi_database.main.connection_port) },\n", ""},
 	{"    { name = \"DB_PORT\", value = tostring(mengi_database.main.connection_port) },\n", ""},
 	{"`lifecycle { prevent_destroy = true }` guards against that.", "the `protect` resource option guards against that."},
+	// Without a refresh, the stack does not see that a change failed.
 	{"gets the change again on the next apply, which retries it.",
-		"gets the change again on the next `pulumi up`, which retries it."},
+		"gets the change again on the next `pulumi up --refresh`, which retries it."},
+	// The bridge would write the extension's name in each language's case.
+	{"such as `pg_stat_statements`. MySQL ignores them.", "such as pg\\_stat\\_statements. MySQL ignores them."},
 	{"A destroy reads it from the state, so a new value needs an apply first.",
 		"A destroy reads it from the state, so a new value needs a `pulumi up` first."},
 }

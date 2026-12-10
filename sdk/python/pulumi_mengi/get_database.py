@@ -189,7 +189,7 @@ class GetDatabaseResult:
     @pulumi.getter
     def extensions(self) -> Optional[Sequence[_builtins.str]]:
         """
-        PostgreSQL extensions to load when the server starts, such as `pg_stat_statements`. MySQL ignores them.
+        PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
         """
         return pulumi.get(self, "extensions")
 

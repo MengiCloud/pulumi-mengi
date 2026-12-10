@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A managed PostgreSQL or MySQL database on a Mengi Cloud cluster. Create and update wait until the database runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `name`, `clusterId`, `engine`, `engineVersion`, `tier`, `databaseName` or `restoreFromDatabaseId` replaces the database, which deletes its data: the `protect` resource option guards against that. A database whose last change failed (status `error`) gets the change again on the next `pulumi up`, which retries it. The password is not part of it: it is in the Kubernetes secret `connectionSecretName` in the cluster, and among the organization's secrets for deployments to reference.
+// A managed PostgreSQL or MySQL database on a Mengi Cloud cluster. Create and update wait until the database runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `name`, `clusterId`, `engine`, `engineVersion`, `tier`, `databaseName` or `restoreFromDatabaseId` replaces the database, which deletes its data: the `protect` resource option guards against that. A database whose last change failed (status `error`) gets the change again on the next `pulumi up --refresh`, which retries it. Destroying a member of a replication group fails and deletes nothing: the platform would delete the whole group. The password is not part of it: it is in the Kubernetes secret `connectionSecretName` in the cluster, and among the organization's secrets for deployments to reference.
 //
 // ## Example Usage
 //
@@ -107,7 +107,7 @@ type Database struct {
 	Engine pulumi.StringOutput `pulumi:"engine"`
 	// Version of the database engine: a PostgreSQL version such as `17`, or MySQL `8.0` or `8.4`. Unset picks the platform's default version.
 	EngineVersion pulumi.StringOutput `pulumi:"engineVersion"`
-	// PostgreSQL extensions to load when the server starts, such as `pgStatStatements`. MySQL ignores them.
+	// PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
 	Extensions pulumi.StringArrayOutput `pulumi:"extensions"`
 	// Whether the database is reachable from outside the cluster, at `externalHost`. Defaults to false.
 	ExternalAccess pulumi.BoolOutput `pulumi:"externalAccess"`
@@ -196,7 +196,7 @@ type databaseState struct {
 	Engine *string `pulumi:"engine"`
 	// Version of the database engine: a PostgreSQL version such as `17`, or MySQL `8.0` or `8.4`. Unset picks the platform's default version.
 	EngineVersion *string `pulumi:"engineVersion"`
-	// PostgreSQL extensions to load when the server starts, such as `pgStatStatements`. MySQL ignores them.
+	// PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
 	Extensions []string `pulumi:"extensions"`
 	// Whether the database is reachable from outside the cluster, at `externalHost`. Defaults to false.
 	ExternalAccess *bool `pulumi:"externalAccess"`
@@ -247,7 +247,7 @@ type DatabaseState struct {
 	Engine pulumi.StringPtrInput
 	// Version of the database engine: a PostgreSQL version such as `17`, or MySQL `8.0` or `8.4`. Unset picks the platform's default version.
 	EngineVersion pulumi.StringPtrInput
-	// PostgreSQL extensions to load when the server starts, such as `pgStatStatements`. MySQL ignores them.
+	// PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
 	Extensions pulumi.StringArrayInput
 	// Whether the database is reachable from outside the cluster, at `externalHost`. Defaults to false.
 	ExternalAccess pulumi.BoolPtrInput
@@ -302,7 +302,7 @@ type databaseArgs struct {
 	Engine string `pulumi:"engine"`
 	// Version of the database engine: a PostgreSQL version such as `17`, or MySQL `8.0` or `8.4`. Unset picks the platform's default version.
 	EngineVersion *string `pulumi:"engineVersion"`
-	// PostgreSQL extensions to load when the server starts, such as `pgStatStatements`. MySQL ignores them.
+	// PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
 	Extensions []string `pulumi:"extensions"`
 	// Whether the database is reachable from outside the cluster, at `externalHost`. Defaults to false.
 	ExternalAccess *bool `pulumi:"externalAccess"`
@@ -340,7 +340,7 @@ type DatabaseArgs struct {
 	Engine pulumi.StringInput
 	// Version of the database engine: a PostgreSQL version such as `17`, or MySQL `8.0` or `8.4`. Unset picks the platform's default version.
 	EngineVersion pulumi.StringPtrInput
-	// PostgreSQL extensions to load when the server starts, such as `pgStatStatements`. MySQL ignores them.
+	// PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
 	Extensions pulumi.StringArrayInput
 	// Whether the database is reachable from outside the cluster, at `externalHost`. Defaults to false.
 	ExternalAccess pulumi.BoolPtrInput
@@ -502,7 +502,7 @@ func (o DatabaseOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Database) pulumi.StringOutput { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// PostgreSQL extensions to load when the server starts, such as `pgStatStatements`. MySQL ignores them.
+// PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
 func (o DatabaseOutput) Extensions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Database) pulumi.StringArrayOutput { return v.Extensions }).(pulumi.StringArrayOutput)
 }
