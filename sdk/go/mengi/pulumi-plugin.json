@@ -1,0 +1,5 @@
+{
+  "resource": true,
+  "name": "mengi",
+  "server": "github://api.github.com/MengiCloud/pulumi-mengi"
+}
