@@ -135,8 +135,15 @@ jobs:
         run: make build_nodejs build_python build_dotnet VERSION="${TAG#v}" PYPI_VERSION="${TAG#v}"
       - name: Check the Python packages
         run: python -m twine check --strict dist/pulumi_mengi-*
+      # npm refuses even a dry run of a version it has, which a rerun of a
+      # release finds: the release leaves that version as it is.
       - name: Check the npm package
-        run: npm publish --dry-run --provenance --access public "./dist/mengicloud-pulumi-${TAG#v}.tgz"
+        run: |
+          if [ -n "$(npm view "@mengicloud/pulumi@${TAG#v}" version 2>/dev/null)" ]; then
+            echo "@mengicloud/pulumi@${TAG#v} is on npm already."
+          else
+            npm publish --dry-run --provenance --access public "./dist/mengicloud-pulumi-${TAG#v}.tgz"
+          fi
       # A program that uses the package builds and runs against it, and the
       # assembly carries the version.
       - name: Check the NuGet package
