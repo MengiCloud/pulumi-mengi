@@ -21,6 +21,8 @@ func (m *module) Version() semver.Version {
 
 func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
 	switch typ {
+	case "mengi:index/database:Database":
+		r = &Database{}
 	case "mengi:index/deployment:Deployment":
 		r = &Deployment{}
 	case "mengi:index/secret:Secret":
@@ -56,6 +58,11 @@ func init() {
 	if err != nil {
 		version = semver.Version{Major: 1}
 	}
+	pulumi.RegisterResourceModule(
+		"mengi",
+		"index/database",
+		&module{version},
+	)
 	pulumi.RegisterResourceModule(
 		"mengi",
 		"index/deployment",

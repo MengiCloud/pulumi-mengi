@@ -55,15 +55,15 @@ export interface GetDatabaseArgs {
  */
 export interface GetDatabaseResult {
     /**
-     * Whether scheduled backups run.
+     * Whether scheduled backups run. Defaults to true.
      */
     readonly backupEnabled: boolean;
     /**
-     * Days a backup is kept.
+     * Days a backup is kept. Defaults to 14.
      */
     readonly backupRetentionDays: number;
     /**
-     * When backups run.
+     * When backups run, as a cron schedule of five fields. Defaults to `0 2 * * *`: daily at 02:00.
      */
     readonly backupSchedule: string;
     /**
@@ -75,7 +75,7 @@ export interface GetDatabaseResult {
      */
     readonly connectionHost: string;
     /**
-     * Port deployments in the cluster connect to.
+     * Port to connect to.
      */
     readonly connectionPort: number;
     /**
@@ -83,11 +83,11 @@ export interface GetDatabaseResult {
      */
     readonly connectionSecretName: string;
     /**
-     * CPU reserved for each instance, in vCPUs.
+     * CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.
      */
     readonly cpuRequest: number;
     /**
-     * Name of the database inside the instance.
+     * Name of the database inside the instance. For MySQL: letters, digits and underscores, not starting with a digit, at most 64 characters, and not a word MySQL reserves. Defaults to `app`.
      */
     readonly databaseName: string;
     /**
@@ -95,19 +95,19 @@ export interface GetDatabaseResult {
      */
     readonly engine: string;
     /**
-     * Version of the database engine.
+     * Version of the database engine: a PostgreSQL version such as `17`, or MySQL `8.0` or `8.4`. Unset picks the platform's default version.
      */
     readonly engineVersion: string;
     /**
-     * Database extensions that are installed.
+     * PostgreSQL extensions to load when the server starts, such as `pgStatStatements`. MySQL ignores them.
      */
     readonly extensions?: string[];
     /**
-     * Whether the database is reachable from outside the cluster.
+     * Whether the database is reachable from outside the cluster, at `externalHost`. Defaults to false.
      */
     readonly externalAccess: boolean;
     /**
-     * Host name to connect to from outside the cluster, when `externalAccess` is on.
+     * Host name to connect to from outside the cluster, while `externalAccess` is on.
      */
     readonly externalHost: string;
     /**
@@ -115,35 +115,35 @@ export interface GetDatabaseResult {
      */
     readonly id: string;
     /**
-     * Most client connections the database accepts.
+     * Most client connections the database accepts. Defaults to 100.
      */
     readonly maxConnections: number;
     /**
-     * Memory reserved for each instance, in MB.
+     * Memory reserved for each instance, in MB. Defaults to 512.
      */
     readonly memoryRequestMb: number;
     /**
-     * Name of the database instance.
+     * Name of the database instance, unique within its organization.
      */
     readonly name: string;
     /**
-     * ID of the organization that owns the database.
+     * ID of the organization that owns the database: the one that owns its cluster.
      */
     readonly organizationId: string;
     /**
-     * Number of instances.
+     * Number of instances: 1 for `single`, 3 for `ha`.
      */
     readonly replicas: number;
     /**
-     * Status of the database, such as `running` or `provisioning`.
+     * Status of the database, such as `running`, `updating` or `error`.
      */
     readonly status: string;
     /**
-     * Storage size, in GB.
+     * Storage of each instance, in GB. It can grow but not shrink: the API refuses a smaller size. MySQL needs at least 10. Defaults to 10.
      */
     readonly storageSizeGb: number;
     /**
-     * `single`, `replicated` or `ha`.
+     * `single` runs one instance; `ha` runs three with automatic failover; `replicated` is a member of a replication group.
      */
     readonly tier: string;
 }

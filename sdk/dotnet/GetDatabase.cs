@@ -178,15 +178,15 @@ namespace Pulumi.Mengi
     public sealed class GetDatabaseResult
     {
         /// <summary>
-        /// Whether scheduled backups run.
+        /// Whether scheduled backups run. Defaults to true.
         /// </summary>
         public readonly bool BackupEnabled;
         /// <summary>
-        /// Days a backup is kept.
+        /// Days a backup is kept. Defaults to 14.
         /// </summary>
         public readonly int BackupRetentionDays;
         /// <summary>
-        /// When backups run.
+        /// When backups run, as a cron schedule of five fields. Defaults to `0 2 * * *`: daily at 02:00.
         /// </summary>
         public readonly string BackupSchedule;
         /// <summary>
@@ -198,7 +198,7 @@ namespace Pulumi.Mengi
         /// </summary>
         public readonly string ConnectionHost;
         /// <summary>
-        /// Port deployments in the cluster connect to.
+        /// Port to connect to.
         /// </summary>
         public readonly int ConnectionPort;
         /// <summary>
@@ -206,11 +206,11 @@ namespace Pulumi.Mengi
         /// </summary>
         public readonly string ConnectionSecretName;
         /// <summary>
-        /// CPU reserved for each instance, in vCPUs.
+        /// CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.
         /// </summary>
         public readonly double CpuRequest;
         /// <summary>
-        /// Name of the database inside the instance.
+        /// Name of the database inside the instance. For MySQL: letters, digits and underscores, not starting with a digit, at most 64 characters, and not a word MySQL reserves. Defaults to `App`.
         /// </summary>
         public readonly string DatabaseName;
         /// <summary>
@@ -218,19 +218,19 @@ namespace Pulumi.Mengi
         /// </summary>
         public readonly string Engine;
         /// <summary>
-        /// Version of the database engine.
+        /// Version of the database engine: a PostgreSQL version such as `17`, or MySQL `8.0` or `8.4`. Unset picks the platform's default version.
         /// </summary>
         public readonly string EngineVersion;
         /// <summary>
-        /// Database extensions that are installed.
+        /// PostgreSQL extensions to load when the server starts, such as `PgStatStatements`. MySQL ignores them.
         /// </summary>
         public readonly ImmutableArray<string> Extensions;
         /// <summary>
-        /// Whether the database is reachable from outside the cluster.
+        /// Whether the database is reachable from outside the cluster, at `ExternalHost`. Defaults to false.
         /// </summary>
         public readonly bool ExternalAccess;
         /// <summary>
-        /// Host name to connect to from outside the cluster, when `ExternalAccess` is on.
+        /// Host name to connect to from outside the cluster, while `ExternalAccess` is on.
         /// </summary>
         public readonly string ExternalHost;
         /// <summary>
@@ -238,35 +238,35 @@ namespace Pulumi.Mengi
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Most client connections the database accepts.
+        /// Most client connections the database accepts. Defaults to 100.
         /// </summary>
         public readonly int MaxConnections;
         /// <summary>
-        /// Memory reserved for each instance, in MB.
+        /// Memory reserved for each instance, in MB. Defaults to 512.
         /// </summary>
         public readonly int MemoryRequestMb;
         /// <summary>
-        /// Name of the database instance.
+        /// Name of the database instance, unique within its organization.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// ID of the organization that owns the database.
+        /// ID of the organization that owns the database: the one that owns its cluster.
         /// </summary>
         public readonly string OrganizationId;
         /// <summary>
-        /// Number of instances.
+        /// Number of instances: 1 for `Single`, 3 for `Ha`.
         /// </summary>
         public readonly int Replicas;
         /// <summary>
-        /// Status of the database, such as `Running` or `Provisioning`.
+        /// Status of the database, such as `Running`, `Updating` or `Error`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Storage size, in GB.
+        /// Storage of each instance, in GB. It can grow but not shrink: the API refuses a smaller size. MySQL needs at least 10. Defaults to 10.
         /// </summary>
         public readonly int StorageSizeGb;
         /// <summary>
-        /// `Single`, `Replicated` or `Ha`.
+        /// `Single` runs one instance; `Ha` runs three with automatic failover; `Replicated` is a member of a replication group.
         /// </summary>
         public readonly string Tier;
 

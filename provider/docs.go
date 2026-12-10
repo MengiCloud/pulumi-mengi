@@ -57,15 +57,15 @@ var pulumiWording = []struct{ from, to string }{
 		"The key a deployment's `environment_variables.secret_ref` reads the secret by.",
 		"The key the `secret_ref` of a deployment's environment variable reads the secret by.",
 	},
-	// mengi_deployment, resource and data source
+	// mengi_deployment and mengi_database, resource and data source
 	{"such as `mengi_secret.example.key`.", "such as the `key` of a secret."},
 	// The bridge drops the state of a create that fails, so a deployment
 	// whose delete failed too is no longer in the stack.
 	{
 		"A create that fails deletes what it created and reports the reason.",
 		"A create that fails deletes what it created and reports the reason. If that delete fails too, the " +
-			"error says so and the stack keeps nothing of the deployment: find it in Mengi Cloud and import or " +
-			"delete it before running `pulumi up` again.",
+			"error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it " +
+			"before running `pulumi up` again.",
 	},
 	// The example reads var.db_password without declaring it, which the
 	// converted examples then use undeclared.
@@ -78,6 +78,12 @@ var pulumiWording = []struct{ from, to string }{
 	// interpolation into a number or, in C#, into a string of the output
 	// object rather than its value.
 	{"    { name = \"DB_PORT\", value = tostring(data.mengi_database.main.connection_port) },\n", ""},
+	{"    { name = \"DB_PORT\", value = tostring(mengi_database.main.connection_port) },\n", ""},
+	{"`lifecycle { prevent_destroy = true }` guards against that.", "the `protect` resource option guards against that."},
+	{"gets the change again on the next apply, which retries it.",
+		"gets the change again on the next `pulumi up`, which retries it."},
+	{"A destroy reads it from the state, so a new value needs an apply first.",
+		"A destroy reads it from the state, so a new value needs a `pulumi up` first."},
 }
 
 func pulumiWordingEdit() tfbridge.DocsEdit {
