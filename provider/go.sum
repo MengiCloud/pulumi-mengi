@@ -42,8 +42,8 @@ github.com/Masterminds/semver/v3 v3.2.0/go.mod h1:qvl/7zhW3nngYb5+80sSMF+FG2BjYr
 github.com/Masterminds/sprig/v3 v3.2.1/go.mod h1:UoaO7Yp8KlPnJIYWTFkMaqPUYKTfGFPhxNuwnnxkKlk=
 github.com/Masterminds/sprig/v3 v3.2.3 h1:eL2fZNezLomi0uOLqjQoN6BfsDD+fyLtgbJMAj9n6YA=
 github.com/Masterminds/sprig/v3 v3.2.3/go.mod h1:rXcFaZ2zZbLRJv/xSysmlgIM1u11eBaRMhvYXJNkGuM=
-github.com/MengiCloud/terraform-provider-mengi v0.0.0-20261210161222-71b6226f1724 h1:XXMaV0g+hrWvW25zGGsmDxSxuqMN93UPyb/FboCp7i4=
-github.com/MengiCloud/terraform-provider-mengi v0.0.0-20261210161222-71b6226f1724/go.mod h1:kv/4P/aei3VC4N1xyemwbaZDX99dAIJJYXQgFb1IGto=
+github.com/MengiCloud/terraform-provider-mengi v0.0.0-20261210164248-cddfcac4b921 h1:p7fiwbRziZ+/un1Mx4vXueIoV5uYuUwXGe/jXqNmBOw=
+github.com/MengiCloud/terraform-provider-mengi v0.0.0-20261210164248-cddfcac4b921/go.mod h1:kv/4P/aei3VC4N1xyemwbaZDX99dAIJJYXQgFb1IGto=
 github.com/Microsoft/go-winio v0.6.2 h1:F2VQgta7ecxGYO8k3ZZz3RS8fVIXVxONVUPlNERoyfY=
 github.com/Microsoft/go-winio v0.6.2/go.mod h1:yd8OoFMLzJbo9gZq8j5qaps8bJ9aShtEA8Ipt1oGCvU=
 github.com/ProtonMail/go-crypto v1.5.2 h1:cucYnvqcY7UOXVD//mSyjeaPY0SSN3v5cDkYPxumINk=
