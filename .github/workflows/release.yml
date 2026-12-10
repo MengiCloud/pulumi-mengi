@@ -154,8 +154,9 @@ jobs:
           </Project>
           EOF
           echo 'System.Console.WriteLine(typeof(Pulumi.Mengi.Deployment).Assembly.GetName().Version);' > "$check/Program.cs"
-          if ! dotnet restore "$check/check.csproj" -v:detailed > "$RUNNER_TEMP/restore.log" 2>&1; then
-            tail -n 120 "$RUNNER_TEMP/restore.log"
+          # A failed restore may leave its errors only in the assets file.
+          if ! dotnet restore "$check/check.csproj"; then
+            jq '.logs' "$check/obj/project.assets.json" || true
             exit 1
           fi
           dotnet build --no-restore "$check/check.csproj"
