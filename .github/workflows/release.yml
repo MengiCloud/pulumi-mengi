@@ -7,8 +7,9 @@ name: Release
 # A pull request to main, or a run of this workflow with dry_run (the
 # default), is a dry run: it builds the plugin archives and the packages of
 # the version the next release would get, checks them, and runs the
-# lifecycle tests in examples/ against them (acceptance.yml; skipped on a
-# draft). It publishes nothing.
+# lifecycle tests in examples/ against them (acceptance.yml). It publishes
+# nothing. GitHub runs a workflow_dispatch only of a workflow on main, so a
+# pull request, draft or not, is where a change to this workflow is proven.
 #
 # A run with dry_run unset, from main, or a pushed vX.Y.Z tag on main, is a
 # release. It waits in the environment "release" for approval, then tags
@@ -140,24 +141,12 @@ jobs:
         run: |
           check=$RUNNER_TEMP/nupkg-check
           mkdir -p "$check"
-          cat > "$check/nuget.config" <<EOF
-          <configuration>
-            <packageSources>
-              <clear />
-              <add key="dist" value="$PWD/dist" />
-              <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
-            </packageSources>
-            <packageSourceMapping>
-              <packageSource key="dist"><package pattern="Pulumi.Mengi" /></packageSource>
-              <packageSource key="nuget.org"><package pattern="*" /></packageSource>
-            </packageSourceMapping>
-          </configuration>
-          EOF
           cat > "$check/check.csproj" <<EOF
           <Project Sdk="Microsoft.NET.Sdk">
             <PropertyGroup>
               <OutputType>Exe</OutputType>
               <TargetFramework>net8.0</TargetFramework>
+              <RestoreAdditionalProjectSources>$PWD/dist</RestoreAdditionalProjectSources>
             </PropertyGroup>
             <ItemGroup>
               <PackageReference Include="Pulumi.Mengi" Version="[${VERSION#v}]" />
@@ -223,7 +212,6 @@ jobs:
 
   install-proof:
     needs: [version, dry-run]
-    if: ${{ github.event_name == 'workflow_dispatch' || !github.event.pull_request.draft }}
     uses: ./.github/workflows/acceptance.yml
     with:
       version: ${{ needs.version.outputs.version }}
