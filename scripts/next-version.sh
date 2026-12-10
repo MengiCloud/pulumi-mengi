@@ -4,9 +4,11 @@
 #
 #   scripts/next-version.sh
 #
-# The last release is the highest vX.Y.Z tag on an ancestor of HEAD; a tag on
-# HEAD itself is the release being checked, not the last one. Without one,
-# the first release is v0.1.0. Otherwise the terraform-provider-mengi module
+# The last release is the highest vX.Y.Z tag on an ancestor of HEAD that has
+# its sdk/vX.Y.Z tag on the same commit: the release workflow adds that one
+# only to a version it checked, so a refused, hand-pushed vX.Y.Z tag does not
+# count. A tag on HEAD itself is the release being checked, not the last
+# one. Without one, the first release is v0.1.0. Otherwise the terraform-provider-mengi module
 # that provider/go.mod pins chooses, with its cmd/nextversion, by the largest
 # change of two pairs:
 #
@@ -23,8 +25,14 @@ cd "$(dirname "$0")/.."
 schema=provider/cmd/pulumi-resource-mengi/schema.json
 tfmodule=github.com/MengiCloud/terraform-provider-mengi
 
-last=$(git tag --list 'v*' --merged HEAD --no-contains HEAD |
-  grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1 || true)
+last=
+for tag in $(git tag --list 'v*' --merged HEAD --no-contains HEAD |
+  grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V -r || true); do
+  if [ "$(git rev-parse -q --verify "refs/tags/sdk/$tag^{commit}" || true)" = "$(git rev-parse "$tag^{commit}")" ]; then
+    last=$tag
+    break
+  fi
+done
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT

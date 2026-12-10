@@ -84,12 +84,15 @@ func TestNextVersion(t *testing.T) {
 	next("v0.2.0")
 
 	git("tag", "v1.0.0", "HEAD~2")
+	git("tag", "sdk/v1.0.0", "HEAD~2")
 	if changes := next("v2.0.0"); !strings.Contains(changes, "breaking: resource mengi:index/secret:Secret: valueWoVersion: removed") {
 		t.Errorf("changes do not name the removed input:\n%s", changes)
 	}
 
-	// Not a release version: ignored.
+	// Not a release version, and a vX.Y.Z tag that the release workflow
+	// refused, so without its sdk/ tag: both ignored.
 	git("tag", "v1.9.0-rc.1", "HEAD~1")
+	git("tag", "v3.0.0", "HEAD~1")
 	next("v2.0.0")
 }
 

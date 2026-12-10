@@ -30,7 +30,9 @@ tag fails the run.
 The first release is v0.1.0. After it, a breaking change raises the major
 version, any other change of the schema the minor, and no change the patch;
 before 1.0 a breaking change raises the minor and the rest the patch. It
-compares, from the last `vX.Y.Z` tag to now:
+compares, from the last release to now (the highest `vX.Y.Z` tag with its
+`sdk/vX.Y.Z` tag on the same commit: the workflow adds that tag only to a
+version it accepted, so a refused tag does not count):
 
 - `provider/cmd/pulumi-resource-mengi/schema.json`, the schema the plugin
   embeds and serves (`pulumi package get-schema`). CI fails when it differs
