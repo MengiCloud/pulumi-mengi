@@ -3,18 +3,14 @@ name: CI
 # check unit-tests the bridge, fails when the generated schema or SDKs are
 # out of date, and builds the provider plugin and all four SDKs (TypeScript,
 # Python, Go, .NET). acceptance runs the TypeScript and Python lifecycle
-# tests in examples/ against an offline Mengi Cloud backend built from
-# mengicloud main, with the stack script of the Terraform provider commit
-# that provider/go.mod pins.
+# tests in examples/ (acceptance.yml) with the plugin and packages it builds.
 #
 # acceptance runs on pull requests ready for review and on workflow_dispatch:
 # a draft skips it, and marking it ready starts a run. A newer event for the
-# same PR cancels the run in progress. mengicloud is a private repository on
-# git.mengi.cloud: acceptance needs the repository secret
-# MENGICLOUD_READ_TOKEN, a git.mengi.cloud token that can read it, and is
-# skipped with a warning while it is not set, as on pull requests from forks,
-# which get no secrets. Never trigger on pull_request_target: it hands the
-# secret to code from a fork.
+# same PR cancels the run in progress. It needs the repository secret
+# MENGICLOUD_READ_TOKEN and is skipped with a warning while it is not set, as
+# on pull requests from forks, which get no secrets. Never trigger on
+# pull_request_target: it hands the secret to code from a fork.
 
 on:
   pull_request:
@@ -78,93 +74,8 @@ jobs:
       - name: Build the provider plugin and every SDK
         run: make build
 
-  # A job's if cannot read secrets; this job tells acceptance whether the
-  # token is there.
-  acceptance-gate:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && !github.event.pull_request.draft) }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      ready: ${{ steps.token.outputs.ready }}
-    steps:
-      - id: token
-        env:
-          TOKEN: ${{ secrets.MENGICLOUD_READ_TOKEN }}
-        run: |
-          if [ -n "$TOKEN" ]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::warning::Acceptance tests skipped: set the repository secret MENGICLOUD_READ_TOKEN to a git.mengi.cloud token that can read mengi-cloud/mengicloud."
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-          fi
-
   acceptance:
-    needs: acceptance-gate
-    if: ${{ needs.acceptance-gate.outputs.ready == 'true' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      # The backend under test. The token is only for the clone: the steps
-      # below run code from the pull request, which must not find it in
-      # .mengicloud/.git/config.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          github-server-url: https://git.mengi.cloud
-          repository: mengi-cloud/mengicloud
-          ref: main
-          path: .mengicloud
-          token: ${{ secrets.MENGICLOUD_READ_TOKEN }}
-          persist-credentials: false
-      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
-        with:
-          go-version-file: provider/go.mod
-          cache-dependency-path: '**/go.sum'
-      # The stack script and fake worker come with the Terraform provider
-      # this commit bridges: a pseudo-version ends in its commit's first 12
-      # hex digits, which the API resolves to the full hash.
-      - id: tfprovider
-        working-directory: provider
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          version=$(go list -m -f '{{.Version}}' github.com/MengiCloud/terraform-provider-mengi)
-          if [[ $version =~ -([0-9a-f]{12})$ ]]; then
-            ref=$(gh api "repos/MengiCloud/terraform-provider-mengi/commits/${BASH_REMATCH[1]}" --jq .sha)
-          else
-            ref=$version
-          fi
-          echo "terraform-provider-mengi $version: $ref"
-          echo "ref=$ref" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: MengiCloud/terraform-provider-mengi
-          ref: ${{ steps.tfprovider.outputs.ref }}
-          path: .tfprovider
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 24
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.13'
-      - run: scripts/install-pulumi.sh
-      - run: python -m pip install -r scripts/python-tools.txt
-      - run: make provider build_nodejs build_python
-      # One step: the fake worker the stack starts runs in this shell's
-      # background.
-      - name: Lifecycle tests in TypeScript and Python
-        run: |
-          echo "mengicloud $(git -C .mengicloud rev-parse HEAD)"
-          .tfprovider/scripts/acc-stack.sh up .mengicloud
-          make testacc ACC_ENV=.tfprovider/.acc/env
-      - name: Stack logs on failure
-        if: failure()
-        run: |
-          cat .tfprovider/.acc/fakeworker.log || true
-          docker compose -p mengi-tfacc logs --no-color --tail=200 backend || true
-      - name: Remove the stack
-        if: always()
-        run: .tfprovider/scripts/acc-stack.sh down
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && !github.event.pull_request.draft) }}
+    uses: ./.github/workflows/acceptance.yml
+    secrets:
+      MENGICLOUD_READ_TOKEN: ${{ secrets.MENGICLOUD_READ_TOKEN }}
