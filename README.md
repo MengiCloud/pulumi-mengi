@@ -91,6 +91,10 @@ mengi.Deployment("web",
   deletes it again and reports why. If that delete fails too, the error says
   so and the stack keeps nothing of the deployment: find it in Mengi Cloud and
   import or delete it before running `pulumi up` again.
+- A cluster's `timeouts` input sets how long a create, an update and a delete
+  wait; the `customTimeouts` resource option does not apply to them. A change
+  of a cluster that fails or runs out of time stays in the next preview, and
+  the next `pulumi up` tries it again.
 - Resources import by ID: `pulumi import mengi:index/deployment:Deployment web <id>`,
   and `<organization_id>/<NAME>` for a secret.
 
