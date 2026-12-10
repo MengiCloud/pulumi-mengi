@@ -88,22 +88,22 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Check the version
         env:
-          VERSION: ${{ steps.next.outputs.version }}
+          TAG: ${{ steps.next.outputs.version }}
           MODE: ${{ steps.next.outputs.mode }}
         run: |
           fail() { echo "::error::$1"; exit 1; }
           # Go wants a module's major version from v2 on in its path.
-          major=${VERSION#v}
+          major=${TAG#v}
           major=${major%%.*}
           if [ "$major" -ge 2 ] && ! grep -qx "module github.com/MengiCloud/pulumi-mengi/sdk/v$major" sdk/go.mod; then
-            fail "$VERSION needs module path github.com/MengiCloud/pulumi-mengi/sdk/v$major in sdk/go.mod (RELEASING.md)."
+            fail "$TAG needs module path github.com/MengiCloud/pulumi-mengi/sdk/v$major in sdk/go.mod (RELEASING.md)."
           fi
           [ "$MODE" = release ] || exit 0
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ "$GITHUB_REF" != refs/heads/main ]; then
             fail "A release runs from main, not $GITHUB_REF_NAME."
           fi
-          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF_NAME" != "$VERSION" ]; then
-            fail "The changes since the last release call for $VERSION, not $GITHUB_REF_NAME: delete the tag and release with this workflow."
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF_NAME" != "$TAG" ]; then
+            fail "The changes since the last release call for $TAG, not $GITHUB_REF_NAME: delete the tag and release with this workflow."
           fi
           git merge-base --is-ancestor HEAD origin/main || fail "$GITHUB_SHA is not on main."
 
@@ -114,7 +114,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      VERSION: ${{ needs.version.outputs.version }}
+      # Not VERSION: MSBuild reads the environment as properties, and the
+      # Makefile as its own VERSION.
+      TAG: ${{ needs.version.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -130,11 +132,11 @@ jobs:
           dotnet-version: 8.0.x
       - run: python -m pip install -r scripts/python-tools.txt
       - name: Build the npm, Python and NuGet packages
-        run: make build_nodejs build_python build_dotnet VERSION="${VERSION#v}" PYPI_VERSION="${VERSION#v}"
+        run: make build_nodejs build_python build_dotnet VERSION="${TAG#v}" PYPI_VERSION="${TAG#v}"
       - name: Check the Python packages
         run: python -m twine check --strict dist/pulumi_mengi-*
       - name: Check the npm package
-        run: npm publish --dry-run --provenance --access public "./dist/mengicloud-pulumi-${VERSION#v}.tgz"
+        run: npm publish --dry-run --provenance --access public "./dist/mengicloud-pulumi-${TAG#v}.tgz"
       # A program that uses the package builds and runs against it, and the
       # assembly carries the version.
       - name: Check the NuGet package
@@ -149,7 +151,7 @@ jobs:
               <RestoreAdditionalProjectSources>$PWD/dist</RestoreAdditionalProjectSources>
             </PropertyGroup>
             <ItemGroup>
-              <PackageReference Include="Pulumi.Mengi" Version="[${VERSION#v}]" />
+              <PackageReference Include="Pulumi.Mengi" Version="[${TAG#v}]" />
             </ItemGroup>
           </Project>
           EOF
@@ -162,7 +164,7 @@ jobs:
           dotnet build --no-restore "$check/check.csproj"
           got=$(dotnet run --no-build --project "$check/check.csproj")
           echo "Pulumi.Mengi assembly version $got"
-          [ "$got" = "${VERSION#v}.0" ] || { echo "::error::want assembly version ${VERSION#v}.0"; exit 1; }
+          [ "$got" = "${TAG#v}.0" ] || { echo "::error::want assembly version ${TAG#v}.0"; exit 1; }
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: packages
@@ -178,7 +180,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      VERSION: ${{ needs.version.outputs.version }}
+      TAG: ${{ needs.version.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -200,11 +202,11 @@ jobs:
       # What scripts/next-version.sh compared is what the plugin serves.
       - name: Install the linux-amd64 plugin and check its schema
         run: |
-          (cd dist/plugin && sha256sum -c "pulumi-resource-mengi-$VERSION-checksums.txt")
-          pulumi plugin install resource mengi "$VERSION" --file "dist/plugin/pulumi-resource-mengi-$VERSION-linux-amd64.tar.gz"
-          pulumi package get-schema "mengi@$VERSION" > "$RUNNER_TEMP/served.json"
+          (cd dist/plugin && sha256sum -c "pulumi-resource-mengi-$TAG-checksums.txt")
+          pulumi plugin install resource mengi "$TAG" --file "dist/plugin/pulumi-resource-mengi-$TAG-linux-amd64.tar.gz"
+          pulumi package get-schema "mengi@$TAG" > "$RUNNER_TEMP/served.json"
           served=$(jq -r .version "$RUNNER_TEMP/served.json")
-          [ "$served" = "${VERSION#v}" ] || { echo "::error::The plugin says it is $served."; exit 1; }
+          [ "$served" = "${TAG#v}" ] || { echo "::error::The plugin says it is $served."; exit 1; }
           diff <(jq -S 'del(.version)' provider/cmd/pulumi-resource-mengi/schema.json) \
             <(jq -S 'del(.version)' "$RUNNER_TEMP/served.json")
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -236,7 +238,7 @@ jobs:
       contents: write # the tags and the GitHub release
       id-token: write # trusted publishing to npm, PyPI and NuGet
     env:
-      VERSION: ${{ needs.version.outputs.version }}
+      TAG: ${{ needs.version.outputs.version }}
     steps:
       # Before anything is tagged or published: npm trusts this workflow
       # only with a package that exists, so its first version is published
@@ -278,7 +280,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for tag in "$VERSION" "sdk/$VERSION"; do
+          for tag in "$TAG" "sdk/$TAG"; do
             if commit=$(git rev-parse -q --verify "refs/tags/$tag^{commit}"); then
               if [ "$commit" != "$(git rev-parse HEAD)" ]; then
                 echo "::error::$tag already names $commit."
@@ -290,7 +292,7 @@ jobs:
           done
           auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
-            push origin "refs/tags/$VERSION" "refs/tags/sdk/$VERSION"
+            push origin "refs/tags/$TAG" "refs/tags/sdk/$TAG"
       - name: Put the plugin archives on the GitHub release
         uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
@@ -303,7 +305,7 @@ jobs:
       # Trusted publishing needs npm 11.5.1 or later.
       - name: Publish to npm
         run: |
-          v=${VERSION#v}
+          v=${TAG#v}
           if [ "$(printf '%s\n' 11.5.1 "$(npm --version)" | sort -V | head -n 1)" != 11.5.1 ]; then
             echo "::error::npm $(npm --version) cannot publish through trusted publishing."
             exit 1
@@ -329,5 +331,5 @@ jobs:
         env:
           NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
         run: |
-          dotnet nuget push "dist/Pulumi.Mengi.${VERSION#v}.nupkg" --api-key "$NUGET_API_KEY" \
+          dotnet nuget push "dist/Pulumi.Mengi.${TAG#v}.nupkg" --api-key "$NUGET_API_KEY" \
             --source https://api.nuget.org/v3/index.json --skip-duplicate
