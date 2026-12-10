@@ -1,0 +1,8 @@
+{
+    "default-resource-schema-fixups": {
+        "resources": {
+            "mengi_deployment": {},
+            "mengi_secret": {}
+        }
+    }
+}

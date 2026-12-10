@@ -1,0 +1,1664 @@
+{
+    "name": "mengi",
+    "displayName": "Mengi Cloud",
+    "description": "Manage Mengi Cloud deployments, secrets and more.",
+    "keywords": [
+        "mengi",
+        "kubernetes",
+        "category/cloud"
+    ],
+    "homepage": "https://mengi.cloud",
+    "license": "MPL-2.0",
+    "attribution": "This Pulumi package is based on the [`mengi` Terraform Provider](https://github.com/MengiCloud/terraform-provider-mengi).",
+    "repository": "https://github.com/MengiCloud/pulumi-mengi",
+    "pluginDownloadURL": "github://api.github.com/MengiCloud/pulumi-mengi",
+    "publisher": "Mengi Cloud",
+    "meta": {
+        "moduleFormat": "(.*)(?:/[^/]*)"
+    },
+    "language": {
+        "csharp": {
+            "packageReferences": {
+                "Pulumi": "3.*"
+            },
+            "compatibility": "tfbridge20",
+            "rootNamespace": "Pulumi"
+        },
+        "go": {
+            "importBasePath": "github.com/MengiCloud/pulumi-mengi/sdk/go/mengi",
+            "generateResourceContainerTypes": true,
+            "generateExtraInputTypes": true
+        },
+        "nodejs": {
+            "packageName": "@mengicloud/pulumi",
+            "packageDescription": "Manage Mengi Cloud deployments, secrets and more.",
+            "readme": "\u003e This provider is a derived work of the [Terraform Provider](https://github.com/MengiCloud/terraform-provider-mengi)\n\u003e distributed under [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/). If you encounter a bug or missing feature,\n\u003e first check the [`pulumi-mengi` repo](https://github.com/MengiCloud/pulumi-mengi/issues); however, if that doesn't turn up anything,\n\u003e please consult the source [`terraform-provider-mengi` repo](https://github.com/MengiCloud/terraform-provider-mengi/issues).",
+            "compatibility": "tfbridge20",
+            "disableUnionOutputTypes": true
+        },
+        "python": {
+            "packageName": "pulumi_mengi",
+            "readme": "\u003e This provider is a derived work of the [Terraform Provider](https://github.com/MengiCloud/terraform-provider-mengi)\n\u003e distributed under [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/). If you encounter a bug or missing feature,\n\u003e first check the [`pulumi-mengi` repo](https://github.com/MengiCloud/pulumi-mengi/issues); however, if that doesn't turn up anything,\n\u003e please consult the source [`terraform-provider-mengi` repo](https://github.com/MengiCloud/terraform-provider-mengi/issues).",
+            "compatibility": "tfbridge20",
+            "pyproject": {
+                "enabled": true
+            }
+        }
+    },
+    "config": {
+        "variables": {
+            "apiKey": {
+                "type": "string",
+                "description": "API key, created under Settings, API Keys. Defaults to the MENGI_API_KEY environment variable.",
+                "secret": true
+            },
+            "apiUrl": {
+                "type": "string",
+                "description": "Base URL of the Mengi Cloud API, ending in /api/v1. It must use https, except on this machine (localhost or a loopback address). Defaults to the MENGI_API_URL environment variable, then https://api.mengi.cloud/api/v1."
+            }
+        }
+    },
+    "types": {
+        "mengi:index/DeploymentAdditionalPort:DeploymentAdditionalPort": {
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "description": "Port name: 1 to 15 lower-case letters, digits or `-`, with at least one letter, not starting or ending with `-`, and not \u003cspan pulumi-lang-nodejs=\"`http`\" pulumi-lang-dotnet=\"`Http`\" pulumi-lang-go=\"`http`\" pulumi-lang-python=\"`http`\" pulumi-lang-yaml=\"`http`\" pulumi-lang-java=\"`http`\" pulumi-lang-hcl=\"`http`\"\u003e`http`\u003c/span\u003e. Unset means `port-\u003cport\u003e`.\n"
+                },
+                "port": {
+                    "type": "integer",
+                    "description": "Container port.\n"
+                },
+                "protocol": {
+                    "type": "string",
+                    "description": "`TCP` or `UDP`. Unset means TCP.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "port"
+            ]
+        },
+        "mengi:index/DeploymentBackups:DeploymentBackups": {
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether backups run. Defaults to false.\n"
+                },
+                "retentionDays": {
+                    "type": "integer",
+                    "description": "Days a backup is kept, 1 to 90. Defaults to 7.\n"
+                },
+                "schedule": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`hourly`\" pulumi-lang-dotnet=\"`Hourly`\" pulumi-lang-go=\"`hourly`\" pulumi-lang-python=\"`hourly`\" pulumi-lang-yaml=\"`hourly`\" pulumi-lang-java=\"`hourly`\" pulumi-lang-hcl=\"`hourly`\"\u003e`hourly`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`daily`\" pulumi-lang-dotnet=\"`Daily`\" pulumi-lang-go=\"`daily`\" pulumi-lang-python=\"`daily`\" pulumi-lang-yaml=\"`daily`\" pulumi-lang-java=\"`daily`\" pulumi-lang-hcl=\"`daily`\"\u003e`daily`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`weekly`\" pulumi-lang-dotnet=\"`Weekly`\" pulumi-lang-go=\"`weekly`\" pulumi-lang-python=\"`weekly`\" pulumi-lang-yaml=\"`weekly`\" pulumi-lang-java=\"`weekly`\" pulumi-lang-hcl=\"`weekly`\"\u003e`weekly`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`daily`\" pulumi-lang-dotnet=\"`Daily`\" pulumi-lang-go=\"`daily`\" pulumi-lang-python=\"`daily`\" pulumi-lang-yaml=\"`daily`\" pulumi-lang-java=\"`daily`\" pulumi-lang-hcl=\"`daily`\"\u003e`daily`\u003c/span\u003e.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "enabled",
+                        "retentionDays",
+                        "schedule"
+                    ]
+                }
+            }
+        },
+        "mengi:index/DeploymentEnvironmentVariable:DeploymentEnvironmentVariable": {
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "description": "Environment variable name: letters, digits, `_`, `-` and `.` only.\n"
+                },
+                "secretRef": {
+                    "type": "string",
+                    "description": "Key of a stored secret to read the value from, such as the \u003cspan pulumi-lang-nodejs=\"`key`\" pulumi-lang-dotnet=\"`Key`\" pulumi-lang-go=\"`key`\" pulumi-lang-python=\"`key`\" pulumi-lang-yaml=\"`key`\" pulumi-lang-java=\"`key`\" pulumi-lang-hcl=\"`key`\"\u003e`key`\u003c/span\u003e of a secret.\n"
+                },
+                "value": {
+                    "type": "string",
+                    "description": "Plain value. Exactly one of \u003cspan pulumi-lang-nodejs=\"`value`\" pulumi-lang-dotnet=\"`Value`\" pulumi-lang-go=\"`value`\" pulumi-lang-python=\"`value`\" pulumi-lang-yaml=\"`value`\" pulumi-lang-java=\"`value`\" pulumi-lang-hcl=\"`value`\"\u003e`value`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`secretRef`\" pulumi-lang-dotnet=\"`SecretRef`\" pulumi-lang-go=\"`secretRef`\" pulumi-lang-python=\"`secret_ref`\" pulumi-lang-yaml=\"`secretRef`\" pulumi-lang-java=\"`secretRef`\" pulumi-lang-hcl=\"`secret_ref`\"\u003e`secretRef`\u003c/span\u003e must be set.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "name"
+            ]
+        },
+        "mengi:index/DeploymentHealthChecks:DeploymentHealthChecks": {
+            "properties": {
+                "liveness": {
+                    "$ref": "#/types/mengi:index/DeploymentHealthChecksLiveness:DeploymentHealthChecksLiveness",
+                    "description": "Restarts the container while it fails.\n"
+                },
+                "readiness": {
+                    "$ref": "#/types/mengi:index/DeploymentHealthChecksReadiness:DeploymentHealthChecksReadiness",
+                    "description": "Takes the container out of service while it fails.\n"
+                },
+                "startup": {
+                    "$ref": "#/types/mengi:index/DeploymentHealthChecksStartup:DeploymentHealthChecksStartup",
+                    "description": "Holds off the other checks until it succeeds once, for apps that start slowly: \u003cspan pulumi-lang-nodejs=\"`failureThreshold`\" pulumi-lang-dotnet=\"`FailureThreshold`\" pulumi-lang-go=\"`failureThreshold`\" pulumi-lang-python=\"`failure_threshold`\" pulumi-lang-yaml=\"`failureThreshold`\" pulumi-lang-java=\"`failureThreshold`\" pulumi-lang-hcl=\"`failure_threshold`\"\u003e`failureThreshold`\u003c/span\u003e times \u003cspan pulumi-lang-nodejs=\"`periodSeconds`\" pulumi-lang-dotnet=\"`PeriodSeconds`\" pulumi-lang-go=\"`periodSeconds`\" pulumi-lang-python=\"`period_seconds`\" pulumi-lang-yaml=\"`periodSeconds`\" pulumi-lang-java=\"`periodSeconds`\" pulumi-lang-hcl=\"`period_seconds`\"\u003e`periodSeconds`\u003c/span\u003e is the longest start-up time.\n"
+                }
+            },
+            "type": "object"
+        },
+        "mengi:index/DeploymentHealthChecksLiveness:DeploymentHealthChecksLiveness": {
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the check runs. Defaults to true.\n"
+                },
+                "failureThreshold": {
+                    "type": "integer",
+                    "description": "Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.\n"
+                },
+                "initialDelaySeconds": {
+                    "type": "integer",
+                    "description": "Seconds before the first check, 0 to 3600. Unset keeps the platform default.\n"
+                },
+                "path": {
+                    "type": "string",
+                    "description": "Path an \u003cspan pulumi-lang-nodejs=\"`http`\" pulumi-lang-dotnet=\"`Http`\" pulumi-lang-go=\"`http`\" pulumi-lang-python=\"`http`\" pulumi-lang-yaml=\"`http`\" pulumi-lang-java=\"`http`\" pulumi-lang-hcl=\"`http`\"\u003e`http`\u003c/span\u003e check requests. Unset keeps the detected endpoint.\n"
+                },
+                "periodSeconds": {
+                    "type": "integer",
+                    "description": "Seconds between checks, 1 to 3600. Unset keeps the platform default.\n"
+                },
+                "timeoutSeconds": {
+                    "type": "integer",
+                    "description": "Seconds a check may take, 1 to 3600. Unset keeps the platform default.\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`http`\" pulumi-lang-dotnet=\"`Http`\" pulumi-lang-go=\"`http`\" pulumi-lang-python=\"`http`\" pulumi-lang-yaml=\"`http`\" pulumi-lang-java=\"`http`\" pulumi-lang-hcl=\"`http`\"\u003e`http`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`tcp`\" pulumi-lang-dotnet=\"`Tcp`\" pulumi-lang-go=\"`tcp`\" pulumi-lang-python=\"`tcp`\" pulumi-lang-yaml=\"`tcp`\" pulumi-lang-java=\"`tcp`\" pulumi-lang-hcl=\"`tcp`\"\u003e`tcp`\u003c/span\u003e. Unset keeps the detected type.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "enabled"
+                    ]
+                }
+            }
+        },
+        "mengi:index/DeploymentHealthChecksReadiness:DeploymentHealthChecksReadiness": {
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the check runs. Defaults to true.\n"
+                },
+                "failureThreshold": {
+                    "type": "integer",
+                    "description": "Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.\n"
+                },
+                "initialDelaySeconds": {
+                    "type": "integer",
+                    "description": "Seconds before the first check, 0 to 3600. Unset keeps the platform default.\n"
+                },
+                "path": {
+                    "type": "string",
+                    "description": "Path an \u003cspan pulumi-lang-nodejs=\"`http`\" pulumi-lang-dotnet=\"`Http`\" pulumi-lang-go=\"`http`\" pulumi-lang-python=\"`http`\" pulumi-lang-yaml=\"`http`\" pulumi-lang-java=\"`http`\" pulumi-lang-hcl=\"`http`\"\u003e`http`\u003c/span\u003e check requests. Unset keeps the detected endpoint.\n"
+                },
+                "periodSeconds": {
+                    "type": "integer",
+                    "description": "Seconds between checks, 1 to 3600. Unset keeps the platform default.\n"
+                },
+                "timeoutSeconds": {
+                    "type": "integer",
+                    "description": "Seconds a check may take, 1 to 3600. Unset keeps the platform default.\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`http`\" pulumi-lang-dotnet=\"`Http`\" pulumi-lang-go=\"`http`\" pulumi-lang-python=\"`http`\" pulumi-lang-yaml=\"`http`\" pulumi-lang-java=\"`http`\" pulumi-lang-hcl=\"`http`\"\u003e`http`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`tcp`\" pulumi-lang-dotnet=\"`Tcp`\" pulumi-lang-go=\"`tcp`\" pulumi-lang-python=\"`tcp`\" pulumi-lang-yaml=\"`tcp`\" pulumi-lang-java=\"`tcp`\" pulumi-lang-hcl=\"`tcp`\"\u003e`tcp`\u003c/span\u003e. Unset keeps the detected type.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "enabled"
+                    ]
+                }
+            }
+        },
+        "mengi:index/DeploymentHealthChecksStartup:DeploymentHealthChecksStartup": {
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the check runs. Defaults to true.\n"
+                },
+                "failureThreshold": {
+                    "type": "integer",
+                    "description": "Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.\n"
+                },
+                "initialDelaySeconds": {
+                    "type": "integer",
+                    "description": "Seconds before the first check, 0 to 3600. Unset keeps the platform default.\n"
+                },
+                "path": {
+                    "type": "string",
+                    "description": "Path an \u003cspan pulumi-lang-nodejs=\"`http`\" pulumi-lang-dotnet=\"`Http`\" pulumi-lang-go=\"`http`\" pulumi-lang-python=\"`http`\" pulumi-lang-yaml=\"`http`\" pulumi-lang-java=\"`http`\" pulumi-lang-hcl=\"`http`\"\u003e`http`\u003c/span\u003e check requests. Unset keeps the detected endpoint.\n"
+                },
+                "periodSeconds": {
+                    "type": "integer",
+                    "description": "Seconds between checks, 1 to 3600. Unset keeps the platform default.\n"
+                },
+                "timeoutSeconds": {
+                    "type": "integer",
+                    "description": "Seconds a check may take, 1 to 3600. Unset keeps the platform default.\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`http`\" pulumi-lang-dotnet=\"`Http`\" pulumi-lang-go=\"`http`\" pulumi-lang-python=\"`http`\" pulumi-lang-yaml=\"`http`\" pulumi-lang-java=\"`http`\" pulumi-lang-hcl=\"`http`\"\u003e`http`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`tcp`\" pulumi-lang-dotnet=\"`Tcp`\" pulumi-lang-go=\"`tcp`\" pulumi-lang-python=\"`tcp`\" pulumi-lang-yaml=\"`tcp`\" pulumi-lang-java=\"`tcp`\" pulumi-lang-hcl=\"`tcp`\"\u003e`tcp`\u003c/span\u003e. Unset keeps the detected type.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "enabled"
+                    ]
+                }
+            }
+        },
+        "mengi:index/DeploymentVolume:DeploymentVolume": {
+            "properties": {
+                "path": {
+                    "type": "string",
+                    "description": "Absolute path the volume is mounted at in the container.\n"
+                },
+                "purpose": {
+                    "type": "string",
+                    "description": "What the volume is for, as a note.\n"
+                },
+                "sizeGb": {
+                    "type": "integer",
+                    "description": "Size in GB. Defaults to 10. Clusters on Hetzner and GCP need at least 10, which the API checks when it is applied.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "path"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "path",
+                        "sizeGb"
+                    ]
+                }
+            }
+        },
+        "mengi:index/getDeploymentAdditionalPort:getDeploymentAdditionalPort": {
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "description": "Port name: 1 to 15 lower-case letters, digits or `-`, with at least one letter, not starting or ending with `-`, and not \u003cspan pulumi-lang-nodejs=\"`http`\" pulumi-lang-dotnet=\"`Http`\" pulumi-lang-go=\"`http`\" pulumi-lang-python=\"`http`\" pulumi-lang-yaml=\"`http`\" pulumi-lang-java=\"`http`\" pulumi-lang-hcl=\"`http`\"\u003e`http`\u003c/span\u003e. Unset means `port-\u003cport\u003e`.\n"
+                },
+                "port": {
+                    "type": "integer",
+                    "description": "Container port.\n"
+                },
+                "protocol": {
+                    "type": "string",
+                    "description": "`TCP` or `UDP`. Unset means TCP.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "name",
+                "port",
+                "protocol"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "mengi:index/getDeploymentBackups:getDeploymentBackups": {
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether backups run. Defaults to false.\n"
+                },
+                "retentionDays": {
+                    "type": "integer",
+                    "description": "Days a backup is kept, 1 to 90. Defaults to 7.\n"
+                },
+                "schedule": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`hourly`\" pulumi-lang-dotnet=\"`Hourly`\" pulumi-lang-go=\"`hourly`\" pulumi-lang-python=\"`hourly`\" pulumi-lang-yaml=\"`hourly`\" pulumi-lang-java=\"`hourly`\" pulumi-lang-hcl=\"`hourly`\"\u003e`hourly`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`daily`\" pulumi-lang-dotnet=\"`Daily`\" pulumi-lang-go=\"`daily`\" pulumi-lang-python=\"`daily`\" pulumi-lang-yaml=\"`daily`\" pulumi-lang-java=\"`daily`\" pulumi-lang-hcl=\"`daily`\"\u003e`daily`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`weekly`\" pulumi-lang-dotnet=\"`Weekly`\" pulumi-lang-go=\"`weekly`\" pulumi-lang-python=\"`weekly`\" pulumi-lang-yaml=\"`weekly`\" pulumi-lang-java=\"`weekly`\" pulumi-lang-hcl=\"`weekly`\"\u003e`weekly`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`daily`\" pulumi-lang-dotnet=\"`Daily`\" pulumi-lang-go=\"`daily`\" pulumi-lang-python=\"`daily`\" pulumi-lang-yaml=\"`daily`\" pulumi-lang-java=\"`daily`\" pulumi-lang-hcl=\"`daily`\"\u003e`daily`\u003c/span\u003e.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "enabled",
+                "retentionDays",
+                "schedule"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "mengi:index/getDeploymentEnvironmentVariable:getDeploymentEnvironmentVariable": {
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "description": "Environment variable name: letters, digits, `_`, `-` and `.` only.\n"
+                },
+                "secretRef": {
+                    "type": "string",
+                    "description": "Key of a stored secret to read the value from, such as the \u003cspan pulumi-lang-nodejs=\"`key`\" pulumi-lang-dotnet=\"`Key`\" pulumi-lang-go=\"`key`\" pulumi-lang-python=\"`key`\" pulumi-lang-yaml=\"`key`\" pulumi-lang-java=\"`key`\" pulumi-lang-hcl=\"`key`\"\u003e`key`\u003c/span\u003e of a secret.\n"
+                },
+                "value": {
+                    "type": "string",
+                    "description": "Plain value. Exactly one of \u003cspan pulumi-lang-nodejs=\"`value`\" pulumi-lang-dotnet=\"`Value`\" pulumi-lang-go=\"`value`\" pulumi-lang-python=\"`value`\" pulumi-lang-yaml=\"`value`\" pulumi-lang-java=\"`value`\" pulumi-lang-hcl=\"`value`\"\u003e`value`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`secretRef`\" pulumi-lang-dotnet=\"`SecretRef`\" pulumi-lang-go=\"`secretRef`\" pulumi-lang-python=\"`secret_ref`\" pulumi-lang-yaml=\"`secretRef`\" pulumi-lang-java=\"`secretRef`\" pulumi-lang-hcl=\"`secret_ref`\"\u003e`secretRef`\u003c/span\u003e must be set.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "name",
+                "secretRef",
+                "value"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "mengi:index/getDeploymentHealthChecks:getDeploymentHealthChecks": {
+            "properties": {
+                "liveness": {
+                    "$ref": "#/types/mengi:index/getDeploymentHealthChecksLiveness:getDeploymentHealthChecksLiveness",
+                    "description": "Restarts the container while it fails.\n"
+                },
+                "readiness": {
+                    "$ref": "#/types/mengi:index/getDeploymentHealthChecksReadiness:getDeploymentHealthChecksReadiness",
+                    "description": "Takes the container out of service while it fails.\n"
+                },
+                "startup": {
+                    "$ref": "#/types/mengi:index/getDeploymentHealthChecksStartup:getDeploymentHealthChecksStartup",
+                    "description": "Holds off the other checks until it succeeds once, for apps that start slowly: \u003cspan pulumi-lang-nodejs=\"`failureThreshold`\" pulumi-lang-dotnet=\"`FailureThreshold`\" pulumi-lang-go=\"`failureThreshold`\" pulumi-lang-python=\"`failure_threshold`\" pulumi-lang-yaml=\"`failureThreshold`\" pulumi-lang-java=\"`failureThreshold`\" pulumi-lang-hcl=\"`failure_threshold`\"\u003e`failureThreshold`\u003c/span\u003e times \u003cspan pulumi-lang-nodejs=\"`periodSeconds`\" pulumi-lang-dotnet=\"`PeriodSeconds`\" pulumi-lang-go=\"`periodSeconds`\" pulumi-lang-python=\"`period_seconds`\" pulumi-lang-yaml=\"`periodSeconds`\" pulumi-lang-java=\"`periodSeconds`\" pulumi-lang-hcl=\"`period_seconds`\"\u003e`periodSeconds`\u003c/span\u003e is the longest start-up time.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "liveness",
+                "readiness",
+                "startup"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "mengi:index/getDeploymentHealthChecksLiveness:getDeploymentHealthChecksLiveness": {
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the check runs. Defaults to true.\n"
+                },
+                "failureThreshold": {
+                    "type": "integer",
+                    "description": "Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.\n"
+                },
+                "initialDelaySeconds": {
+                    "type": "integer",
+                    "description": "Seconds before the first check, 0 to 3600. Unset keeps the platform default.\n"
+                },
+                "path": {
+                    "type": "string",
+                    "description": "Path an \u003cspan pulumi-lang-nodejs=\"`http`\" pulumi-lang-dotnet=\"`Http`\" pulumi-lang-go=\"`http`\" pulumi-lang-python=\"`http`\" pulumi-lang-yaml=\"`http`\" pulumi-lang-java=\"`http`\" pulumi-lang-hcl=\"`http`\"\u003e`http`\u003c/span\u003e check requests. Unset keeps the detected endpoint.\n"
+                },
+                "periodSeconds": {
+                    "type": "integer",
+                    "description": "Seconds between checks, 1 to 3600. Unset keeps the platform default.\n"
+                },
+                "timeoutSeconds": {
+                    "type": "integer",
+                    "description": "Seconds a check may take, 1 to 3600. Unset keeps the platform default.\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`http`\" pulumi-lang-dotnet=\"`Http`\" pulumi-lang-go=\"`http`\" pulumi-lang-python=\"`http`\" pulumi-lang-yaml=\"`http`\" pulumi-lang-java=\"`http`\" pulumi-lang-hcl=\"`http`\"\u003e`http`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`tcp`\" pulumi-lang-dotnet=\"`Tcp`\" pulumi-lang-go=\"`tcp`\" pulumi-lang-python=\"`tcp`\" pulumi-lang-yaml=\"`tcp`\" pulumi-lang-java=\"`tcp`\" pulumi-lang-hcl=\"`tcp`\"\u003e`tcp`\u003c/span\u003e. Unset keeps the detected type.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "enabled",
+                "failureThreshold",
+                "initialDelaySeconds",
+                "path",
+                "periodSeconds",
+                "timeoutSeconds",
+                "type"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "mengi:index/getDeploymentHealthChecksReadiness:getDeploymentHealthChecksReadiness": {
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the check runs. Defaults to true.\n"
+                },
+                "failureThreshold": {
+                    "type": "integer",
+                    "description": "Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.\n"
+                },
+                "initialDelaySeconds": {
+                    "type": "integer",
+                    "description": "Seconds before the first check, 0 to 3600. Unset keeps the platform default.\n"
+                },
+                "path": {
+                    "type": "string",
+                    "description": "Path an \u003cspan pulumi-lang-nodejs=\"`http`\" pulumi-lang-dotnet=\"`Http`\" pulumi-lang-go=\"`http`\" pulumi-lang-python=\"`http`\" pulumi-lang-yaml=\"`http`\" pulumi-lang-java=\"`http`\" pulumi-lang-hcl=\"`http`\"\u003e`http`\u003c/span\u003e check requests. Unset keeps the detected endpoint.\n"
+                },
+                "periodSeconds": {
+                    "type": "integer",
+                    "description": "Seconds between checks, 1 to 3600. Unset keeps the platform default.\n"
+                },
+                "timeoutSeconds": {
+                    "type": "integer",
+                    "description": "Seconds a check may take, 1 to 3600. Unset keeps the platform default.\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`http`\" pulumi-lang-dotnet=\"`Http`\" pulumi-lang-go=\"`http`\" pulumi-lang-python=\"`http`\" pulumi-lang-yaml=\"`http`\" pulumi-lang-java=\"`http`\" pulumi-lang-hcl=\"`http`\"\u003e`http`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`tcp`\" pulumi-lang-dotnet=\"`Tcp`\" pulumi-lang-go=\"`tcp`\" pulumi-lang-python=\"`tcp`\" pulumi-lang-yaml=\"`tcp`\" pulumi-lang-java=\"`tcp`\" pulumi-lang-hcl=\"`tcp`\"\u003e`tcp`\u003c/span\u003e. Unset keeps the detected type.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "enabled",
+                "failureThreshold",
+                "initialDelaySeconds",
+                "path",
+                "periodSeconds",
+                "timeoutSeconds",
+                "type"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "mengi:index/getDeploymentHealthChecksStartup:getDeploymentHealthChecksStartup": {
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the check runs. Defaults to true.\n"
+                },
+                "failureThreshold": {
+                    "type": "integer",
+                    "description": "Failures in a row that count as failing, 1 to 1000. Unset keeps the platform default.\n"
+                },
+                "initialDelaySeconds": {
+                    "type": "integer",
+                    "description": "Seconds before the first check, 0 to 3600. Unset keeps the platform default.\n"
+                },
+                "path": {
+                    "type": "string",
+                    "description": "Path an \u003cspan pulumi-lang-nodejs=\"`http`\" pulumi-lang-dotnet=\"`Http`\" pulumi-lang-go=\"`http`\" pulumi-lang-python=\"`http`\" pulumi-lang-yaml=\"`http`\" pulumi-lang-java=\"`http`\" pulumi-lang-hcl=\"`http`\"\u003e`http`\u003c/span\u003e check requests. Unset keeps the detected endpoint.\n"
+                },
+                "periodSeconds": {
+                    "type": "integer",
+                    "description": "Seconds between checks, 1 to 3600. Unset keeps the platform default.\n"
+                },
+                "timeoutSeconds": {
+                    "type": "integer",
+                    "description": "Seconds a check may take, 1 to 3600. Unset keeps the platform default.\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`http`\" pulumi-lang-dotnet=\"`Http`\" pulumi-lang-go=\"`http`\" pulumi-lang-python=\"`http`\" pulumi-lang-yaml=\"`http`\" pulumi-lang-java=\"`http`\" pulumi-lang-hcl=\"`http`\"\u003e`http`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`tcp`\" pulumi-lang-dotnet=\"`Tcp`\" pulumi-lang-go=\"`tcp`\" pulumi-lang-python=\"`tcp`\" pulumi-lang-yaml=\"`tcp`\" pulumi-lang-java=\"`tcp`\" pulumi-lang-hcl=\"`tcp`\"\u003e`tcp`\u003c/span\u003e. Unset keeps the detected type.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "enabled",
+                "failureThreshold",
+                "initialDelaySeconds",
+                "path",
+                "periodSeconds",
+                "timeoutSeconds",
+                "type"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "mengi:index/getDeploymentVolume:getDeploymentVolume": {
+            "properties": {
+                "path": {
+                    "type": "string",
+                    "description": "Absolute path the volume is mounted at in the container.\n"
+                },
+                "purpose": {
+                    "type": "string",
+                    "description": "What the volume is for, as a note.\n"
+                },
+                "sizeGb": {
+                    "type": "integer",
+                    "description": "Size in GB. Defaults to 10. Clusters on Hetzner and GCP need at least 10, which the API checks when it is applied.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "path",
+                "purpose",
+                "sizeGb"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        }
+    },
+    "provider": {
+        "description": "The provider type for the mengi package. By default, resources use package-wide configuration\nsettings, however an explicit `Provider` instance may be created and passed during resource\nconstruction to achieve fine-grained programmatic control over provider settings. See the\n[documentation](https://www.pulumi.com/docs/reference/programming-model/#providers) for more information.\n",
+        "properties": {
+            "apiKey": {
+                "type": "string",
+                "description": "API key, created under Settings, API Keys. Defaults to the MENGI_API_KEY environment variable.",
+                "secret": true
+            },
+            "apiUrl": {
+                "type": "string",
+                "description": "Base URL of the Mengi Cloud API, ending in /api/v1. It must use https, except on this machine (localhost or a loopback address). Defaults to the MENGI_API_URL environment variable, then https://api.mengi.cloud/api/v1."
+            }
+        },
+        "inputProperties": {
+            "apiKey": {
+                "type": "string",
+                "description": "API key, created under Settings, API Keys. Defaults to the MENGI_API_KEY environment variable.",
+                "secret": true
+            },
+            "apiUrl": {
+                "type": "string",
+                "description": "Base URL of the Mengi Cloud API, ending in /api/v1. It must use https, except on this machine (localhost or a loopback address). Defaults to the MENGI_API_URL environment variable, then https://api.mengi.cloud/api/v1."
+            }
+        },
+        "methods": {
+            "terraformConfig": "pulumi:providers:mengi/terraformConfig"
+        }
+    },
+    "resources": {
+        "mengi:index/deployment:Deployment": {
+            "description": "An application deployed to a Mengi Cloud cluster, from a container image or a Helm chart. Create and update wait until the deployment runs. A create that fails deletes what it created and reports the reason. Changing \u003cspan pulumi-lang-nodejs=\"`clusterId`\" pulumi-lang-dotnet=\"`ClusterId`\" pulumi-lang-go=\"`clusterId`\" pulumi-lang-python=\"`cluster_id`\" pulumi-lang-yaml=\"`clusterId`\" pulumi-lang-java=\"`clusterId`\" pulumi-lang-hcl=\"`cluster_id`\"\u003e`clusterId`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`deploymentType`\" pulumi-lang-dotnet=\"`DeploymentType`\" pulumi-lang-go=\"`deploymentType`\" pulumi-lang-python=\"`deployment_type`\" pulumi-lang-yaml=\"`deploymentType`\" pulumi-lang-java=\"`deploymentType`\" pulumi-lang-hcl=\"`deployment_type`\"\u003e`deploymentType`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`helmRepoUrl`\" pulumi-lang-dotnet=\"`HelmRepoUrl`\" pulumi-lang-go=\"`helmRepoUrl`\" pulumi-lang-python=\"`helm_repo_url`\" pulumi-lang-yaml=\"`helmRepoUrl`\" pulumi-lang-java=\"`helmRepoUrl`\" pulumi-lang-hcl=\"`helm_repo_url`\"\u003e`helmRepoUrl`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`helmChartName`\" pulumi-lang-dotnet=\"`HelmChartName`\" pulumi-lang-go=\"`helmChartName`\" pulumi-lang-python=\"`helm_chart_name`\" pulumi-lang-yaml=\"`helmChartName`\" pulumi-lang-java=\"`helmChartName`\" pulumi-lang-hcl=\"`helm_chart_name`\"\u003e`helmChartName`\u003c/span\u003e replaces the deployment.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as mengi from \"@mengicloud/pulumi\";\n\nconst prod = mengi.getCluster({\n    name: \"prod-eu\",\n});\nconst dbPassword = new mengi.Secret(\"db_password\", {\n    name: \"DB_PASSWORD\",\n    organizationId: prod.then(prod =\u003e prod.organizationId),\n    value: dbPasswordConfig,\n});\nconst web = new mengi.Deployment(\"web\", {\n    name: \"web\",\n    clusterId: prod.then(prod =\u003e prod.id),\n    dockerImage: \"ghcr.io/example/web:1.4.2\",\n    containerPort: 8080,\n    replicas: 2,\n    environmentVariables: [\n        {\n            name: \"LOG_LEVEL\",\n            value: \"info\",\n        },\n        {\n            name: \"DB_PASSWORD\",\n            secretRef: dbPassword.key,\n        },\n    ],\n    volumes: [{\n        path: \"/data\",\n        sizeGb: 10,\n    }],\n    healthChecks: {\n        readiness: {\n            type: \"http\",\n            path: \"/healthz\",\n        },\n    },\n    customDomain: \"www.example.com\",\n});\n```\n```python\nimport pulumi\nimport pulumi_mengi as mengi\n\nprod = mengi.get_cluster(name=\"prod-eu\")\ndb_password = mengi.Secret(\"db_password\",\n    name=\"DB_PASSWORD\",\n    organization_id=prod.organization_id,\n    value=db_password_config)\nweb = mengi.Deployment(\"web\",\n    name=\"web\",\n    cluster_id=prod.id,\n    docker_image=\"ghcr.io/example/web:1.4.2\",\n    container_port=8080,\n    replicas=2,\n    environment_variables=[\n        {\n            \"name\": \"LOG_LEVEL\",\n            \"value\": \"info\",\n        },\n        {\n            \"name\": \"DB_PASSWORD\",\n            \"secret_ref\": db_password.key,\n        },\n    ],\n    volumes=[{\n        \"path\": \"/data\",\n        \"size_gb\": 10,\n    }],\n    health_checks={\n        \"readiness\": {\n            \"type\": \"http\",\n            \"path\": \"/healthz\",\n        },\n    },\n    custom_domain=\"www.example.com\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Mengi = Pulumi.Mengi;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var prod = Mengi.GetCluster.Invoke(new()\n    {\n        Name = \"prod-eu\",\n    });\n\n    var dbPassword = new Mengi.Secret(\"db_password\", new()\n    {\n        Name = \"DB_PASSWORD\",\n        OrganizationId = prod.Apply(getClusterResult =\u003e getClusterResult.OrganizationId),\n        Value = dbPasswordConfig,\n    });\n\n    var web = new Mengi.Deployment(\"web\", new()\n    {\n        Name = \"web\",\n        ClusterId = prod.Apply(getClusterResult =\u003e getClusterResult.Id),\n        DockerImage = \"ghcr.io/example/web:1.4.2\",\n        ContainerPort = 8080,\n        Replicas = 2,\n        EnvironmentVariables = new[]\n        {\n            new Mengi.Inputs.DeploymentEnvironmentVariableArgs\n            {\n                Name = \"LOG_LEVEL\",\n                Value = \"info\",\n            },\n            new Mengi.Inputs.DeploymentEnvironmentVariableArgs\n            {\n                Name = \"DB_PASSWORD\",\n                SecretRef = dbPassword.Key,\n            },\n        },\n        Volumes = new[]\n        {\n            new Mengi.Inputs.DeploymentVolumeArgs\n            {\n                Path = \"/data\",\n                SizeGb = 10,\n            },\n        },\n        HealthChecks = new Mengi.Inputs.DeploymentHealthChecksArgs\n        {\n            Readiness = new Mengi.Inputs.DeploymentHealthChecksReadinessArgs\n            {\n                Type = \"http\",\n                Path = \"/healthz\",\n            },\n        },\n        CustomDomain = \"www.example.com\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/MengiCloud/pulumi-mengi/sdk/go/mengi\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tprod, err := mengi.GetCluster(ctx, \u0026mengi.GetClusterArgs{\n\t\t\tName: pulumi.StringRef(\"prod-eu\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tdbPassword, err := mengi.NewSecret(ctx, \"db_password\", \u0026mengi.SecretArgs{\n\t\t\tName:           pulumi.String(\"DB_PASSWORD\"),\n\t\t\tOrganizationId: pulumi.String(prod.OrganizationId),\n\t\t\tValue:          pulumi.Any(dbPasswordConfig),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = mengi.NewDeployment(ctx, \"web\", \u0026mengi.DeploymentArgs{\n\t\t\tName:          pulumi.String(\"web\"),\n\t\t\tClusterId:     pulumi.String(prod.Id),\n\t\t\tDockerImage:   pulumi.String(\"ghcr.io/example/web:1.4.2\"),\n\t\t\tContainerPort: pulumi.Int(8080),\n\t\t\tReplicas:      pulumi.Int(2),\n\t\t\tEnvironmentVariables: mengi.DeploymentEnvironmentVariableArray{\n\t\t\t\t\u0026mengi.DeploymentEnvironmentVariableArgs{\n\t\t\t\t\tName:  pulumi.String(\"LOG_LEVEL\"),\n\t\t\t\t\tValue: pulumi.String(\"info\"),\n\t\t\t\t},\n\t\t\t\t\u0026mengi.DeploymentEnvironmentVariableArgs{\n\t\t\t\t\tName:      pulumi.String(\"DB_PASSWORD\"),\n\t\t\t\t\tSecretRef: dbPassword.Key,\n\t\t\t\t},\n\t\t\t},\n\t\t\tVolumes: mengi.DeploymentVolumeArray{\n\t\t\t\t\u0026mengi.DeploymentVolumeArgs{\n\t\t\t\t\tPath:   pulumi.String(\"/data\"),\n\t\t\t\t\tSizeGb: pulumi.Int(10),\n\t\t\t\t},\n\t\t\t},\n\t\t\tHealthChecks: \u0026mengi.DeploymentHealthChecksArgs{\n\t\t\t\tReadiness: \u0026mengi.DeploymentHealthChecksReadinessArgs{\n\t\t\t\t\tType: pulumi.String(\"http\"),\n\t\t\t\t\tPath: pulumi.String(\"/healthz\"),\n\t\t\t\t},\n\t\t\t},\n\t\t\tCustomDomain: pulumi.String(\"www.example.com\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    mengi = {\n      source = \"pulumi/mengi\"\n    }\n  }\n}\n\ndata \"mengi_cluster\" \"prod\" {\n  name = \"prod-eu\"\n}\n\nresource \"mengi_secret\" \"db_password\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name            = \"DB_PASSWORD\"\n  organization_id = data.mengi_cluster.prod.organization_id\n  value           = dbPasswordConfig\n}\nresource \"mengi_deployment\" \"web\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name           = \"web\"\n  cluster_id     = data.mengi_cluster.prod.id\n  docker_image   = \"ghcr.io/example/web:1.4.2\"\n  container_port = 8080\n  replicas       = 2\n  environment_variables = [{\n    name  = \"LOG_LEVEL\"\n    value = \"info\"\n    }, {\n    name       = \"DB_PASSWORD\"\n    secret_ref = mengi_secret.db_password.key\n  }]\n  volumes = [{\n    path    = \"/data\"\n    size_gb = 10\n  }]\n  health_checks = {\n    readiness = {\n      type = \"http\"\n      path = \"/healthz\"\n    }\n  }\n  custom_domain = \"www.example.com\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.mengi.MengiFunctions;\nimport com.pulumi.mengi.inputs.GetClusterArgs;\nimport com.pulumi.mengi.Secret;\nimport com.pulumi.mengi.SecretArgs;\nimport com.pulumi.mengi.Deployment;\nimport com.pulumi.mengi.DeploymentArgs;\nimport com.pulumi.mengi.inputs.DeploymentEnvironmentVariableArgs;\nimport com.pulumi.mengi.inputs.DeploymentVolumeArgs;\nimport com.pulumi.mengi.inputs.DeploymentHealthChecksArgs;\nimport com.pulumi.mengi.inputs.DeploymentHealthChecksReadinessArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var prod = MengiFunctions.getCluster(GetClusterArgs.builder()\n            .name(\"prod-eu\")\n            .build());\n\n        var dbPassword = new Secret(\"dbPassword\", SecretArgs.builder()\n            .name(\"DB_PASSWORD\")\n            .organizationId(prod.organizationId())\n            .value(dbPasswordConfig)\n            .build());\n\n        var web = new Deployment(\"web\", DeploymentArgs.builder()\n            .name(\"web\")\n            .clusterId(prod.id())\n            .dockerImage(\"ghcr.io/example/web:1.4.2\")\n            .containerPort(8080)\n            .replicas(2)\n            .environmentVariables(            \n                DeploymentEnvironmentVariableArgs.builder()\n                    .name(\"LOG_LEVEL\")\n                    .value(\"info\")\n                    .build(),\n                DeploymentEnvironmentVariableArgs.builder()\n                    .name(\"DB_PASSWORD\")\n                    .secretRef(dbPassword.key())\n                    .build())\n            .volumes(DeploymentVolumeArgs.builder()\n                .path(\"/data\")\n                .sizeGb(10)\n                .build())\n            .healthChecks(DeploymentHealthChecksArgs.builder()\n                .readiness(DeploymentHealthChecksReadinessArgs.builder()\n                    .type(\"http\")\n                    .path(\"/healthz\")\n                    .build())\n                .build())\n            .customDomain(\"www.example.com\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  dbPassword:\n    type: mengi:Secret\n    name: db_password\n    properties:\n      name: DB_PASSWORD\n      organizationId: ${prod.organizationId}\n      value: ${dbPasswordConfig}\n  web:\n    type: mengi:Deployment\n    properties:\n      name: web\n      clusterId: ${prod.id}\n      dockerImage: ghcr.io/example/web:1.4.2\n      containerPort: 8080\n      replicas: 2\n      environmentVariables:\n        - name: LOG_LEVEL\n          value: info\n        - name: DB_PASSWORD\n          secretRef: ${dbPassword.key}\n      volumes:\n        - path: /data\n          sizeGb: 10\n      healthChecks:\n        readiness:\n          type: http\n          path: /healthz\n      customDomain: www.example.com\nvariables:\n  prod:\n    fn::invoke:\n      function: mengi:getCluster\n      arguments:\n        name: prod-eu\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nThe ID is the deployment's ID.\n\n```sh\n$ pulumi import mengi:index/deployment:Deployment web 0b5f6a39-5d0e-4b8e-8a43-7c1d2e3f4a5b\n```\n\n",
+            "properties": {
+                "additionalPorts": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/mengi:index/DeploymentAdditionalPort:DeploymentAdditionalPort"
+                    },
+                    "description": "Extra container ports, reachable inside the cluster through the deployment's service. The ingress keeps routing to \u003cspan pulumi-lang-nodejs=\"`containerPort`\" pulumi-lang-dotnet=\"`ContainerPort`\" pulumi-lang-go=\"`containerPort`\" pulumi-lang-python=\"`container_port`\" pulumi-lang-yaml=\"`containerPort`\" pulumi-lang-java=\"`containerPort`\" pulumi-lang-hcl=\"`container_port`\"\u003e`containerPort`\u003c/span\u003e.\n"
+                },
+                "args": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Replaces the image's CMD. Docker deployments only.\n"
+                },
+                "backups": {
+                    "$ref": "#/types/mengi:index/DeploymentBackups:DeploymentBackups",
+                    "description": "Scheduled backups of the deployment: its workload configuration, secrets and volume data. Turning them on needs a dedicated cluster.\n"
+                },
+                "clusterId": {
+                    "type": "string",
+                    "description": "ID of the cluster the deployment runs on.\n"
+                },
+                "command": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Replaces the image's ENTRYPOINT. It runs without a shell: for one, use `[\"sh\", \"-c\"]` and put the script in \u003cspan pulumi-lang-nodejs=\"`args`\" pulumi-lang-dotnet=\"`Args`\" pulumi-lang-go=\"`args`\" pulumi-lang-python=\"`args`\" pulumi-lang-yaml=\"`args`\" pulumi-lang-java=\"`args`\" pulumi-lang-hcl=\"`args`\"\u003e`args`\u003c/span\u003e. Docker deployments only.\n"
+                },
+                "containerPort": {
+                    "type": "integer",
+                    "description": "Port the container listens on. Defaults to 8080.\n"
+                },
+                "cpuRequest": {
+                    "type": "number",
+                    "description": "CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.\n"
+                },
+                "customDomain": {
+                    "type": "string",
+                    "description": "Host name in your own domain to serve the deployment at, such as `app.example.com`.\n"
+                },
+                "customValuesYaml": {
+                    "type": "string",
+                    "description": "Values for the Helm chart, as a YAML mapping.\n"
+                },
+                "deploymentType": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`docker`\" pulumi-lang-dotnet=\"`Docker`\" pulumi-lang-go=\"`docker`\" pulumi-lang-python=\"`docker`\" pulumi-lang-yaml=\"`docker`\" pulumi-lang-java=\"`docker`\" pulumi-lang-hcl=\"`docker`\"\u003e`docker`\u003c/span\u003e runs the container image \u003cspan pulumi-lang-nodejs=\"`dockerImage`\" pulumi-lang-dotnet=\"`DockerImage`\" pulumi-lang-go=\"`dockerImage`\" pulumi-lang-python=\"`docker_image`\" pulumi-lang-yaml=\"`dockerImage`\" pulumi-lang-java=\"`dockerImage`\" pulumi-lang-hcl=\"`docker_image`\"\u003e`dockerImage`\u003c/span\u003e; \u003cspan pulumi-lang-nodejs=\"`helm`\" pulumi-lang-dotnet=\"`Helm`\" pulumi-lang-go=\"`helm`\" pulumi-lang-python=\"`helm`\" pulumi-lang-yaml=\"`helm`\" pulumi-lang-java=\"`helm`\" pulumi-lang-hcl=\"`helm`\"\u003e`helm`\u003c/span\u003e installs the Helm chart \u003cspan pulumi-lang-nodejs=\"`helmChartName`\" pulumi-lang-dotnet=\"`HelmChartName`\" pulumi-lang-go=\"`helmChartName`\" pulumi-lang-python=\"`helm_chart_name`\" pulumi-lang-yaml=\"`helmChartName`\" pulumi-lang-java=\"`helmChartName`\" pulumi-lang-hcl=\"`helm_chart_name`\"\u003e`helmChartName`\u003c/span\u003e from \u003cspan pulumi-lang-nodejs=\"`helmRepoUrl`\" pulumi-lang-dotnet=\"`HelmRepoUrl`\" pulumi-lang-go=\"`helmRepoUrl`\" pulumi-lang-python=\"`helm_repo_url`\" pulumi-lang-yaml=\"`helmRepoUrl`\" pulumi-lang-java=\"`helmRepoUrl`\" pulumi-lang-hcl=\"`helm_repo_url`\"\u003e`helmRepoUrl`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`docker`\" pulumi-lang-dotnet=\"`Docker`\" pulumi-lang-go=\"`docker`\" pulumi-lang-python=\"`docker`\" pulumi-lang-yaml=\"`docker`\" pulumi-lang-java=\"`docker`\" pulumi-lang-hcl=\"`docker`\"\u003e`docker`\u003c/span\u003e.\n"
+                },
+                "dockerImage": {
+                    "type": "string",
+                    "description": "Container image to run, such as `nginx:1.27` or `ghcr.io/org/app@sha256:...`. Required when \u003cspan pulumi-lang-nodejs=\"`deploymentType`\" pulumi-lang-dotnet=\"`DeploymentType`\" pulumi-lang-go=\"`deploymentType`\" pulumi-lang-python=\"`deployment_type`\" pulumi-lang-yaml=\"`deploymentType`\" pulumi-lang-java=\"`deploymentType`\" pulumi-lang-hcl=\"`deployment_type`\"\u003e`deploymentType`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`docker`\" pulumi-lang-dotnet=\"`Docker`\" pulumi-lang-go=\"`docker`\" pulumi-lang-python=\"`docker`\" pulumi-lang-yaml=\"`docker`\" pulumi-lang-java=\"`docker`\" pulumi-lang-hcl=\"`docker`\"\u003e`docker`\u003c/span\u003e.\n"
+                },
+                "endpointUrl": {
+                    "type": "string",
+                    "description": "URL the deployment is reachable at.\n"
+                },
+                "environmentVariables": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/mengi:index/DeploymentEnvironmentVariable:DeploymentEnvironmentVariable"
+                    },
+                    "description": "Environment variables of the container.\n"
+                },
+                "failoverHealthRoute": {
+                    "type": "boolean",
+                    "description": "Whether this deployment answers the DNS failover health probe, so that DNS failover follows its health. Turn it on for one deployment per cluster.\n"
+                },
+                "healthChecks": {
+                    "$ref": "#/types/mengi:index/DeploymentHealthChecks:DeploymentHealthChecks",
+                    "description": "Container health checks. A check left out keeps automatic detection and the platform's default timings. Set at least one check.\n"
+                },
+                "helmChartName": {
+                    "type": "string",
+                    "description": "Name of the Helm chart. Required when \u003cspan pulumi-lang-nodejs=\"`deploymentType`\" pulumi-lang-dotnet=\"`DeploymentType`\" pulumi-lang-go=\"`deploymentType`\" pulumi-lang-python=\"`deployment_type`\" pulumi-lang-yaml=\"`deploymentType`\" pulumi-lang-java=\"`deploymentType`\" pulumi-lang-hcl=\"`deployment_type`\"\u003e`deploymentType`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`helm`\" pulumi-lang-dotnet=\"`Helm`\" pulumi-lang-go=\"`helm`\" pulumi-lang-python=\"`helm`\" pulumi-lang-yaml=\"`helm`\" pulumi-lang-java=\"`helm`\" pulumi-lang-hcl=\"`helm`\"\u003e`helm`\u003c/span\u003e.\n"
+                },
+                "helmChartVersion": {
+                    "type": "string",
+                    "description": "Version of the Helm chart.\n"
+                },
+                "helmIngressValues": {
+                    "type": "boolean",
+                    "description": "Helm deployments: whether the chart gets Mengi's ingress values (host, class name, TLS) under \u003cspan pulumi-lang-nodejs=\"`customValuesYaml`\" pulumi-lang-dotnet=\"`CustomValuesYaml`\" pulumi-lang-go=\"`customValuesYaml`\" pulumi-lang-python=\"`custom_values_yaml`\" pulumi-lang-yaml=\"`customValuesYaml`\" pulumi-lang-java=\"`customValuesYaml`\" pulumi-lang-hcl=\"`custom_values_yaml`\"\u003e`customValuesYaml`\u003c/span\u003e. Unset means off: the chart gets exactly \u003cspan pulumi-lang-nodejs=\"`customValuesYaml`\" pulumi-lang-dotnet=\"`CustomValuesYaml`\" pulumi-lang-go=\"`customValuesYaml`\" pulumi-lang-python=\"`custom_values_yaml`\" pulumi-lang-yaml=\"`customValuesYaml`\" pulumi-lang-java=\"`customValuesYaml`\" pulumi-lang-hcl=\"`custom_values_yaml`\"\u003e`customValuesYaml`\u003c/span\u003e.\n"
+                },
+                "helmRepoUrl": {
+                    "type": "string",
+                    "description": "URL of the Helm chart repository. Required when \u003cspan pulumi-lang-nodejs=\"`deploymentType`\" pulumi-lang-dotnet=\"`DeploymentType`\" pulumi-lang-go=\"`deploymentType`\" pulumi-lang-python=\"`deployment_type`\" pulumi-lang-yaml=\"`deploymentType`\" pulumi-lang-java=\"`deploymentType`\" pulumi-lang-hcl=\"`deployment_type`\"\u003e`deploymentType`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`helm`\" pulumi-lang-dotnet=\"`Helm`\" pulumi-lang-go=\"`helm`\" pulumi-lang-python=\"`helm`\" pulumi-lang-yaml=\"`helm`\" pulumi-lang-java=\"`helm`\" pulumi-lang-hcl=\"`helm`\"\u003e`helm`\u003c/span\u003e.\n"
+                },
+                "httpsRedirect": {
+                    "type": "boolean",
+                    "description": "Whether plain HTTP requests are redirected to HTTPS, with HSTS on the HTTPS responses. Unset means on. Browsers remember HSTS for a year, so turning it off after going live only partly takes effect.\n"
+                },
+                "imageAllowTags": {
+                    "type": "string",
+                    "description": "Regular expression a tag must match to be updated to.\n"
+                },
+                "imageIgnoreTags": {
+                    "type": "string",
+                    "description": "Regular expression of tags never to update to.\n"
+                },
+                "imageUpdateConstraint": {
+                    "type": "string",
+                    "description": "Version constraint for the \u003cspan pulumi-lang-nodejs=\"`semver`\" pulumi-lang-dotnet=\"`Semver`\" pulumi-lang-go=\"`semver`\" pulumi-lang-python=\"`semver`\" pulumi-lang-yaml=\"`semver`\" pulumi-lang-java=\"`semver`\" pulumi-lang-hcl=\"`semver`\"\u003e`semver`\u003c/span\u003e strategy, such as `~1.0` or `^2.0`.\n"
+                },
+                "imageUpdateStrategy": {
+                    "type": "string",
+                    "description": "How the image is updated when the registry has a newer one: \u003cspan pulumi-lang-nodejs=\"`disabled`\" pulumi-lang-dotnet=\"`Disabled`\" pulumi-lang-go=\"`disabled`\" pulumi-lang-python=\"`disabled`\" pulumi-lang-yaml=\"`disabled`\" pulumi-lang-java=\"`disabled`\" pulumi-lang-hcl=\"`disabled`\"\u003e`disabled`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`semver`\" pulumi-lang-dotnet=\"`Semver`\" pulumi-lang-go=\"`semver`\" pulumi-lang-python=\"`semver`\" pulumi-lang-yaml=\"`semver`\" pulumi-lang-java=\"`semver`\" pulumi-lang-hcl=\"`semver`\"\u003e`semver`\u003c/span\u003e, `newest-build`, \u003cspan pulumi-lang-nodejs=\"`digest`\" pulumi-lang-dotnet=\"`Digest`\" pulumi-lang-go=\"`digest`\" pulumi-lang-python=\"`digest`\" pulumi-lang-yaml=\"`digest`\" pulumi-lang-java=\"`digest`\" pulumi-lang-hcl=\"`digest`\"\u003e`digest`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`alphabetical`\" pulumi-lang-dotnet=\"`Alphabetical`\" pulumi-lang-go=\"`alphabetical`\" pulumi-lang-python=\"`alphabetical`\" pulumi-lang-yaml=\"`alphabetical`\" pulumi-lang-java=\"`alphabetical`\" pulumi-lang-hcl=\"`alphabetical`\"\u003e`alphabetical`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`disabled`\" pulumi-lang-dotnet=\"`Disabled`\" pulumi-lang-go=\"`disabled`\" pulumi-lang-python=\"`disabled`\" pulumi-lang-yaml=\"`disabled`\" pulumi-lang-java=\"`disabled`\" pulumi-lang-hcl=\"`disabled`\"\u003e`disabled`\u003c/span\u003e.\n"
+                },
+                "memoryRequestMb": {
+                    "type": "integer",
+                    "description": "Memory reserved for each instance, in MB. Defaults to 512.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the deployment.\n"
+                },
+                "organizationId": {
+                    "type": "string",
+                    "description": "ID of the organization that owns the deployment: the one that owns its cluster.\n"
+                },
+                "replicas": {
+                    "type": "integer",
+                    "description": "Number of instances to run. 0 suspends the deployment: it keeps its settings and runs no instance, and its status stays \u003cspan pulumi-lang-nodejs=\"`running`\" pulumi-lang-dotnet=\"`Running`\" pulumi-lang-go=\"`running`\" pulumi-lang-python=\"`running`\" pulumi-lang-yaml=\"`running`\" pulumi-lang-java=\"`running`\" pulumi-lang-hcl=\"`running`\"\u003e`running`\u003c/span\u003e. Defaults to 1.\n"
+                },
+                "runAsUid": {
+                    "type": "integer",
+                    "description": "User ID the container runs as. Unset keeps the image's own user.\n"
+                },
+                "status": {
+                    "type": "string",
+                    "description": "Status of the deployment, such as \u003cspan pulumi-lang-nodejs=\"`running`\" pulumi-lang-dotnet=\"`Running`\" pulumi-lang-go=\"`running`\" pulumi-lang-python=\"`running`\" pulumi-lang-yaml=\"`running`\" pulumi-lang-java=\"`running`\" pulumi-lang-hcl=\"`running`\"\u003e`running`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`provisioning`\" pulumi-lang-dotnet=\"`Provisioning`\" pulumi-lang-go=\"`provisioning`\" pulumi-lang-python=\"`provisioning`\" pulumi-lang-yaml=\"`provisioning`\" pulumi-lang-java=\"`provisioning`\" pulumi-lang-hcl=\"`provisioning`\"\u003e`provisioning`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`error`\" pulumi-lang-dotnet=\"`Error`\" pulumi-lang-go=\"`error`\" pulumi-lang-python=\"`error`\" pulumi-lang-yaml=\"`error`\" pulumi-lang-java=\"`error`\" pulumi-lang-hcl=\"`error`\"\u003e`error`\u003c/span\u003e.\n"
+                },
+                "storageSizeGb": {
+                    "type": "integer",
+                    "description": "Size of the deployment's persistent storage, in GB. Clusters on Hetzner and GCP provision at least 10 GB, and the API refuses a smaller size on them when it is applied.\n"
+                },
+                "volumes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/mengi:index/DeploymentVolume:DeploymentVolume"
+                    },
+                    "description": "Persistent volumes mounted into the container.\n"
+                }
+            },
+            "required": [
+                "clusterId",
+                "containerPort",
+                "cpuRequest",
+                "deploymentType",
+                "endpointUrl",
+                "imageUpdateStrategy",
+                "memoryRequestMb",
+                "name",
+                "organizationId",
+                "replicas",
+                "status"
+            ],
+            "inputProperties": {
+                "additionalPorts": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/mengi:index/DeploymentAdditionalPort:DeploymentAdditionalPort"
+                    },
+                    "description": "Extra container ports, reachable inside the cluster through the deployment's service. The ingress keeps routing to \u003cspan pulumi-lang-nodejs=\"`containerPort`\" pulumi-lang-dotnet=\"`ContainerPort`\" pulumi-lang-go=\"`containerPort`\" pulumi-lang-python=\"`container_port`\" pulumi-lang-yaml=\"`containerPort`\" pulumi-lang-java=\"`containerPort`\" pulumi-lang-hcl=\"`container_port`\"\u003e`containerPort`\u003c/span\u003e.\n"
+                },
+                "args": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Replaces the image's CMD. Docker deployments only.\n"
+                },
+                "backups": {
+                    "$ref": "#/types/mengi:index/DeploymentBackups:DeploymentBackups",
+                    "description": "Scheduled backups of the deployment: its workload configuration, secrets and volume data. Turning them on needs a dedicated cluster.\n"
+                },
+                "clusterId": {
+                    "type": "string",
+                    "description": "ID of the cluster the deployment runs on.\n"
+                },
+                "command": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Replaces the image's ENTRYPOINT. It runs without a shell: for one, use `[\"sh\", \"-c\"]` and put the script in \u003cspan pulumi-lang-nodejs=\"`args`\" pulumi-lang-dotnet=\"`Args`\" pulumi-lang-go=\"`args`\" pulumi-lang-python=\"`args`\" pulumi-lang-yaml=\"`args`\" pulumi-lang-java=\"`args`\" pulumi-lang-hcl=\"`args`\"\u003e`args`\u003c/span\u003e. Docker deployments only.\n"
+                },
+                "containerPort": {
+                    "type": "integer",
+                    "description": "Port the container listens on. Defaults to 8080.\n"
+                },
+                "cpuRequest": {
+                    "type": "number",
+                    "description": "CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.\n"
+                },
+                "customDomain": {
+                    "type": "string",
+                    "description": "Host name in your own domain to serve the deployment at, such as `app.example.com`.\n"
+                },
+                "customValuesYaml": {
+                    "type": "string",
+                    "description": "Values for the Helm chart, as a YAML mapping.\n"
+                },
+                "deploymentType": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`docker`\" pulumi-lang-dotnet=\"`Docker`\" pulumi-lang-go=\"`docker`\" pulumi-lang-python=\"`docker`\" pulumi-lang-yaml=\"`docker`\" pulumi-lang-java=\"`docker`\" pulumi-lang-hcl=\"`docker`\"\u003e`docker`\u003c/span\u003e runs the container image \u003cspan pulumi-lang-nodejs=\"`dockerImage`\" pulumi-lang-dotnet=\"`DockerImage`\" pulumi-lang-go=\"`dockerImage`\" pulumi-lang-python=\"`docker_image`\" pulumi-lang-yaml=\"`dockerImage`\" pulumi-lang-java=\"`dockerImage`\" pulumi-lang-hcl=\"`docker_image`\"\u003e`dockerImage`\u003c/span\u003e; \u003cspan pulumi-lang-nodejs=\"`helm`\" pulumi-lang-dotnet=\"`Helm`\" pulumi-lang-go=\"`helm`\" pulumi-lang-python=\"`helm`\" pulumi-lang-yaml=\"`helm`\" pulumi-lang-java=\"`helm`\" pulumi-lang-hcl=\"`helm`\"\u003e`helm`\u003c/span\u003e installs the Helm chart \u003cspan pulumi-lang-nodejs=\"`helmChartName`\" pulumi-lang-dotnet=\"`HelmChartName`\" pulumi-lang-go=\"`helmChartName`\" pulumi-lang-python=\"`helm_chart_name`\" pulumi-lang-yaml=\"`helmChartName`\" pulumi-lang-java=\"`helmChartName`\" pulumi-lang-hcl=\"`helm_chart_name`\"\u003e`helmChartName`\u003c/span\u003e from \u003cspan pulumi-lang-nodejs=\"`helmRepoUrl`\" pulumi-lang-dotnet=\"`HelmRepoUrl`\" pulumi-lang-go=\"`helmRepoUrl`\" pulumi-lang-python=\"`helm_repo_url`\" pulumi-lang-yaml=\"`helmRepoUrl`\" pulumi-lang-java=\"`helmRepoUrl`\" pulumi-lang-hcl=\"`helm_repo_url`\"\u003e`helmRepoUrl`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`docker`\" pulumi-lang-dotnet=\"`Docker`\" pulumi-lang-go=\"`docker`\" pulumi-lang-python=\"`docker`\" pulumi-lang-yaml=\"`docker`\" pulumi-lang-java=\"`docker`\" pulumi-lang-hcl=\"`docker`\"\u003e`docker`\u003c/span\u003e.\n"
+                },
+                "dockerImage": {
+                    "type": "string",
+                    "description": "Container image to run, such as `nginx:1.27` or `ghcr.io/org/app@sha256:...`. Required when \u003cspan pulumi-lang-nodejs=\"`deploymentType`\" pulumi-lang-dotnet=\"`DeploymentType`\" pulumi-lang-go=\"`deploymentType`\" pulumi-lang-python=\"`deployment_type`\" pulumi-lang-yaml=\"`deploymentType`\" pulumi-lang-java=\"`deploymentType`\" pulumi-lang-hcl=\"`deployment_type`\"\u003e`deploymentType`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`docker`\" pulumi-lang-dotnet=\"`Docker`\" pulumi-lang-go=\"`docker`\" pulumi-lang-python=\"`docker`\" pulumi-lang-yaml=\"`docker`\" pulumi-lang-java=\"`docker`\" pulumi-lang-hcl=\"`docker`\"\u003e`docker`\u003c/span\u003e.\n"
+                },
+                "environmentVariables": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/mengi:index/DeploymentEnvironmentVariable:DeploymentEnvironmentVariable"
+                    },
+                    "description": "Environment variables of the container.\n"
+                },
+                "failoverHealthRoute": {
+                    "type": "boolean",
+                    "description": "Whether this deployment answers the DNS failover health probe, so that DNS failover follows its health. Turn it on for one deployment per cluster.\n"
+                },
+                "healthChecks": {
+                    "$ref": "#/types/mengi:index/DeploymentHealthChecks:DeploymentHealthChecks",
+                    "description": "Container health checks. A check left out keeps automatic detection and the platform's default timings. Set at least one check.\n"
+                },
+                "helmChartName": {
+                    "type": "string",
+                    "description": "Name of the Helm chart. Required when \u003cspan pulumi-lang-nodejs=\"`deploymentType`\" pulumi-lang-dotnet=\"`DeploymentType`\" pulumi-lang-go=\"`deploymentType`\" pulumi-lang-python=\"`deployment_type`\" pulumi-lang-yaml=\"`deploymentType`\" pulumi-lang-java=\"`deploymentType`\" pulumi-lang-hcl=\"`deployment_type`\"\u003e`deploymentType`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`helm`\" pulumi-lang-dotnet=\"`Helm`\" pulumi-lang-go=\"`helm`\" pulumi-lang-python=\"`helm`\" pulumi-lang-yaml=\"`helm`\" pulumi-lang-java=\"`helm`\" pulumi-lang-hcl=\"`helm`\"\u003e`helm`\u003c/span\u003e.\n"
+                },
+                "helmChartVersion": {
+                    "type": "string",
+                    "description": "Version of the Helm chart.\n"
+                },
+                "helmIngressValues": {
+                    "type": "boolean",
+                    "description": "Helm deployments: whether the chart gets Mengi's ingress values (host, class name, TLS) under \u003cspan pulumi-lang-nodejs=\"`customValuesYaml`\" pulumi-lang-dotnet=\"`CustomValuesYaml`\" pulumi-lang-go=\"`customValuesYaml`\" pulumi-lang-python=\"`custom_values_yaml`\" pulumi-lang-yaml=\"`customValuesYaml`\" pulumi-lang-java=\"`customValuesYaml`\" pulumi-lang-hcl=\"`custom_values_yaml`\"\u003e`customValuesYaml`\u003c/span\u003e. Unset means off: the chart gets exactly \u003cspan pulumi-lang-nodejs=\"`customValuesYaml`\" pulumi-lang-dotnet=\"`CustomValuesYaml`\" pulumi-lang-go=\"`customValuesYaml`\" pulumi-lang-python=\"`custom_values_yaml`\" pulumi-lang-yaml=\"`customValuesYaml`\" pulumi-lang-java=\"`customValuesYaml`\" pulumi-lang-hcl=\"`custom_values_yaml`\"\u003e`customValuesYaml`\u003c/span\u003e.\n"
+                },
+                "helmRepoUrl": {
+                    "type": "string",
+                    "description": "URL of the Helm chart repository. Required when \u003cspan pulumi-lang-nodejs=\"`deploymentType`\" pulumi-lang-dotnet=\"`DeploymentType`\" pulumi-lang-go=\"`deploymentType`\" pulumi-lang-python=\"`deployment_type`\" pulumi-lang-yaml=\"`deploymentType`\" pulumi-lang-java=\"`deploymentType`\" pulumi-lang-hcl=\"`deployment_type`\"\u003e`deploymentType`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`helm`\" pulumi-lang-dotnet=\"`Helm`\" pulumi-lang-go=\"`helm`\" pulumi-lang-python=\"`helm`\" pulumi-lang-yaml=\"`helm`\" pulumi-lang-java=\"`helm`\" pulumi-lang-hcl=\"`helm`\"\u003e`helm`\u003c/span\u003e.\n"
+                },
+                "httpsRedirect": {
+                    "type": "boolean",
+                    "description": "Whether plain HTTP requests are redirected to HTTPS, with HSTS on the HTTPS responses. Unset means on. Browsers remember HSTS for a year, so turning it off after going live only partly takes effect.\n"
+                },
+                "imageAllowTags": {
+                    "type": "string",
+                    "description": "Regular expression a tag must match to be updated to.\n"
+                },
+                "imageIgnoreTags": {
+                    "type": "string",
+                    "description": "Regular expression of tags never to update to.\n"
+                },
+                "imageUpdateConstraint": {
+                    "type": "string",
+                    "description": "Version constraint for the \u003cspan pulumi-lang-nodejs=\"`semver`\" pulumi-lang-dotnet=\"`Semver`\" pulumi-lang-go=\"`semver`\" pulumi-lang-python=\"`semver`\" pulumi-lang-yaml=\"`semver`\" pulumi-lang-java=\"`semver`\" pulumi-lang-hcl=\"`semver`\"\u003e`semver`\u003c/span\u003e strategy, such as `~1.0` or `^2.0`.\n"
+                },
+                "imageUpdateStrategy": {
+                    "type": "string",
+                    "description": "How the image is updated when the registry has a newer one: \u003cspan pulumi-lang-nodejs=\"`disabled`\" pulumi-lang-dotnet=\"`Disabled`\" pulumi-lang-go=\"`disabled`\" pulumi-lang-python=\"`disabled`\" pulumi-lang-yaml=\"`disabled`\" pulumi-lang-java=\"`disabled`\" pulumi-lang-hcl=\"`disabled`\"\u003e`disabled`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`semver`\" pulumi-lang-dotnet=\"`Semver`\" pulumi-lang-go=\"`semver`\" pulumi-lang-python=\"`semver`\" pulumi-lang-yaml=\"`semver`\" pulumi-lang-java=\"`semver`\" pulumi-lang-hcl=\"`semver`\"\u003e`semver`\u003c/span\u003e, `newest-build`, \u003cspan pulumi-lang-nodejs=\"`digest`\" pulumi-lang-dotnet=\"`Digest`\" pulumi-lang-go=\"`digest`\" pulumi-lang-python=\"`digest`\" pulumi-lang-yaml=\"`digest`\" pulumi-lang-java=\"`digest`\" pulumi-lang-hcl=\"`digest`\"\u003e`digest`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`alphabetical`\" pulumi-lang-dotnet=\"`Alphabetical`\" pulumi-lang-go=\"`alphabetical`\" pulumi-lang-python=\"`alphabetical`\" pulumi-lang-yaml=\"`alphabetical`\" pulumi-lang-java=\"`alphabetical`\" pulumi-lang-hcl=\"`alphabetical`\"\u003e`alphabetical`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`disabled`\" pulumi-lang-dotnet=\"`Disabled`\" pulumi-lang-go=\"`disabled`\" pulumi-lang-python=\"`disabled`\" pulumi-lang-yaml=\"`disabled`\" pulumi-lang-java=\"`disabled`\" pulumi-lang-hcl=\"`disabled`\"\u003e`disabled`\u003c/span\u003e.\n"
+                },
+                "memoryRequestMb": {
+                    "type": "integer",
+                    "description": "Memory reserved for each instance, in MB. Defaults to 512.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the deployment.\n"
+                },
+                "replicas": {
+                    "type": "integer",
+                    "description": "Number of instances to run. 0 suspends the deployment: it keeps its settings and runs no instance, and its status stays \u003cspan pulumi-lang-nodejs=\"`running`\" pulumi-lang-dotnet=\"`Running`\" pulumi-lang-go=\"`running`\" pulumi-lang-python=\"`running`\" pulumi-lang-yaml=\"`running`\" pulumi-lang-java=\"`running`\" pulumi-lang-hcl=\"`running`\"\u003e`running`\u003c/span\u003e. Defaults to 1.\n"
+                },
+                "runAsUid": {
+                    "type": "integer",
+                    "description": "User ID the container runs as. Unset keeps the image's own user.\n"
+                },
+                "storageSizeGb": {
+                    "type": "integer",
+                    "description": "Size of the deployment's persistent storage, in GB. Clusters on Hetzner and GCP provision at least 10 GB, and the API refuses a smaller size on them when it is applied.\n"
+                },
+                "volumes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/mengi:index/DeploymentVolume:DeploymentVolume"
+                    },
+                    "description": "Persistent volumes mounted into the container.\n"
+                }
+            },
+            "requiredInputs": [
+                "clusterId",
+                "name"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Deployment resources.\n",
+                "properties": {
+                    "additionalPorts": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/mengi:index/DeploymentAdditionalPort:DeploymentAdditionalPort"
+                        },
+                        "description": "Extra container ports, reachable inside the cluster through the deployment's service. The ingress keeps routing to \u003cspan pulumi-lang-nodejs=\"`containerPort`\" pulumi-lang-dotnet=\"`ContainerPort`\" pulumi-lang-go=\"`containerPort`\" pulumi-lang-python=\"`container_port`\" pulumi-lang-yaml=\"`containerPort`\" pulumi-lang-java=\"`containerPort`\" pulumi-lang-hcl=\"`container_port`\"\u003e`containerPort`\u003c/span\u003e.\n"
+                    },
+                    "args": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Replaces the image's CMD. Docker deployments only.\n"
+                    },
+                    "backups": {
+                        "$ref": "#/types/mengi:index/DeploymentBackups:DeploymentBackups",
+                        "description": "Scheduled backups of the deployment: its workload configuration, secrets and volume data. Turning them on needs a dedicated cluster.\n"
+                    },
+                    "clusterId": {
+                        "type": "string",
+                        "description": "ID of the cluster the deployment runs on.\n"
+                    },
+                    "command": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Replaces the image's ENTRYPOINT. It runs without a shell: for one, use `[\"sh\", \"-c\"]` and put the script in \u003cspan pulumi-lang-nodejs=\"`args`\" pulumi-lang-dotnet=\"`Args`\" pulumi-lang-go=\"`args`\" pulumi-lang-python=\"`args`\" pulumi-lang-yaml=\"`args`\" pulumi-lang-java=\"`args`\" pulumi-lang-hcl=\"`args`\"\u003e`args`\u003c/span\u003e. Docker deployments only.\n"
+                    },
+                    "containerPort": {
+                        "type": "integer",
+                        "description": "Port the container listens on. Defaults to 8080.\n"
+                    },
+                    "cpuRequest": {
+                        "type": "number",
+                        "description": "CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.\n"
+                    },
+                    "customDomain": {
+                        "type": "string",
+                        "description": "Host name in your own domain to serve the deployment at, such as `app.example.com`.\n"
+                    },
+                    "customValuesYaml": {
+                        "type": "string",
+                        "description": "Values for the Helm chart, as a YAML mapping.\n"
+                    },
+                    "deploymentType": {
+                        "type": "string",
+                        "description": "\u003cspan pulumi-lang-nodejs=\"`docker`\" pulumi-lang-dotnet=\"`Docker`\" pulumi-lang-go=\"`docker`\" pulumi-lang-python=\"`docker`\" pulumi-lang-yaml=\"`docker`\" pulumi-lang-java=\"`docker`\" pulumi-lang-hcl=\"`docker`\"\u003e`docker`\u003c/span\u003e runs the container image \u003cspan pulumi-lang-nodejs=\"`dockerImage`\" pulumi-lang-dotnet=\"`DockerImage`\" pulumi-lang-go=\"`dockerImage`\" pulumi-lang-python=\"`docker_image`\" pulumi-lang-yaml=\"`dockerImage`\" pulumi-lang-java=\"`dockerImage`\" pulumi-lang-hcl=\"`docker_image`\"\u003e`dockerImage`\u003c/span\u003e; \u003cspan pulumi-lang-nodejs=\"`helm`\" pulumi-lang-dotnet=\"`Helm`\" pulumi-lang-go=\"`helm`\" pulumi-lang-python=\"`helm`\" pulumi-lang-yaml=\"`helm`\" pulumi-lang-java=\"`helm`\" pulumi-lang-hcl=\"`helm`\"\u003e`helm`\u003c/span\u003e installs the Helm chart \u003cspan pulumi-lang-nodejs=\"`helmChartName`\" pulumi-lang-dotnet=\"`HelmChartName`\" pulumi-lang-go=\"`helmChartName`\" pulumi-lang-python=\"`helm_chart_name`\" pulumi-lang-yaml=\"`helmChartName`\" pulumi-lang-java=\"`helmChartName`\" pulumi-lang-hcl=\"`helm_chart_name`\"\u003e`helmChartName`\u003c/span\u003e from \u003cspan pulumi-lang-nodejs=\"`helmRepoUrl`\" pulumi-lang-dotnet=\"`HelmRepoUrl`\" pulumi-lang-go=\"`helmRepoUrl`\" pulumi-lang-python=\"`helm_repo_url`\" pulumi-lang-yaml=\"`helmRepoUrl`\" pulumi-lang-java=\"`helmRepoUrl`\" pulumi-lang-hcl=\"`helm_repo_url`\"\u003e`helmRepoUrl`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`docker`\" pulumi-lang-dotnet=\"`Docker`\" pulumi-lang-go=\"`docker`\" pulumi-lang-python=\"`docker`\" pulumi-lang-yaml=\"`docker`\" pulumi-lang-java=\"`docker`\" pulumi-lang-hcl=\"`docker`\"\u003e`docker`\u003c/span\u003e.\n"
+                    },
+                    "dockerImage": {
+                        "type": "string",
+                        "description": "Container image to run, such as `nginx:1.27` or `ghcr.io/org/app@sha256:...`. Required when \u003cspan pulumi-lang-nodejs=\"`deploymentType`\" pulumi-lang-dotnet=\"`DeploymentType`\" pulumi-lang-go=\"`deploymentType`\" pulumi-lang-python=\"`deployment_type`\" pulumi-lang-yaml=\"`deploymentType`\" pulumi-lang-java=\"`deploymentType`\" pulumi-lang-hcl=\"`deployment_type`\"\u003e`deploymentType`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`docker`\" pulumi-lang-dotnet=\"`Docker`\" pulumi-lang-go=\"`docker`\" pulumi-lang-python=\"`docker`\" pulumi-lang-yaml=\"`docker`\" pulumi-lang-java=\"`docker`\" pulumi-lang-hcl=\"`docker`\"\u003e`docker`\u003c/span\u003e.\n"
+                    },
+                    "endpointUrl": {
+                        "type": "string",
+                        "description": "URL the deployment is reachable at.\n"
+                    },
+                    "environmentVariables": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/mengi:index/DeploymentEnvironmentVariable:DeploymentEnvironmentVariable"
+                        },
+                        "description": "Environment variables of the container.\n"
+                    },
+                    "failoverHealthRoute": {
+                        "type": "boolean",
+                        "description": "Whether this deployment answers the DNS failover health probe, so that DNS failover follows its health. Turn it on for one deployment per cluster.\n"
+                    },
+                    "healthChecks": {
+                        "$ref": "#/types/mengi:index/DeploymentHealthChecks:DeploymentHealthChecks",
+                        "description": "Container health checks. A check left out keeps automatic detection and the platform's default timings. Set at least one check.\n"
+                    },
+                    "helmChartName": {
+                        "type": "string",
+                        "description": "Name of the Helm chart. Required when \u003cspan pulumi-lang-nodejs=\"`deploymentType`\" pulumi-lang-dotnet=\"`DeploymentType`\" pulumi-lang-go=\"`deploymentType`\" pulumi-lang-python=\"`deployment_type`\" pulumi-lang-yaml=\"`deploymentType`\" pulumi-lang-java=\"`deploymentType`\" pulumi-lang-hcl=\"`deployment_type`\"\u003e`deploymentType`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`helm`\" pulumi-lang-dotnet=\"`Helm`\" pulumi-lang-go=\"`helm`\" pulumi-lang-python=\"`helm`\" pulumi-lang-yaml=\"`helm`\" pulumi-lang-java=\"`helm`\" pulumi-lang-hcl=\"`helm`\"\u003e`helm`\u003c/span\u003e.\n"
+                    },
+                    "helmChartVersion": {
+                        "type": "string",
+                        "description": "Version of the Helm chart.\n"
+                    },
+                    "helmIngressValues": {
+                        "type": "boolean",
+                        "description": "Helm deployments: whether the chart gets Mengi's ingress values (host, class name, TLS) under \u003cspan pulumi-lang-nodejs=\"`customValuesYaml`\" pulumi-lang-dotnet=\"`CustomValuesYaml`\" pulumi-lang-go=\"`customValuesYaml`\" pulumi-lang-python=\"`custom_values_yaml`\" pulumi-lang-yaml=\"`customValuesYaml`\" pulumi-lang-java=\"`customValuesYaml`\" pulumi-lang-hcl=\"`custom_values_yaml`\"\u003e`customValuesYaml`\u003c/span\u003e. Unset means off: the chart gets exactly \u003cspan pulumi-lang-nodejs=\"`customValuesYaml`\" pulumi-lang-dotnet=\"`CustomValuesYaml`\" pulumi-lang-go=\"`customValuesYaml`\" pulumi-lang-python=\"`custom_values_yaml`\" pulumi-lang-yaml=\"`customValuesYaml`\" pulumi-lang-java=\"`customValuesYaml`\" pulumi-lang-hcl=\"`custom_values_yaml`\"\u003e`customValuesYaml`\u003c/span\u003e.\n"
+                    },
+                    "helmRepoUrl": {
+                        "type": "string",
+                        "description": "URL of the Helm chart repository. Required when \u003cspan pulumi-lang-nodejs=\"`deploymentType`\" pulumi-lang-dotnet=\"`DeploymentType`\" pulumi-lang-go=\"`deploymentType`\" pulumi-lang-python=\"`deployment_type`\" pulumi-lang-yaml=\"`deploymentType`\" pulumi-lang-java=\"`deploymentType`\" pulumi-lang-hcl=\"`deployment_type`\"\u003e`deploymentType`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`helm`\" pulumi-lang-dotnet=\"`Helm`\" pulumi-lang-go=\"`helm`\" pulumi-lang-python=\"`helm`\" pulumi-lang-yaml=\"`helm`\" pulumi-lang-java=\"`helm`\" pulumi-lang-hcl=\"`helm`\"\u003e`helm`\u003c/span\u003e.\n"
+                    },
+                    "httpsRedirect": {
+                        "type": "boolean",
+                        "description": "Whether plain HTTP requests are redirected to HTTPS, with HSTS on the HTTPS responses. Unset means on. Browsers remember HSTS for a year, so turning it off after going live only partly takes effect.\n"
+                    },
+                    "imageAllowTags": {
+                        "type": "string",
+                        "description": "Regular expression a tag must match to be updated to.\n"
+                    },
+                    "imageIgnoreTags": {
+                        "type": "string",
+                        "description": "Regular expression of tags never to update to.\n"
+                    },
+                    "imageUpdateConstraint": {
+                        "type": "string",
+                        "description": "Version constraint for the \u003cspan pulumi-lang-nodejs=\"`semver`\" pulumi-lang-dotnet=\"`Semver`\" pulumi-lang-go=\"`semver`\" pulumi-lang-python=\"`semver`\" pulumi-lang-yaml=\"`semver`\" pulumi-lang-java=\"`semver`\" pulumi-lang-hcl=\"`semver`\"\u003e`semver`\u003c/span\u003e strategy, such as `~1.0` or `^2.0`.\n"
+                    },
+                    "imageUpdateStrategy": {
+                        "type": "string",
+                        "description": "How the image is updated when the registry has a newer one: \u003cspan pulumi-lang-nodejs=\"`disabled`\" pulumi-lang-dotnet=\"`Disabled`\" pulumi-lang-go=\"`disabled`\" pulumi-lang-python=\"`disabled`\" pulumi-lang-yaml=\"`disabled`\" pulumi-lang-java=\"`disabled`\" pulumi-lang-hcl=\"`disabled`\"\u003e`disabled`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`semver`\" pulumi-lang-dotnet=\"`Semver`\" pulumi-lang-go=\"`semver`\" pulumi-lang-python=\"`semver`\" pulumi-lang-yaml=\"`semver`\" pulumi-lang-java=\"`semver`\" pulumi-lang-hcl=\"`semver`\"\u003e`semver`\u003c/span\u003e, `newest-build`, \u003cspan pulumi-lang-nodejs=\"`digest`\" pulumi-lang-dotnet=\"`Digest`\" pulumi-lang-go=\"`digest`\" pulumi-lang-python=\"`digest`\" pulumi-lang-yaml=\"`digest`\" pulumi-lang-java=\"`digest`\" pulumi-lang-hcl=\"`digest`\"\u003e`digest`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`alphabetical`\" pulumi-lang-dotnet=\"`Alphabetical`\" pulumi-lang-go=\"`alphabetical`\" pulumi-lang-python=\"`alphabetical`\" pulumi-lang-yaml=\"`alphabetical`\" pulumi-lang-java=\"`alphabetical`\" pulumi-lang-hcl=\"`alphabetical`\"\u003e`alphabetical`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`disabled`\" pulumi-lang-dotnet=\"`Disabled`\" pulumi-lang-go=\"`disabled`\" pulumi-lang-python=\"`disabled`\" pulumi-lang-yaml=\"`disabled`\" pulumi-lang-java=\"`disabled`\" pulumi-lang-hcl=\"`disabled`\"\u003e`disabled`\u003c/span\u003e.\n"
+                    },
+                    "memoryRequestMb": {
+                        "type": "integer",
+                        "description": "Memory reserved for each instance, in MB. Defaults to 512.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Name of the deployment.\n"
+                    },
+                    "organizationId": {
+                        "type": "string",
+                        "description": "ID of the organization that owns the deployment: the one that owns its cluster.\n"
+                    },
+                    "replicas": {
+                        "type": "integer",
+                        "description": "Number of instances to run. 0 suspends the deployment: it keeps its settings and runs no instance, and its status stays \u003cspan pulumi-lang-nodejs=\"`running`\" pulumi-lang-dotnet=\"`Running`\" pulumi-lang-go=\"`running`\" pulumi-lang-python=\"`running`\" pulumi-lang-yaml=\"`running`\" pulumi-lang-java=\"`running`\" pulumi-lang-hcl=\"`running`\"\u003e`running`\u003c/span\u003e. Defaults to 1.\n"
+                    },
+                    "runAsUid": {
+                        "type": "integer",
+                        "description": "User ID the container runs as. Unset keeps the image's own user.\n"
+                    },
+                    "status": {
+                        "type": "string",
+                        "description": "Status of the deployment, such as \u003cspan pulumi-lang-nodejs=\"`running`\" pulumi-lang-dotnet=\"`Running`\" pulumi-lang-go=\"`running`\" pulumi-lang-python=\"`running`\" pulumi-lang-yaml=\"`running`\" pulumi-lang-java=\"`running`\" pulumi-lang-hcl=\"`running`\"\u003e`running`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`provisioning`\" pulumi-lang-dotnet=\"`Provisioning`\" pulumi-lang-go=\"`provisioning`\" pulumi-lang-python=\"`provisioning`\" pulumi-lang-yaml=\"`provisioning`\" pulumi-lang-java=\"`provisioning`\" pulumi-lang-hcl=\"`provisioning`\"\u003e`provisioning`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`error`\" pulumi-lang-dotnet=\"`Error`\" pulumi-lang-go=\"`error`\" pulumi-lang-python=\"`error`\" pulumi-lang-yaml=\"`error`\" pulumi-lang-java=\"`error`\" pulumi-lang-hcl=\"`error`\"\u003e`error`\u003c/span\u003e.\n"
+                    },
+                    "storageSizeGb": {
+                        "type": "integer",
+                        "description": "Size of the deployment's persistent storage, in GB. Clusters on Hetzner and GCP provision at least 10 GB, and the API refuses a smaller size on them when it is applied.\n"
+                    },
+                    "volumes": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/mengi:index/DeploymentVolume:DeploymentVolume"
+                        },
+                        "description": "Persistent volumes mounted into the container.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "mengi:index/secret:Secret": {
+            "description": "A secret of an organization, such as a password or a token. A deployment reads it into an environment variable through the variable's \u003cspan pulumi-lang-nodejs=\"`secretRef`\" pulumi-lang-dotnet=\"`SecretRef`\" pulumi-lang-go=\"`secretRef`\" pulumi-lang-python=\"`secret_ref`\" pulumi-lang-yaml=\"`secretRef`\" pulumi-lang-java=\"`secretRef`\" pulumi-lang-hcl=\"`secret_ref`\"\u003e`secretRef`\u003c/span\u003e. Set its value with either \u003cspan pulumi-lang-nodejs=\"`value`\" pulumi-lang-dotnet=\"`Value`\" pulumi-lang-go=\"`value`\" pulumi-lang-python=\"`value`\" pulumi-lang-yaml=\"`value`\" pulumi-lang-java=\"`value`\" pulumi-lang-hcl=\"`value`\"\u003e`value`\u003c/span\u003e, which Pulumi keeps in the state as a secret so that `pulumi preview --refresh` shows a change made outside Pulumi, or \u003cspan pulumi-lang-nodejs=\"`valueWo`\" pulumi-lang-dotnet=\"`ValueWo`\" pulumi-lang-go=\"`valueWo`\" pulumi-lang-python=\"`value_wo`\" pulumi-lang-yaml=\"`valueWo`\" pulumi-lang-java=\"`valueWo`\" pulumi-lang-hcl=\"`value_wo`\"\u003e`valueWo`\u003c/span\u003e, which the provider never reads back.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as mengi from \"@mengicloud/pulumi\";\n\nconst config = new pulumi.Config();\nconst dbPassword = config.require(\"dbPassword\");\n// The value is kept in the state as a secret, so a refresh shows a change\n// made outside Pulumi.\nconst dbPasswordSecret = new mengi.Secret(\"db_password\", {\n    name: \"DB_PASSWORD\",\n    value: dbPassword,\n});\n// Write-only: the provider never reads the value back. Raise\n// value_wo_version to send a new value.\nconst apiToken = new mengi.Secret(\"api_token\", {\n    name: \"API_TOKEN\",\n    valueWo: dbPassword,\n    valueWoVersion: 1,\n});\n```\n```python\nimport pulumi\nimport pulumi_mengi as mengi\n\nconfig = pulumi.Config()\ndb_password = config.require(\"dbPassword\")\n# The value is kept in the state as a secret, so a refresh shows a change\n# made outside Pulumi.\ndb_password_secret = mengi.Secret(\"db_password\",\n    name=\"DB_PASSWORD\",\n    value=db_password)\n# Write-only: the provider never reads the value back. Raise\n# value_wo_version to send a new value.\napi_token = mengi.Secret(\"api_token\",\n    name=\"API_TOKEN\",\n    value_wo=db_password,\n    value_wo_version=1)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Mengi = Pulumi.Mengi;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var config = new Config();\n    var dbPassword = config.Require(\"dbPassword\");\n    // The value is kept in the state as a secret, so a refresh shows a change\n    // made outside Pulumi.\n    var dbPasswordSecret = new Mengi.Secret(\"db_password\", new()\n    {\n        Name = \"DB_PASSWORD\",\n        Value = dbPassword,\n    });\n\n    // Write-only: the provider never reads the value back. Raise\n    // value_wo_version to send a new value.\n    var apiToken = new Mengi.Secret(\"api_token\", new()\n    {\n        Name = \"API_TOKEN\",\n        ValueWo = dbPassword,\n        ValueWoVersion = 1,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/MengiCloud/pulumi-mengi/sdk/go/mengi\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tcfg := config.New(ctx, \"\")\n\t\tdbPassword := cfg.Require(\"dbPassword\")\n\t\t// The value is kept in the state as a secret, so a refresh shows a change\n\t\t// made outside Pulumi.\n\t\t_, err := mengi.NewSecret(ctx, \"db_password\", \u0026mengi.SecretArgs{\n\t\t\tName:  pulumi.String(\"DB_PASSWORD\"),\n\t\t\tValue: pulumi.String(dbPassword),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t// Write-only: the provider never reads the value back. Raise\n\t\t// value_wo_version to send a new value.\n\t\t_, err = mengi.NewSecret(ctx, \"api_token\", \u0026mengi.SecretArgs{\n\t\t\tName:           pulumi.String(\"API_TOKEN\"),\n\t\t\tValueWo:        pulumi.String(dbPassword),\n\t\t\tValueWoVersion: pulumi.Int(1),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    mengi = {\n      source = \"pulumi/mengi\"\n    }\n  }\n}\n\n# The value is kept in the state as a secret, so a refresh shows a change\n# made outside Pulumi.\nresource \"mengi_secret\" \"db_password\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name  = \"DB_PASSWORD\"\n  value = var.dbPassword\n}\n# Write-only: the provider never reads the value back. Raise\n# value_wo_version to send a new value.\nresource \"mengi_secret\" \"api_token\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name             = \"API_TOKEN\"\n  value_wo         = var.dbPassword\n  value_wo_version = 1\n}\nvariable \"dbPassword\" {\n  type = string\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.mengi.Secret;\nimport com.pulumi.mengi.SecretArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var config = ctx.config();\n        final var dbPassword = config.require(\"dbPassword\");\n        // The value is kept in the state as a secret, so a refresh shows a change\n        // made outside Pulumi.\n        var dbPasswordSecret = new Secret(\"dbPasswordSecret\", SecretArgs.builder()\n            .name(\"DB_PASSWORD\")\n            .value(dbPassword)\n            .build());\n\n        // Write-only: the provider never reads the value back. Raise\n        // value_wo_version to send a new value.\n        var apiToken = new Secret(\"apiToken\", SecretArgs.builder()\n            .name(\"API_TOKEN\")\n            .valueWo(dbPassword)\n            .valueWoVersion(1)\n            .build());\n\n    }\n}\n```\n```yaml\nconfiguration:\n  dbPassword:\n    type: string\nresources:\n  # The value is kept in the state as a secret, so a refresh shows a change\n  # made outside Pulumi.\n  dbPasswordSecret:\n    type: mengi:Secret\n    name: db_password\n    properties:\n      name: DB_PASSWORD\n      value: ${dbPassword}\n  # Write-only: the provider never reads the value back. Raise\n  # value_wo_version to send a new value.\n  apiToken:\n    type: mengi:Secret\n    name: api_token\n    properties:\n      name: API_TOKEN\n      valueWo: ${dbPassword}\n      valueWoVersion: 1\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nThe ID is the organization ID and the secret's name, separated by a slash.\n\n```sh\n$ pulumi import mengi:index/secret:Secret db_password 2d3e4f5a-6b7c-4d8e-9f0a-1b2c3d4e5f6a/DB_PASSWORD\n```\n\n",
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "The key the \u003cspan pulumi-lang-nodejs=\"`secretRef`\" pulumi-lang-dotnet=\"`SecretRef`\" pulumi-lang-go=\"`secretRef`\" pulumi-lang-python=\"`secret_ref`\" pulumi-lang-yaml=\"`secretRef`\" pulumi-lang-java=\"`secretRef`\" pulumi-lang-hcl=\"`secret_ref`\"\u003e`secretRef`\u003c/span\u003e of a deployment's environment variable reads the secret by.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the secret: upper-case letters, digits and underscores, not starting with a digit. Changing it replaces the secret.\n"
+                },
+                "organizationId": {
+                    "type": "string",
+                    "description": "ID of the organization that owns the secret. Defaults to the personal organization of the API key's user. Changing it replaces the secret.\n"
+                },
+                "value": {
+                    "type": "string",
+                    "description": "The secret value. Pulumi stores it in the state as a secret, and `pulumi preview --refresh` shows a change made outside Pulumi. An import does not read it, so the first `pulumi up` after an import sends it again. Exactly one of \u003cspan pulumi-lang-nodejs=\"`value`\" pulumi-lang-dotnet=\"`Value`\" pulumi-lang-go=\"`value`\" pulumi-lang-python=\"`value`\" pulumi-lang-yaml=\"`value`\" pulumi-lang-java=\"`value`\" pulumi-lang-hcl=\"`value`\"\u003e`value`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`valueWo`\" pulumi-lang-dotnet=\"`ValueWo`\" pulumi-lang-go=\"`valueWo`\" pulumi-lang-python=\"`value_wo`\" pulumi-lang-yaml=\"`valueWo`\" pulumi-lang-java=\"`valueWo`\" pulumi-lang-hcl=\"`value_wo`\"\u003e`valueWo`\u003c/span\u003e must be set.\n",
+                    "secret": true
+                },
+                "valueWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe secret value, write-only: the provider sends it to the API and never reads it back, so a change made outside Pulumi does not show. Pulumi keeps it in the state's inputs, encrypted as a secret. Pulumi cannot see a change to it, so change \u003cspan pulumi-lang-nodejs=\"`valueWoVersion`\" pulumi-lang-dotnet=\"`ValueWoVersion`\" pulumi-lang-go=\"`valueWoVersion`\" pulumi-lang-python=\"`value_wo_version`\" pulumi-lang-yaml=\"`valueWoVersion`\" pulumi-lang-java=\"`valueWoVersion`\" pulumi-lang-hcl=\"`value_wo_version`\"\u003e`valueWoVersion`\u003c/span\u003e to send a new value.\n",
+                    "secret": true
+                },
+                "valueWoVersion": {
+                    "type": "integer",
+                    "description": "Version of \u003cspan pulumi-lang-nodejs=\"`valueWo`\" pulumi-lang-dotnet=\"`ValueWo`\" pulumi-lang-go=\"`valueWo`\" pulumi-lang-python=\"`value_wo`\" pulumi-lang-yaml=\"`valueWo`\" pulumi-lang-java=\"`valueWo`\" pulumi-lang-hcl=\"`value_wo`\"\u003e`valueWo`\u003c/span\u003e. Changing it, for example incrementing it, sends the current \u003cspan pulumi-lang-nodejs=\"`valueWo`\" pulumi-lang-dotnet=\"`ValueWo`\" pulumi-lang-go=\"`valueWo`\" pulumi-lang-python=\"`value_wo`\" pulumi-lang-yaml=\"`valueWo`\" pulumi-lang-java=\"`valueWo`\" pulumi-lang-hcl=\"`value_wo`\"\u003e`valueWo`\u003c/span\u003e to the API. Required with \u003cspan pulumi-lang-nodejs=\"`valueWo`\" pulumi-lang-dotnet=\"`ValueWo`\" pulumi-lang-go=\"`valueWo`\" pulumi-lang-python=\"`value_wo`\" pulumi-lang-yaml=\"`valueWo`\" pulumi-lang-java=\"`valueWo`\" pulumi-lang-hcl=\"`value_wo`\"\u003e`valueWo`\u003c/span\u003e.\n"
+                }
+            },
+            "required": [
+                "key",
+                "name",
+                "organizationId"
+            ],
+            "inputProperties": {
+                "name": {
+                    "type": "string",
+                    "description": "Name of the secret: upper-case letters, digits and underscores, not starting with a digit. Changing it replaces the secret.\n"
+                },
+                "organizationId": {
+                    "type": "string",
+                    "description": "ID of the organization that owns the secret. Defaults to the personal organization of the API key's user. Changing it replaces the secret.\n"
+                },
+                "value": {
+                    "type": "string",
+                    "description": "The secret value. Pulumi stores it in the state as a secret, and `pulumi preview --refresh` shows a change made outside Pulumi. An import does not read it, so the first `pulumi up` after an import sends it again. Exactly one of \u003cspan pulumi-lang-nodejs=\"`value`\" pulumi-lang-dotnet=\"`Value`\" pulumi-lang-go=\"`value`\" pulumi-lang-python=\"`value`\" pulumi-lang-yaml=\"`value`\" pulumi-lang-java=\"`value`\" pulumi-lang-hcl=\"`value`\"\u003e`value`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`valueWo`\" pulumi-lang-dotnet=\"`ValueWo`\" pulumi-lang-go=\"`valueWo`\" pulumi-lang-python=\"`value_wo`\" pulumi-lang-yaml=\"`valueWo`\" pulumi-lang-java=\"`valueWo`\" pulumi-lang-hcl=\"`value_wo`\"\u003e`valueWo`\u003c/span\u003e must be set.\n",
+                    "secret": true
+                },
+                "valueWo": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe secret value, write-only: the provider sends it to the API and never reads it back, so a change made outside Pulumi does not show. Pulumi keeps it in the state's inputs, encrypted as a secret. Pulumi cannot see a change to it, so change \u003cspan pulumi-lang-nodejs=\"`valueWoVersion`\" pulumi-lang-dotnet=\"`ValueWoVersion`\" pulumi-lang-go=\"`valueWoVersion`\" pulumi-lang-python=\"`value_wo_version`\" pulumi-lang-yaml=\"`valueWoVersion`\" pulumi-lang-java=\"`valueWoVersion`\" pulumi-lang-hcl=\"`value_wo_version`\"\u003e`valueWoVersion`\u003c/span\u003e to send a new value.\n",
+                    "secret": true
+                },
+                "valueWoVersion": {
+                    "type": "integer",
+                    "description": "Version of \u003cspan pulumi-lang-nodejs=\"`valueWo`\" pulumi-lang-dotnet=\"`ValueWo`\" pulumi-lang-go=\"`valueWo`\" pulumi-lang-python=\"`value_wo`\" pulumi-lang-yaml=\"`valueWo`\" pulumi-lang-java=\"`valueWo`\" pulumi-lang-hcl=\"`value_wo`\"\u003e`valueWo`\u003c/span\u003e. Changing it, for example incrementing it, sends the current \u003cspan pulumi-lang-nodejs=\"`valueWo`\" pulumi-lang-dotnet=\"`ValueWo`\" pulumi-lang-go=\"`valueWo`\" pulumi-lang-python=\"`value_wo`\" pulumi-lang-yaml=\"`valueWo`\" pulumi-lang-java=\"`valueWo`\" pulumi-lang-hcl=\"`value_wo`\"\u003e`valueWo`\u003c/span\u003e to the API. Required with \u003cspan pulumi-lang-nodejs=\"`valueWo`\" pulumi-lang-dotnet=\"`ValueWo`\" pulumi-lang-go=\"`valueWo`\" pulumi-lang-python=\"`value_wo`\" pulumi-lang-yaml=\"`valueWo`\" pulumi-lang-java=\"`valueWo`\" pulumi-lang-hcl=\"`value_wo`\"\u003e`valueWo`\u003c/span\u003e.\n"
+                }
+            },
+            "requiredInputs": [
+                "name"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Secret resources.\n",
+                "properties": {
+                    "key": {
+                        "type": "string",
+                        "description": "The key the \u003cspan pulumi-lang-nodejs=\"`secretRef`\" pulumi-lang-dotnet=\"`SecretRef`\" pulumi-lang-go=\"`secretRef`\" pulumi-lang-python=\"`secret_ref`\" pulumi-lang-yaml=\"`secretRef`\" pulumi-lang-java=\"`secretRef`\" pulumi-lang-hcl=\"`secret_ref`\"\u003e`secretRef`\u003c/span\u003e of a deployment's environment variable reads the secret by.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Name of the secret: upper-case letters, digits and underscores, not starting with a digit. Changing it replaces the secret.\n"
+                    },
+                    "organizationId": {
+                        "type": "string",
+                        "description": "ID of the organization that owns the secret. Defaults to the personal organization of the API key's user. Changing it replaces the secret.\n"
+                    },
+                    "value": {
+                        "type": "string",
+                        "description": "The secret value. Pulumi stores it in the state as a secret, and `pulumi preview --refresh` shows a change made outside Pulumi. An import does not read it, so the first `pulumi up` after an import sends it again. Exactly one of \u003cspan pulumi-lang-nodejs=\"`value`\" pulumi-lang-dotnet=\"`Value`\" pulumi-lang-go=\"`value`\" pulumi-lang-python=\"`value`\" pulumi-lang-yaml=\"`value`\" pulumi-lang-java=\"`value`\" pulumi-lang-hcl=\"`value`\"\u003e`value`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`valueWo`\" pulumi-lang-dotnet=\"`ValueWo`\" pulumi-lang-go=\"`valueWo`\" pulumi-lang-python=\"`value_wo`\" pulumi-lang-yaml=\"`valueWo`\" pulumi-lang-java=\"`valueWo`\" pulumi-lang-hcl=\"`value_wo`\"\u003e`valueWo`\u003c/span\u003e must be set.\n",
+                        "secret": true
+                    },
+                    "valueWo": {
+                        "type": "string",
+                        "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nThe secret value, write-only: the provider sends it to the API and never reads it back, so a change made outside Pulumi does not show. Pulumi keeps it in the state's inputs, encrypted as a secret. Pulumi cannot see a change to it, so change \u003cspan pulumi-lang-nodejs=\"`valueWoVersion`\" pulumi-lang-dotnet=\"`ValueWoVersion`\" pulumi-lang-go=\"`valueWoVersion`\" pulumi-lang-python=\"`value_wo_version`\" pulumi-lang-yaml=\"`valueWoVersion`\" pulumi-lang-java=\"`valueWoVersion`\" pulumi-lang-hcl=\"`value_wo_version`\"\u003e`valueWoVersion`\u003c/span\u003e to send a new value.\n",
+                        "secret": true
+                    },
+                    "valueWoVersion": {
+                        "type": "integer",
+                        "description": "Version of \u003cspan pulumi-lang-nodejs=\"`valueWo`\" pulumi-lang-dotnet=\"`ValueWo`\" pulumi-lang-go=\"`valueWo`\" pulumi-lang-python=\"`value_wo`\" pulumi-lang-yaml=\"`valueWo`\" pulumi-lang-java=\"`valueWo`\" pulumi-lang-hcl=\"`value_wo`\"\u003e`valueWo`\u003c/span\u003e. Changing it, for example incrementing it, sends the current \u003cspan pulumi-lang-nodejs=\"`valueWo`\" pulumi-lang-dotnet=\"`ValueWo`\" pulumi-lang-go=\"`valueWo`\" pulumi-lang-python=\"`value_wo`\" pulumi-lang-yaml=\"`valueWo`\" pulumi-lang-java=\"`valueWo`\" pulumi-lang-hcl=\"`value_wo`\"\u003e`valueWo`\u003c/span\u003e to the API. Required with \u003cspan pulumi-lang-nodejs=\"`valueWo`\" pulumi-lang-dotnet=\"`ValueWo`\" pulumi-lang-go=\"`valueWo`\" pulumi-lang-python=\"`value_wo`\" pulumi-lang-yaml=\"`valueWo`\" pulumi-lang-java=\"`valueWo`\" pulumi-lang-hcl=\"`value_wo`\"\u003e`valueWo`\u003c/span\u003e.\n"
+                    }
+                },
+                "type": "object"
+            }
+        }
+    },
+    "functions": {
+        "mengi:index/getCluster:getCluster": {
+            "description": "Reads a Kubernetes cluster by its ID or its name, for example to deploy to it.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as mengi from \"@mengicloud/pulumi\";\n\nconst prod = mengi.getCluster({\n    name: \"prod-eu\",\n});\nexport const region = prod.then(prod =\u003e prod.region);\n```\n```python\nimport pulumi\nimport pulumi_mengi as mengi\n\nprod = mengi.get_cluster(name=\"prod-eu\")\npulumi.export(\"region\", prod.region)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Mengi = Pulumi.Mengi;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var prod = Mengi.GetCluster.Invoke(new()\n    {\n        Name = \"prod-eu\",\n    });\n\n    return new Dictionary\u003cstring, object?\u003e\n    {\n        [\"region\"] = prod.Apply(getClusterResult =\u003e getClusterResult.Region),\n    };\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/MengiCloud/pulumi-mengi/sdk/go/mengi\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tprod, err := mengi.GetCluster(ctx, \u0026mengi.GetClusterArgs{\n\t\t\tName: pulumi.StringRef(\"prod-eu\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tctx.Export(\"region\", prod.Region)\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    mengi = {\n      source = \"pulumi/mengi\"\n    }\n  }\n}\n\ndata \"mengi_cluster\" \"prod\" {\n  name = \"prod-eu\"\n}\n\noutput \"region\" {\n  value = data.mengi_cluster.prod.region\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.mengi.MengiFunctions;\nimport com.pulumi.mengi.inputs.GetClusterArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var prod = MengiFunctions.getCluster(GetClusterArgs.builder()\n            .name(\"prod-eu\")\n            .build());\n\n        ctx.export(\"region\", prod.region());\n    }\n}\n```\n```yaml\nvariables:\n  prod:\n    fn::invoke:\n      function: mengi:getCluster\n      arguments:\n        name: prod-eu\noutputs:\n  region: ${prod.region}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getCluster.\n",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "ID of the cluster. Exactly one of \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e must be set.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Name of the cluster, in lower case as the API stores it. Exactly one of \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e must be set.\n"
+                    }
+                },
+                "type": "object"
+            },
+            "outputs": {
+                "description": "A collection of values returned by getCluster.\n",
+                "properties": {
+                    "autoscalingEnabled": {
+                        "description": "Whether the number of worker nodes follows the load.\n",
+                        "type": "boolean"
+                    },
+                    "cloudProvider": {
+                        "description": "Cloud provider the cluster runs at, such as \u003cspan pulumi-lang-nodejs=\"`hetzner`\" pulumi-lang-dotnet=\"`Hetzner`\" pulumi-lang-go=\"`hetzner`\" pulumi-lang-python=\"`hetzner`\" pulumi-lang-yaml=\"`hetzner`\" pulumi-lang-java=\"`hetzner`\" pulumi-lang-hcl=\"`hetzner`\"\u003e`hetzner`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`aws`\" pulumi-lang-dotnet=\"`Aws`\" pulumi-lang-go=\"`aws`\" pulumi-lang-python=\"`aws`\" pulumi-lang-yaml=\"`aws`\" pulumi-lang-java=\"`aws`\" pulumi-lang-hcl=\"`aws`\"\u003e`aws`\u003c/span\u003e.\n",
+                        "type": "string"
+                    },
+                    "egressIp": {
+                        "description": "Fixed IP address the cluster's outbound traffic comes from, when it has one.\n",
+                        "type": "string"
+                    },
+                    "id": {
+                        "description": "ID of the cluster. Exactly one of \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e must be set.\n",
+                        "type": "string"
+                    },
+                    "kubernetesMinor": {
+                        "description": "Kubernetes minor version the owner chose, such as `1.33`.\n",
+                        "type": "string"
+                    },
+                    "kubernetesVersion": {
+                        "description": "Kubernetes release the cluster was built with or last upgraded to.\n",
+                        "type": "string"
+                    },
+                    "maxNodes": {
+                        "description": "Most worker nodes when autoscaling.\n",
+                        "type": "integer"
+                    },
+                    "minNodes": {
+                        "description": "Fewest worker nodes when autoscaling.\n",
+                        "type": "integer"
+                    },
+                    "name": {
+                        "description": "Name of the cluster, in lower case as the API stores it. Exactly one of \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e must be set.\n",
+                        "type": "string"
+                    },
+                    "organizationId": {
+                        "description": "ID of the organization that owns the cluster.\n",
+                        "type": "string"
+                    },
+                    "region": {
+                        "description": "Region the cluster runs in.\n",
+                        "type": "string"
+                    },
+                    "serverType": {
+                        "description": "Server type of the worker nodes.\n",
+                        "type": "string"
+                    },
+                    "status": {
+                        "description": "Status of the cluster, such as \u003cspan pulumi-lang-nodejs=\"`running`\" pulumi-lang-dotnet=\"`Running`\" pulumi-lang-go=\"`running`\" pulumi-lang-python=\"`running`\" pulumi-lang-yaml=\"`running`\" pulumi-lang-java=\"`running`\" pulumi-lang-hcl=\"`running`\"\u003e`running`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`provisioning`\" pulumi-lang-dotnet=\"`Provisioning`\" pulumi-lang-go=\"`provisioning`\" pulumi-lang-python=\"`provisioning`\" pulumi-lang-yaml=\"`provisioning`\" pulumi-lang-java=\"`provisioning`\" pulumi-lang-hcl=\"`provisioning`\"\u003e`provisioning`\u003c/span\u003e.\n",
+                        "type": "string"
+                    },
+                    "tier": {
+                        "description": "\u003cspan pulumi-lang-nodejs=\"`shared`\" pulumi-lang-dotnet=\"`Shared`\" pulumi-lang-go=\"`shared`\" pulumi-lang-python=\"`shared`\" pulumi-lang-yaml=\"`shared`\" pulumi-lang-java=\"`shared`\" pulumi-lang-hcl=\"`shared`\"\u003e`shared`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`dedicated`\" pulumi-lang-dotnet=\"`Dedicated`\" pulumi-lang-go=\"`dedicated`\" pulumi-lang-python=\"`dedicated`\" pulumi-lang-yaml=\"`dedicated`\" pulumi-lang-java=\"`dedicated`\" pulumi-lang-hcl=\"`dedicated`\"\u003e`dedicated`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`production`\" pulumi-lang-dotnet=\"`Production`\" pulumi-lang-go=\"`production`\" pulumi-lang-python=\"`production`\" pulumi-lang-yaml=\"`production`\" pulumi-lang-java=\"`production`\" pulumi-lang-hcl=\"`production`\"\u003e`production`\u003c/span\u003e.\n",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "autoscalingEnabled",
+                    "cloudProvider",
+                    "egressIp",
+                    "id",
+                    "kubernetesMinor",
+                    "kubernetesVersion",
+                    "maxNodes",
+                    "minNodes",
+                    "name",
+                    "organizationId",
+                    "region",
+                    "serverType",
+                    "status",
+                    "tier"
+                ],
+                "type": "object"
+            }
+        },
+        "mengi:index/getDatabase:getDatabase": {
+            "description": "Reads a managed database by its ID, for example to connect a deployment to it. The credentials are not part of it.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as mengi from \"@mengicloud/pulumi\";\n\nconst main = mengi.getDatabase({\n    id: \"7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d\",\n});\nconst api = new mengi.Deployment(\"api\", {\n    name: \"api\",\n    clusterId: main.then(main =\u003e main.clusterId),\n    dockerImage: \"ghcr.io/example/api:2.0.0\",\n    environmentVariables: [\n        {\n            name: \"DB_HOST\",\n            value: main.then(main =\u003e main.connectionHost),\n        },\n        {\n            name: \"DB_PORT\",\n            value: main.then(main =\u003e main.connectionPort),\n        },\n        {\n            name: \"DB_NAME\",\n            value: main.then(main =\u003e main.databaseName),\n        },\n    ],\n});\n```\n```python\nimport pulumi\nimport pulumi_mengi as mengi\n\nmain = mengi.get_database(id=\"7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d\")\napi = mengi.Deployment(\"api\",\n    name=\"api\",\n    cluster_id=main.cluster_id,\n    docker_image=\"ghcr.io/example/api:2.0.0\",\n    environment_variables=[\n        {\n            \"name\": \"DB_HOST\",\n            \"value\": main.connection_host,\n        },\n        {\n            \"name\": \"DB_PORT\",\n            \"value\": main.connection_port,\n        },\n        {\n            \"name\": \"DB_NAME\",\n            \"value\": main.database_name,\n        },\n    ])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Mengi = Pulumi.Mengi;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var main = Mengi.GetDatabase.Invoke(new()\n    {\n        Id = \"7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d\",\n    });\n\n    var api = new Mengi.Deployment(\"api\", new()\n    {\n        Name = \"api\",\n        ClusterId = main.Apply(getDatabaseResult =\u003e getDatabaseResult.ClusterId),\n        DockerImage = \"ghcr.io/example/api:2.0.0\",\n        EnvironmentVariables = new[]\n        {\n            new Mengi.Inputs.DeploymentEnvironmentVariableArgs\n            {\n                Name = \"DB_HOST\",\n                Value = main.Apply(getDatabaseResult =\u003e getDatabaseResult.ConnectionHost),\n            },\n            new Mengi.Inputs.DeploymentEnvironmentVariableArgs\n            {\n                Name = \"DB_PORT\",\n                Value = main.Apply(getDatabaseResult =\u003e getDatabaseResult.ConnectionPort),\n            },\n            new Mengi.Inputs.DeploymentEnvironmentVariableArgs\n            {\n                Name = \"DB_NAME\",\n                Value = main.Apply(getDatabaseResult =\u003e getDatabaseResult.DatabaseName),\n            },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/MengiCloud/pulumi-mengi/sdk/go/mengi\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tmain, err := mengi.GetDatabase(ctx, \u0026mengi.GetDatabaseArgs{\n\t\t\tId: \"7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d\",\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = mengi.NewDeployment(ctx, \"api\", \u0026mengi.DeploymentArgs{\n\t\t\tName:        pulumi.String(\"api\"),\n\t\t\tClusterId:   pulumi.String(main.ClusterId),\n\t\t\tDockerImage: pulumi.String(\"ghcr.io/example/api:2.0.0\"),\n\t\t\tEnvironmentVariables: mengi.DeploymentEnvironmentVariableArray{\n\t\t\t\t\u0026mengi.DeploymentEnvironmentVariableArgs{\n\t\t\t\t\tName:  pulumi.String(\"DB_HOST\"),\n\t\t\t\t\tValue: pulumi.String(main.ConnectionHost),\n\t\t\t\t},\n\t\t\t\t\u0026mengi.DeploymentEnvironmentVariableArgs{\n\t\t\t\t\tName:  pulumi.String(\"DB_PORT\"),\n\t\t\t\t\tValue: pulumi.Int(main.ConnectionPort),\n\t\t\t\t},\n\t\t\t\t\u0026mengi.DeploymentEnvironmentVariableArgs{\n\t\t\t\t\tName:  pulumi.String(\"DB_NAME\"),\n\t\t\t\t\tValue: pulumi.String(main.DatabaseName),\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    mengi = {\n      source = \"pulumi/mengi\"\n    }\n  }\n}\n\ndata \"mengi_database\" \"main\" {\n  id = \"7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d\"\n}\n\nresource \"mengi_deployment\" \"api\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name         = \"api\"\n  cluster_id   = data.mengi_database.main.cluster_id\n  docker_image = \"ghcr.io/example/api:2.0.0\"\n  environment_variables = [{\n    name  = \"DB_HOST\"\n    value = data.mengi_database.main.connection_host\n    }, {\n    name  = \"DB_PORT\"\n    value = data.mengi_database.main.connection_port\n    }, {\n    name  = \"DB_NAME\"\n    value = data.mengi_database.main.database_name\n  }]\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.mengi.MengiFunctions;\nimport com.pulumi.mengi.inputs.GetDatabaseArgs;\nimport com.pulumi.mengi.Deployment;\nimport com.pulumi.mengi.DeploymentArgs;\nimport com.pulumi.mengi.inputs.DeploymentEnvironmentVariableArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var main = MengiFunctions.getDatabase(GetDatabaseArgs.builder()\n            .id(\"7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d\")\n            .build());\n\n        var api = new Deployment(\"api\", DeploymentArgs.builder()\n            .name(\"api\")\n            .clusterId(main.clusterId())\n            .dockerImage(\"ghcr.io/example/api:2.0.0\")\n            .environmentVariables(            \n                DeploymentEnvironmentVariableArgs.builder()\n                    .name(\"DB_HOST\")\n                    .value(main.connectionHost())\n                    .build(),\n                DeploymentEnvironmentVariableArgs.builder()\n                    .name(\"DB_PORT\")\n                    .value(main.connectionPort())\n                    .build(),\n                DeploymentEnvironmentVariableArgs.builder()\n                    .name(\"DB_NAME\")\n                    .value(main.databaseName())\n                    .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  api:\n    type: mengi:Deployment\n    properties:\n      name: api\n      clusterId: ${main.clusterId}\n      dockerImage: ghcr.io/example/api:2.0.0\n      environmentVariables:\n        - name: DB_HOST\n          value: ${main.connectionHost}\n        - name: DB_PORT\n          value: ${main.connectionPort}\n        - name: DB_NAME\n          value: ${main.databaseName}\nvariables:\n  main:\n    fn::invoke:\n      function: mengi:getDatabase\n      arguments:\n        id: 7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getDatabase.\n",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "ID of the database.\n"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getDatabase.\n",
+                "properties": {
+                    "backupEnabled": {
+                        "description": "Whether scheduled backups run.\n",
+                        "type": "boolean"
+                    },
+                    "backupRetentionDays": {
+                        "description": "Days a backup is kept.\n",
+                        "type": "integer"
+                    },
+                    "backupSchedule": {
+                        "description": "When backups run.\n",
+                        "type": "string"
+                    },
+                    "clusterId": {
+                        "description": "ID of the cluster the database runs on.\n",
+                        "type": "string"
+                    },
+                    "connectionHost": {
+                        "description": "Host name deployments in the cluster connect to.\n",
+                        "type": "string"
+                    },
+                    "connectionPort": {
+                        "description": "Port deployments in the cluster connect to.\n",
+                        "type": "integer"
+                    },
+                    "connectionSecretName": {
+                        "description": "Name of the Kubernetes secret in the cluster that holds the connection credentials.\n",
+                        "type": "string"
+                    },
+                    "cpuRequest": {
+                        "description": "CPU reserved for each instance, in vCPUs.\n",
+                        "type": "number"
+                    },
+                    "databaseName": {
+                        "description": "Name of the database inside the instance.\n",
+                        "type": "string"
+                    },
+                    "engine": {
+                        "description": "\u003cspan pulumi-lang-nodejs=\"`postgresql`\" pulumi-lang-dotnet=\"`Postgresql`\" pulumi-lang-go=\"`postgresql`\" pulumi-lang-python=\"`postgresql`\" pulumi-lang-yaml=\"`postgresql`\" pulumi-lang-java=\"`postgresql`\" pulumi-lang-hcl=\"`postgresql`\"\u003e`postgresql`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`mysql`\" pulumi-lang-dotnet=\"`Mysql`\" pulumi-lang-go=\"`mysql`\" pulumi-lang-python=\"`mysql`\" pulumi-lang-yaml=\"`mysql`\" pulumi-lang-java=\"`mysql`\" pulumi-lang-hcl=\"`mysql`\"\u003e`mysql`\u003c/span\u003e.\n",
+                        "type": "string"
+                    },
+                    "engineVersion": {
+                        "description": "Version of the database engine.\n",
+                        "type": "string"
+                    },
+                    "extensions": {
+                        "description": "Database extensions that are installed.\n",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "externalAccess": {
+                        "description": "Whether the database is reachable from outside the cluster.\n",
+                        "type": "boolean"
+                    },
+                    "externalHost": {
+                        "description": "Host name to connect to from outside the cluster, when \u003cspan pulumi-lang-nodejs=\"`externalAccess`\" pulumi-lang-dotnet=\"`ExternalAccess`\" pulumi-lang-go=\"`externalAccess`\" pulumi-lang-python=\"`external_access`\" pulumi-lang-yaml=\"`externalAccess`\" pulumi-lang-java=\"`externalAccess`\" pulumi-lang-hcl=\"`external_access`\"\u003e`externalAccess`\u003c/span\u003e is on.\n",
+                        "type": "string"
+                    },
+                    "id": {
+                        "description": "ID of the database.\n",
+                        "type": "string"
+                    },
+                    "maxConnections": {
+                        "description": "Most client connections the database accepts.\n",
+                        "type": "integer"
+                    },
+                    "memoryRequestMb": {
+                        "description": "Memory reserved for each instance, in MB.\n",
+                        "type": "integer"
+                    },
+                    "name": {
+                        "description": "Name of the database instance.\n",
+                        "type": "string"
+                    },
+                    "organizationId": {
+                        "description": "ID of the organization that owns the database.\n",
+                        "type": "string"
+                    },
+                    "replicas": {
+                        "description": "Number of instances.\n",
+                        "type": "integer"
+                    },
+                    "status": {
+                        "description": "Status of the database, such as \u003cspan pulumi-lang-nodejs=\"`running`\" pulumi-lang-dotnet=\"`Running`\" pulumi-lang-go=\"`running`\" pulumi-lang-python=\"`running`\" pulumi-lang-yaml=\"`running`\" pulumi-lang-java=\"`running`\" pulumi-lang-hcl=\"`running`\"\u003e`running`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`provisioning`\" pulumi-lang-dotnet=\"`Provisioning`\" pulumi-lang-go=\"`provisioning`\" pulumi-lang-python=\"`provisioning`\" pulumi-lang-yaml=\"`provisioning`\" pulumi-lang-java=\"`provisioning`\" pulumi-lang-hcl=\"`provisioning`\"\u003e`provisioning`\u003c/span\u003e.\n",
+                        "type": "string"
+                    },
+                    "storageSizeGb": {
+                        "description": "Storage size, in GB.\n",
+                        "type": "integer"
+                    },
+                    "tier": {
+                        "description": "\u003cspan pulumi-lang-nodejs=\"`single`\" pulumi-lang-dotnet=\"`Single`\" pulumi-lang-go=\"`single`\" pulumi-lang-python=\"`single`\" pulumi-lang-yaml=\"`single`\" pulumi-lang-java=\"`single`\" pulumi-lang-hcl=\"`single`\"\u003e`single`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`replicated`\" pulumi-lang-dotnet=\"`Replicated`\" pulumi-lang-go=\"`replicated`\" pulumi-lang-python=\"`replicated`\" pulumi-lang-yaml=\"`replicated`\" pulumi-lang-java=\"`replicated`\" pulumi-lang-hcl=\"`replicated`\"\u003e`replicated`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`ha`\" pulumi-lang-dotnet=\"`Ha`\" pulumi-lang-go=\"`ha`\" pulumi-lang-python=\"`ha`\" pulumi-lang-yaml=\"`ha`\" pulumi-lang-java=\"`ha`\" pulumi-lang-hcl=\"`ha`\"\u003e`ha`\u003c/span\u003e.\n",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "backupEnabled",
+                    "backupRetentionDays",
+                    "backupSchedule",
+                    "clusterId",
+                    "connectionHost",
+                    "connectionPort",
+                    "connectionSecretName",
+                    "cpuRequest",
+                    "databaseName",
+                    "engine",
+                    "engineVersion",
+                    "extensions",
+                    "externalAccess",
+                    "externalHost",
+                    "id",
+                    "maxConnections",
+                    "memoryRequestMb",
+                    "name",
+                    "organizationId",
+                    "replicas",
+                    "status",
+                    "storageSizeGb",
+                    "tier"
+                ],
+                "type": "object"
+            }
+        },
+        "mengi:index/getDeployment:getDeployment": {
+            "description": "Reads a deployment by its ID.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as mengi from \"@mengicloud/pulumi\";\n\nconst web = mengi.getDeployment({\n    id: \"0b5f6a39-5d0e-4b8e-8a43-7c1d2e3f4a5b\",\n});\nexport const url = web.then(web =\u003e web.endpointUrl);\n```\n```python\nimport pulumi\nimport pulumi_mengi as mengi\n\nweb = mengi.get_deployment(id=\"0b5f6a39-5d0e-4b8e-8a43-7c1d2e3f4a5b\")\npulumi.export(\"url\", web.endpoint_url)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Mengi = Pulumi.Mengi;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var web = Mengi.GetDeployment.Invoke(new()\n    {\n        Id = \"0b5f6a39-5d0e-4b8e-8a43-7c1d2e3f4a5b\",\n    });\n\n    return new Dictionary\u003cstring, object?\u003e\n    {\n        [\"url\"] = web.Apply(getDeploymentResult =\u003e getDeploymentResult.EndpointUrl),\n    };\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/MengiCloud/pulumi-mengi/sdk/go/mengi\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tweb, err := mengi.GetDeployment(ctx, \u0026mengi.LookupDeploymentArgs{\n\t\t\tId: \"0b5f6a39-5d0e-4b8e-8a43-7c1d2e3f4a5b\",\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tctx.Export(\"url\", web.EndpointUrl)\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    mengi = {\n      source = \"pulumi/mengi\"\n    }\n  }\n}\n\ndata \"mengi_deployment\" \"web\" {\n  id = \"0b5f6a39-5d0e-4b8e-8a43-7c1d2e3f4a5b\"\n}\n\noutput \"url\" {\n  value = data.mengi_deployment.web.endpoint_url\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.mengi.MengiFunctions;\nimport com.pulumi.mengi.inputs.GetDeploymentArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var web = MengiFunctions.getDeployment(GetDeploymentArgs.builder()\n            .id(\"0b5f6a39-5d0e-4b8e-8a43-7c1d2e3f4a5b\")\n            .build());\n\n        ctx.export(\"url\", web.endpointUrl());\n    }\n}\n```\n```yaml\nvariables:\n  web:\n    fn::invoke:\n      function: mengi:getDeployment\n      arguments:\n        id: 0b5f6a39-5d0e-4b8e-8a43-7c1d2e3f4a5b\noutputs:\n  url: ${web.endpointUrl}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getDeployment.\n",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "ID of the deployment.\n"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getDeployment.\n",
+                "properties": {
+                    "additionalPorts": {
+                        "description": "Extra container ports, reachable inside the cluster through the deployment's service. The ingress keeps routing to \u003cspan pulumi-lang-nodejs=\"`containerPort`\" pulumi-lang-dotnet=\"`ContainerPort`\" pulumi-lang-go=\"`containerPort`\" pulumi-lang-python=\"`container_port`\" pulumi-lang-yaml=\"`containerPort`\" pulumi-lang-java=\"`containerPort`\" pulumi-lang-hcl=\"`container_port`\"\u003e`containerPort`\u003c/span\u003e.\n",
+                        "items": {
+                            "$ref": "#/types/mengi:index/getDeploymentAdditionalPort:getDeploymentAdditionalPort"
+                        },
+                        "type": "array"
+                    },
+                    "args": {
+                        "description": "Replaces the image's CMD. Docker deployments only.\n",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "backups": {
+                        "$ref": "#/types/mengi:index/getDeploymentBackups:getDeploymentBackups",
+                        "description": "Scheduled backups of the deployment: its workload configuration, secrets and volume data. Turning them on needs a dedicated cluster.\n"
+                    },
+                    "clusterId": {
+                        "description": "ID of the cluster the deployment runs on.\n",
+                        "type": "string"
+                    },
+                    "command": {
+                        "description": "Replaces the image's ENTRYPOINT. It runs without a shell: for one, use `[\"sh\", \"-c\"]` and put the script in \u003cspan pulumi-lang-nodejs=\"`args`\" pulumi-lang-dotnet=\"`Args`\" pulumi-lang-go=\"`args`\" pulumi-lang-python=\"`args`\" pulumi-lang-yaml=\"`args`\" pulumi-lang-java=\"`args`\" pulumi-lang-hcl=\"`args`\"\u003e`args`\u003c/span\u003e. Docker deployments only.\n",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "containerPort": {
+                        "description": "Port the container listens on. Defaults to 8080.\n",
+                        "type": "integer"
+                    },
+                    "cpuRequest": {
+                        "description": "CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.\n",
+                        "type": "number"
+                    },
+                    "customDomain": {
+                        "description": "Host name in your own domain to serve the deployment at, such as `app.example.com`.\n",
+                        "type": "string"
+                    },
+                    "customValuesYaml": {
+                        "description": "Values for the Helm chart, as a YAML mapping.\n",
+                        "type": "string"
+                    },
+                    "deploymentType": {
+                        "description": "\u003cspan pulumi-lang-nodejs=\"`docker`\" pulumi-lang-dotnet=\"`Docker`\" pulumi-lang-go=\"`docker`\" pulumi-lang-python=\"`docker`\" pulumi-lang-yaml=\"`docker`\" pulumi-lang-java=\"`docker`\" pulumi-lang-hcl=\"`docker`\"\u003e`docker`\u003c/span\u003e runs the container image \u003cspan pulumi-lang-nodejs=\"`dockerImage`\" pulumi-lang-dotnet=\"`DockerImage`\" pulumi-lang-go=\"`dockerImage`\" pulumi-lang-python=\"`docker_image`\" pulumi-lang-yaml=\"`dockerImage`\" pulumi-lang-java=\"`dockerImage`\" pulumi-lang-hcl=\"`docker_image`\"\u003e`dockerImage`\u003c/span\u003e; \u003cspan pulumi-lang-nodejs=\"`helm`\" pulumi-lang-dotnet=\"`Helm`\" pulumi-lang-go=\"`helm`\" pulumi-lang-python=\"`helm`\" pulumi-lang-yaml=\"`helm`\" pulumi-lang-java=\"`helm`\" pulumi-lang-hcl=\"`helm`\"\u003e`helm`\u003c/span\u003e installs the Helm chart \u003cspan pulumi-lang-nodejs=\"`helmChartName`\" pulumi-lang-dotnet=\"`HelmChartName`\" pulumi-lang-go=\"`helmChartName`\" pulumi-lang-python=\"`helm_chart_name`\" pulumi-lang-yaml=\"`helmChartName`\" pulumi-lang-java=\"`helmChartName`\" pulumi-lang-hcl=\"`helm_chart_name`\"\u003e`helmChartName`\u003c/span\u003e from \u003cspan pulumi-lang-nodejs=\"`helmRepoUrl`\" pulumi-lang-dotnet=\"`HelmRepoUrl`\" pulumi-lang-go=\"`helmRepoUrl`\" pulumi-lang-python=\"`helm_repo_url`\" pulumi-lang-yaml=\"`helmRepoUrl`\" pulumi-lang-java=\"`helmRepoUrl`\" pulumi-lang-hcl=\"`helm_repo_url`\"\u003e`helmRepoUrl`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`docker`\" pulumi-lang-dotnet=\"`Docker`\" pulumi-lang-go=\"`docker`\" pulumi-lang-python=\"`docker`\" pulumi-lang-yaml=\"`docker`\" pulumi-lang-java=\"`docker`\" pulumi-lang-hcl=\"`docker`\"\u003e`docker`\u003c/span\u003e.\n",
+                        "type": "string"
+                    },
+                    "dockerImage": {
+                        "description": "Container image to run, such as `nginx:1.27` or `ghcr.io/org/app@sha256:...`. Required when \u003cspan pulumi-lang-nodejs=\"`deploymentType`\" pulumi-lang-dotnet=\"`DeploymentType`\" pulumi-lang-go=\"`deploymentType`\" pulumi-lang-python=\"`deployment_type`\" pulumi-lang-yaml=\"`deploymentType`\" pulumi-lang-java=\"`deploymentType`\" pulumi-lang-hcl=\"`deployment_type`\"\u003e`deploymentType`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`docker`\" pulumi-lang-dotnet=\"`Docker`\" pulumi-lang-go=\"`docker`\" pulumi-lang-python=\"`docker`\" pulumi-lang-yaml=\"`docker`\" pulumi-lang-java=\"`docker`\" pulumi-lang-hcl=\"`docker`\"\u003e`docker`\u003c/span\u003e.\n",
+                        "type": "string"
+                    },
+                    "endpointUrl": {
+                        "description": "URL the deployment is reachable at.\n",
+                        "type": "string"
+                    },
+                    "environmentVariables": {
+                        "description": "Environment variables of the container.\n",
+                        "items": {
+                            "$ref": "#/types/mengi:index/getDeploymentEnvironmentVariable:getDeploymentEnvironmentVariable"
+                        },
+                        "type": "array"
+                    },
+                    "failoverHealthRoute": {
+                        "description": "Whether this deployment answers the DNS failover health probe, so that DNS failover follows its health. Turn it on for one deployment per cluster.\n",
+                        "type": "boolean"
+                    },
+                    "healthChecks": {
+                        "$ref": "#/types/mengi:index/getDeploymentHealthChecks:getDeploymentHealthChecks",
+                        "description": "Container health checks. A check left out keeps automatic detection and the platform's default timings. Set at least one check.\n"
+                    },
+                    "helmChartName": {
+                        "description": "Name of the Helm chart. Required when \u003cspan pulumi-lang-nodejs=\"`deploymentType`\" pulumi-lang-dotnet=\"`DeploymentType`\" pulumi-lang-go=\"`deploymentType`\" pulumi-lang-python=\"`deployment_type`\" pulumi-lang-yaml=\"`deploymentType`\" pulumi-lang-java=\"`deploymentType`\" pulumi-lang-hcl=\"`deployment_type`\"\u003e`deploymentType`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`helm`\" pulumi-lang-dotnet=\"`Helm`\" pulumi-lang-go=\"`helm`\" pulumi-lang-python=\"`helm`\" pulumi-lang-yaml=\"`helm`\" pulumi-lang-java=\"`helm`\" pulumi-lang-hcl=\"`helm`\"\u003e`helm`\u003c/span\u003e.\n",
+                        "type": "string"
+                    },
+                    "helmChartVersion": {
+                        "description": "Version of the Helm chart.\n",
+                        "type": "string"
+                    },
+                    "helmIngressValues": {
+                        "description": "Helm deployments: whether the chart gets Mengi's ingress values (host, class name, TLS) under \u003cspan pulumi-lang-nodejs=\"`customValuesYaml`\" pulumi-lang-dotnet=\"`CustomValuesYaml`\" pulumi-lang-go=\"`customValuesYaml`\" pulumi-lang-python=\"`custom_values_yaml`\" pulumi-lang-yaml=\"`customValuesYaml`\" pulumi-lang-java=\"`customValuesYaml`\" pulumi-lang-hcl=\"`custom_values_yaml`\"\u003e`customValuesYaml`\u003c/span\u003e. Unset means off: the chart gets exactly \u003cspan pulumi-lang-nodejs=\"`customValuesYaml`\" pulumi-lang-dotnet=\"`CustomValuesYaml`\" pulumi-lang-go=\"`customValuesYaml`\" pulumi-lang-python=\"`custom_values_yaml`\" pulumi-lang-yaml=\"`customValuesYaml`\" pulumi-lang-java=\"`customValuesYaml`\" pulumi-lang-hcl=\"`custom_values_yaml`\"\u003e`customValuesYaml`\u003c/span\u003e.\n",
+                        "type": "boolean"
+                    },
+                    "helmRepoUrl": {
+                        "description": "URL of the Helm chart repository. Required when \u003cspan pulumi-lang-nodejs=\"`deploymentType`\" pulumi-lang-dotnet=\"`DeploymentType`\" pulumi-lang-go=\"`deploymentType`\" pulumi-lang-python=\"`deployment_type`\" pulumi-lang-yaml=\"`deploymentType`\" pulumi-lang-java=\"`deploymentType`\" pulumi-lang-hcl=\"`deployment_type`\"\u003e`deploymentType`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`helm`\" pulumi-lang-dotnet=\"`Helm`\" pulumi-lang-go=\"`helm`\" pulumi-lang-python=\"`helm`\" pulumi-lang-yaml=\"`helm`\" pulumi-lang-java=\"`helm`\" pulumi-lang-hcl=\"`helm`\"\u003e`helm`\u003c/span\u003e.\n",
+                        "type": "string"
+                    },
+                    "httpsRedirect": {
+                        "description": "Whether plain HTTP requests are redirected to HTTPS, with HSTS on the HTTPS responses. Unset means on. Browsers remember HSTS for a year, so turning it off after going live only partly takes effect.\n",
+                        "type": "boolean"
+                    },
+                    "id": {
+                        "description": "ID of the deployment.\n",
+                        "type": "string"
+                    },
+                    "imageAllowTags": {
+                        "description": "Regular expression a tag must match to be updated to.\n",
+                        "type": "string"
+                    },
+                    "imageIgnoreTags": {
+                        "description": "Regular expression of tags never to update to.\n",
+                        "type": "string"
+                    },
+                    "imageUpdateConstraint": {
+                        "description": "Version constraint for the \u003cspan pulumi-lang-nodejs=\"`semver`\" pulumi-lang-dotnet=\"`Semver`\" pulumi-lang-go=\"`semver`\" pulumi-lang-python=\"`semver`\" pulumi-lang-yaml=\"`semver`\" pulumi-lang-java=\"`semver`\" pulumi-lang-hcl=\"`semver`\"\u003e`semver`\u003c/span\u003e strategy, such as `~1.0` or `^2.0`.\n",
+                        "type": "string"
+                    },
+                    "imageUpdateStrategy": {
+                        "description": "How the image is updated when the registry has a newer one: \u003cspan pulumi-lang-nodejs=\"`disabled`\" pulumi-lang-dotnet=\"`Disabled`\" pulumi-lang-go=\"`disabled`\" pulumi-lang-python=\"`disabled`\" pulumi-lang-yaml=\"`disabled`\" pulumi-lang-java=\"`disabled`\" pulumi-lang-hcl=\"`disabled`\"\u003e`disabled`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`semver`\" pulumi-lang-dotnet=\"`Semver`\" pulumi-lang-go=\"`semver`\" pulumi-lang-python=\"`semver`\" pulumi-lang-yaml=\"`semver`\" pulumi-lang-java=\"`semver`\" pulumi-lang-hcl=\"`semver`\"\u003e`semver`\u003c/span\u003e, `newest-build`, \u003cspan pulumi-lang-nodejs=\"`digest`\" pulumi-lang-dotnet=\"`Digest`\" pulumi-lang-go=\"`digest`\" pulumi-lang-python=\"`digest`\" pulumi-lang-yaml=\"`digest`\" pulumi-lang-java=\"`digest`\" pulumi-lang-hcl=\"`digest`\"\u003e`digest`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`alphabetical`\" pulumi-lang-dotnet=\"`Alphabetical`\" pulumi-lang-go=\"`alphabetical`\" pulumi-lang-python=\"`alphabetical`\" pulumi-lang-yaml=\"`alphabetical`\" pulumi-lang-java=\"`alphabetical`\" pulumi-lang-hcl=\"`alphabetical`\"\u003e`alphabetical`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`disabled`\" pulumi-lang-dotnet=\"`Disabled`\" pulumi-lang-go=\"`disabled`\" pulumi-lang-python=\"`disabled`\" pulumi-lang-yaml=\"`disabled`\" pulumi-lang-java=\"`disabled`\" pulumi-lang-hcl=\"`disabled`\"\u003e`disabled`\u003c/span\u003e.\n",
+                        "type": "string"
+                    },
+                    "memoryRequestMb": {
+                        "description": "Memory reserved for each instance, in MB. Defaults to 512.\n",
+                        "type": "integer"
+                    },
+                    "name": {
+                        "description": "Name of the deployment.\n",
+                        "type": "string"
+                    },
+                    "organizationId": {
+                        "description": "ID of the organization that owns the deployment: the one that owns its cluster.\n",
+                        "type": "string"
+                    },
+                    "replicas": {
+                        "description": "Number of instances to run. 0 suspends the deployment: it keeps its settings and runs no instance, and its status stays \u003cspan pulumi-lang-nodejs=\"`running`\" pulumi-lang-dotnet=\"`Running`\" pulumi-lang-go=\"`running`\" pulumi-lang-python=\"`running`\" pulumi-lang-yaml=\"`running`\" pulumi-lang-java=\"`running`\" pulumi-lang-hcl=\"`running`\"\u003e`running`\u003c/span\u003e. Defaults to 1.\n",
+                        "type": "integer"
+                    },
+                    "runAsUid": {
+                        "description": "User ID the container runs as. Unset keeps the image's own user.\n",
+                        "type": "integer"
+                    },
+                    "status": {
+                        "description": "Status of the deployment, such as \u003cspan pulumi-lang-nodejs=\"`running`\" pulumi-lang-dotnet=\"`Running`\" pulumi-lang-go=\"`running`\" pulumi-lang-python=\"`running`\" pulumi-lang-yaml=\"`running`\" pulumi-lang-java=\"`running`\" pulumi-lang-hcl=\"`running`\"\u003e`running`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`provisioning`\" pulumi-lang-dotnet=\"`Provisioning`\" pulumi-lang-go=\"`provisioning`\" pulumi-lang-python=\"`provisioning`\" pulumi-lang-yaml=\"`provisioning`\" pulumi-lang-java=\"`provisioning`\" pulumi-lang-hcl=\"`provisioning`\"\u003e`provisioning`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`error`\" pulumi-lang-dotnet=\"`Error`\" pulumi-lang-go=\"`error`\" pulumi-lang-python=\"`error`\" pulumi-lang-yaml=\"`error`\" pulumi-lang-java=\"`error`\" pulumi-lang-hcl=\"`error`\"\u003e`error`\u003c/span\u003e.\n",
+                        "type": "string"
+                    },
+                    "storageSizeGb": {
+                        "description": "Size of the deployment's persistent storage, in GB. Clusters on Hetzner and GCP provision at least 10 GB, and the API refuses a smaller size on them when it is applied.\n",
+                        "type": "integer"
+                    },
+                    "volumes": {
+                        "description": "Persistent volumes mounted into the container.\n",
+                        "items": {
+                            "$ref": "#/types/mengi:index/getDeploymentVolume:getDeploymentVolume"
+                        },
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "additionalPorts",
+                    "args",
+                    "backups",
+                    "clusterId",
+                    "command",
+                    "containerPort",
+                    "cpuRequest",
+                    "customDomain",
+                    "customValuesYaml",
+                    "deploymentType",
+                    "dockerImage",
+                    "endpointUrl",
+                    "environmentVariables",
+                    "failoverHealthRoute",
+                    "healthChecks",
+                    "helmChartName",
+                    "helmChartVersion",
+                    "helmIngressValues",
+                    "helmRepoUrl",
+                    "httpsRedirect",
+                    "id",
+                    "imageAllowTags",
+                    "imageIgnoreTags",
+                    "imageUpdateConstraint",
+                    "imageUpdateStrategy",
+                    "memoryRequestMb",
+                    "name",
+                    "organizationId",
+                    "replicas",
+                    "runAsUid",
+                    "status",
+                    "storageSizeGb",
+                    "volumes"
+                ],
+                "type": "object"
+            }
+        },
+        "mengi:index/getOrganization:getOrganization": {
+            "description": "Reads an organization the API key's user is a member of, by its ID or its slug.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as mengi from \"@mengicloud/pulumi\";\n\nconst acme = mengi.getOrganization({\n    slug: \"acme\",\n});\nconst dbPassword = new mengi.Secret(\"db_password\", {\n    name: \"DB_PASSWORD\",\n    organizationId: acme.then(acme =\u003e acme.id),\n    value: dbPasswordConfig,\n});\n```\n```python\nimport pulumi\nimport pulumi_mengi as mengi\n\nacme = mengi.get_organization(slug=\"acme\")\ndb_password = mengi.Secret(\"db_password\",\n    name=\"DB_PASSWORD\",\n    organization_id=acme.id,\n    value=db_password_config)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Mengi = Pulumi.Mengi;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var acme = Mengi.GetOrganization.Invoke(new()\n    {\n        Slug = \"acme\",\n    });\n\n    var dbPassword = new Mengi.Secret(\"db_password\", new()\n    {\n        Name = \"DB_PASSWORD\",\n        OrganizationId = acme.Apply(getOrganizationResult =\u003e getOrganizationResult.Id),\n        Value = dbPasswordConfig,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/MengiCloud/pulumi-mengi/sdk/go/mengi\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tacme, err := mengi.GetOrganization(ctx, \u0026mengi.GetOrganizationArgs{\n\t\t\tSlug: pulumi.StringRef(\"acme\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = mengi.NewSecret(ctx, \"db_password\", \u0026mengi.SecretArgs{\n\t\t\tName:           pulumi.String(\"DB_PASSWORD\"),\n\t\t\tOrganizationId: pulumi.String(acme.Id),\n\t\t\tValue:          pulumi.Any(dbPasswordConfig),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    mengi = {\n      source = \"pulumi/mengi\"\n    }\n  }\n}\n\ndata \"mengi_organization\" \"acme\" {\n  slug = \"acme\"\n}\n\nresource \"mengi_secret\" \"db_password\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name            = \"DB_PASSWORD\"\n  organization_id = data.mengi_organization.acme.id\n  value           = dbPasswordConfig\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.mengi.MengiFunctions;\nimport com.pulumi.mengi.inputs.GetOrganizationArgs;\nimport com.pulumi.mengi.Secret;\nimport com.pulumi.mengi.SecretArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var acme = MengiFunctions.getOrganization(GetOrganizationArgs.builder()\n            .slug(\"acme\")\n            .build());\n\n        var dbPassword = new Secret(\"dbPassword\", SecretArgs.builder()\n            .name(\"DB_PASSWORD\")\n            .organizationId(acme.id())\n            .value(dbPasswordConfig)\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  dbPassword:\n    type: mengi:Secret\n    name: db_password\n    properties:\n      name: DB_PASSWORD\n      organizationId: ${acme.id}\n      value: ${dbPasswordConfig}\nvariables:\n  acme:\n    fn::invoke:\n      function: mengi:getOrganization\n      arguments:\n        slug: acme\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getOrganization.\n",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "ID of the organization. Exactly one of \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`slug`\" pulumi-lang-dotnet=\"`Slug`\" pulumi-lang-go=\"`slug`\" pulumi-lang-python=\"`slug`\" pulumi-lang-yaml=\"`slug`\" pulumi-lang-java=\"`slug`\" pulumi-lang-hcl=\"`slug`\"\u003e`slug`\u003c/span\u003e must be set.\n"
+                    },
+                    "slug": {
+                        "type": "string",
+                        "description": "Short name of the organization, as in its URLs. Exactly one of \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`slug`\" pulumi-lang-dotnet=\"`Slug`\" pulumi-lang-go=\"`slug`\" pulumi-lang-python=\"`slug`\" pulumi-lang-yaml=\"`slug`\" pulumi-lang-java=\"`slug`\" pulumi-lang-hcl=\"`slug`\"\u003e`slug`\u003c/span\u003e must be set.\n"
+                    }
+                },
+                "type": "object"
+            },
+            "outputs": {
+                "description": "A collection of values returned by getOrganization.\n",
+                "properties": {
+                    "id": {
+                        "description": "ID of the organization. Exactly one of \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`slug`\" pulumi-lang-dotnet=\"`Slug`\" pulumi-lang-go=\"`slug`\" pulumi-lang-python=\"`slug`\" pulumi-lang-yaml=\"`slug`\" pulumi-lang-java=\"`slug`\" pulumi-lang-hcl=\"`slug`\"\u003e`slug`\u003c/span\u003e must be set.\n",
+                        "type": "string"
+                    },
+                    "isPersonal": {
+                        "description": "Whether this is the user's personal organization rather than a team.\n",
+                        "type": "boolean"
+                    },
+                    "name": {
+                        "description": "Display name of the organization.\n",
+                        "type": "string"
+                    },
+                    "role": {
+                        "description": "The API key's user's role in the organization: \u003cspan pulumi-lang-nodejs=\"`owner`\" pulumi-lang-dotnet=\"`Owner`\" pulumi-lang-go=\"`owner`\" pulumi-lang-python=\"`owner`\" pulumi-lang-yaml=\"`owner`\" pulumi-lang-java=\"`owner`\" pulumi-lang-hcl=\"`owner`\"\u003e`owner`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`admin`\" pulumi-lang-dotnet=\"`Admin`\" pulumi-lang-go=\"`admin`\" pulumi-lang-python=\"`admin`\" pulumi-lang-yaml=\"`admin`\" pulumi-lang-java=\"`admin`\" pulumi-lang-hcl=\"`admin`\"\u003e`admin`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`member`\" pulumi-lang-dotnet=\"`Member`\" pulumi-lang-go=\"`member`\" pulumi-lang-python=\"`member`\" pulumi-lang-yaml=\"`member`\" pulumi-lang-java=\"`member`\" pulumi-lang-hcl=\"`member`\"\u003e`member`\u003c/span\u003e.\n",
+                        "type": "string"
+                    },
+                    "slug": {
+                        "description": "Short name of the organization, as in its URLs. Exactly one of \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`slug`\" pulumi-lang-dotnet=\"`Slug`\" pulumi-lang-go=\"`slug`\" pulumi-lang-python=\"`slug`\" pulumi-lang-yaml=\"`slug`\" pulumi-lang-java=\"`slug`\" pulumi-lang-hcl=\"`slug`\"\u003e`slug`\u003c/span\u003e must be set.\n",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "isPersonal",
+                    "name",
+                    "role",
+                    "slug"
+                ],
+                "type": "object"
+            }
+        },
+        "pulumi:providers:mengi/terraformConfig": {
+            "description": "This function returns a Terraform config object with terraform-namecased keys,to be used with the Terraform Module Provider.",
+            "inputs": {
+                "properties": {
+                    "__self__": {
+                        "type": "ref",
+                        "$ref": "#/provider"
+                    }
+                },
+                "type": "pulumi:providers:mengi/terraformConfig",
+                "required": [
+                    "__self__"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "result": {
+                        "additionalProperties": {
+                            "$ref": "pulumi.json#/Any"
+                        },
+                        "type": "object"
+                    }
+                },
+                "required": [
+                    "result"
+                ],
+                "type": "object"
+            }
+        }
+    }
+}

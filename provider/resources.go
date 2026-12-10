@@ -1,0 +1,70 @@
+// Package mengi bridges the Mengi Cloud Terraform provider to Pulumi.
+package mengi
+
+import (
+	_ "embed"
+
+	tfprovider "github.com/MengiCloud/terraform-provider-mengi/provider"
+	pfbridge "github.com/pulumi/pulumi-terraform-bridge/v3/pkg/pf/tfbridge"
+	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfbridge"
+	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfbridge/tokens"
+)
+
+//go:embed cmd/pulumi-resource-mengi/bridge-metadata.json
+var metadata []byte
+
+// Version is the provider's release version, set at link time.
+var Version = "0.0.0-alpha.0+dev"
+
+// deploymentFields keeps command singular, as in the Terraform provider and
+// the container spec: the bridge would otherwise name the list "commands".
+var deploymentFields = map[string]*tfbridge.SchemaInfo{"command": {Name: "command"}}
+
+// Provider maps the Terraform provider to the Pulumi package mengi: each
+// mengi_<name> resource becomes mengi:index:<Name>, each data source
+// mengi:index:get<Name>.
+func Provider() tfbridge.ProviderInfo {
+	p := tfbridge.ProviderInfo{
+		P:                 pfbridge.ShimProvider(tfprovider.New(Version)()),
+		Name:              "mengi",
+		DisplayName:       "Mengi Cloud",
+		Publisher:         "Mengi Cloud",
+		Version:           Version,
+		Description:       "Manage Mengi Cloud deployments, secrets and more.",
+		Keywords:          []string{"mengi", "kubernetes", "category/cloud"},
+		License:           "MPL-2.0",
+		Homepage:          "https://mengi.cloud",
+		Repository:        "https://github.com/MengiCloud/pulumi-mengi",
+		GitHubOrg:         "MengiCloud",
+		PluginDownloadURL: "github://api.github.com/MengiCloud/pulumi-mengi",
+		MetadataInfo:      tfbridge.NewProviderMetadata(metadata),
+		DocRules: &tfbridge.DocRuleInfo{EditRules: func(defaults []tfbridge.DocsEdit) []tfbridge.DocsEdit {
+			// First, while the Terraform wording is still whole: the
+			// defaults replace every "Terraform" with "Pulumi".
+			return append([]tfbridge.DocsEdit{pulumiWordingEdit()}, defaults...)
+		}},
+		Resources: map[string]*tfbridge.ResourceInfo{
+			"mengi_deployment": {Fields: deploymentFields},
+		},
+		DataSources: map[string]*tfbridge.DataSourceInfo{
+			"mengi_deployment": {Fields: deploymentFields},
+		},
+		JavaScript: &tfbridge.JavaScriptInfo{
+			PackageName: "@mengicloud/pulumi",
+		},
+		Python: &tfbridge.PythonInfo{
+			PackageName: "pulumi_mengi",
+			PyProject:   struct{ Enabled bool }{Enabled: true},
+		},
+		Golang: &tfbridge.GolangInfo{
+			ImportBasePath:                 "github.com/MengiCloud/pulumi-mengi/sdk/go/mengi",
+			GenerateResourceContainerTypes: true,
+		},
+		CSharp: &tfbridge.CSharpInfo{
+			RootNamespace:     "Pulumi",
+			PackageReferences: map[string]string{"Pulumi": "3.*"},
+		},
+	}
+	p.MustComputeTokens(tokens.SingleModule("mengi_", "index", tokens.MakeStandard("mengi")))
+	return p
+}
