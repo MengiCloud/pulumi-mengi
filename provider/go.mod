@@ -3,8 +3,9 @@ module github.com/MengiCloud/pulumi-mengi/provider
 go 1.26.10
 
 require (
-	github.com/MengiCloud/terraform-provider-mengi v0.0.0-20261210115008-d1963c18a6e2
+	github.com/MengiCloud/terraform-provider-mengi v0.0.0-20261210144521-9397c692265c
 	github.com/pulumi/pulumi-terraform-bridge/v3 v3.144.0
+	gopkg.in/yaml.v3 v3.0.1
 )
 
 require (
@@ -241,6 +242,5 @@ require (
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261026165753-2ffab32bce7e // indirect
 	google.golang.org/grpc v1.85.0 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
-	gopkg.in/yaml.v3 v3.0.1 // indirect
 	lukechampine.com/frand v1.5.1 // indirect
 )
