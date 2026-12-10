@@ -1,0 +1,49 @@
+"""A deployment that reads a password from a secret, on a cluster found by ID.
+
+The API key comes from MENGI_API_KEY, the API URL from MENGI_API_URL.
+"""
+import pulumi
+import pulumi_mengi as mengi
+
+config = pulumi.Config()
+
+cluster = mengi.get_cluster_output(id=config.require("clusterId"))
+organization = mengi.get_organization_output(id=config.require("organizationId"))
+
+# Pulumi keeps the value in the state, encrypted, and reads it back on refresh.
+password = mengi.Secret(
+    "password",
+    name=config.require("passwordName"),
+    organization_id=organization.id,
+    value=config.require_secret("password"),
+)
+
+# Sent when tokenVersion changes, never read back.
+token = mengi.Secret(
+    "token",
+    name=config.require("tokenName"),
+    organization_id=organization.id,
+    value_wo=config.require_secret("token"),
+    value_wo_version=config.require_int("tokenVersion"),
+)
+
+web = mengi.Deployment(
+    "web",
+    name=config.require("deploymentName"),
+    cluster_id=cluster.id,
+    docker_image=config.require("image"),
+    environment_variables=[
+        mengi.DeploymentEnvironmentVariableArgs(name="LOG_LEVEL", value="info"),
+        mengi.DeploymentEnvironmentVariableArgs(name="PASSWORD", secret_ref=password.key),
+        mengi.DeploymentEnvironmentVariableArgs(name="TOKEN", secret_ref=token.key),
+    ],
+)
+
+running = mengi.get_deployment_output(id=web.id)
+
+pulumi.export("clusterName", cluster.name)
+pulumi.export("organizationSlug", organization.slug)
+pulumi.export("deploymentId", web.id)
+pulumi.export("runningImage", running.docker_image)
+pulumi.export("passwordId", password.id)
+pulumi.export("tokenId", token.id)

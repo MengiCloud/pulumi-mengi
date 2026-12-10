@@ -1,0 +1,7 @@
+name: mengi-example-python
+description: A deployment that reads a password from a secret.
+runtime:
+  name: python
+  options:
+    toolchain: pip
+    virtualenv: venv

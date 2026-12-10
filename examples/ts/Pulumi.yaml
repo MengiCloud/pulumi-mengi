@@ -1,0 +1,7 @@
+name: mengi-example-ts
+description: A deployment that reads a password from a secret.
+runtime:
+  name: nodejs
+  options:
+    typescript: true
+    packagemanager: npm
