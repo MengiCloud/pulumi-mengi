@@ -4,21 +4,22 @@ name: Release
 # scripts/next-version.sh from what changed since the last release
 # (RELEASING.md).
 #
-# A pull request to main, or a run of this workflow with dry_run (the
-# default), is a dry run: it builds the plugin archives and the packages of
-# the version the next release would get, checks them, and runs the
-# lifecycle tests in examples/ against them (acceptance.yml). It publishes
-# nothing. GitHub runs a workflow_dispatch only of a workflow on main, so a
-# pull request, draft or not, is where a change to this workflow is proven.
+# Every run builds the plugin archives and the packages of the version the
+# next release gets, checks them, and runs the lifecycle tests in examples/
+# against them (acceptance.yml). A pull request to main, or a run of this
+# workflow with dry_run (the default), stops there and publishes nothing.
+# GitHub runs a workflow_dispatch only of a workflow on main, so a pull
+# request, draft or not, is where a change to this workflow is proven.
 #
 # A run with dry_run unset, from main, or a pushed vX.Y.Z tag on main, is a
-# release. It waits in the environment "release" for approval, then tags
-# vX.Y.Z and sdk/vX.Y.Z (the Go SDK's module, in sdk/), puts the plugin
-# archives on the GitHub release of the tag, and publishes to npm, PyPI and
-# NuGet through trusted publishing: no publish token is stored. A pushed tag
-# must be the version the changes call for, so that a breaking change cannot
-# ship as a patch. Tags this workflow pushes start no other run. Every step
-# can be rerun: what was already released is left as it is.
+# release. Once those checks pass it waits in the environment "release" for
+# approval, then tags vX.Y.Z, puts the plugin archives on the GitHub release
+# of the tag, publishes to npm, PyPI and NuGet through trusted publishing (no
+# publish token is stored), and last tags sdk/vX.Y.Z, the Go SDK's module in
+# sdk/, which also marks the release complete. A pushed tag must be the
+# version the changes call for, so that a breaking change cannot ship as a
+# patch. Tags this workflow pushes start no other run. A failed release is
+# finished by rerunning it: what was already released is left as it is.
 #
 # Never trigger on pull_request_target: it hands secrets to code from a fork.
 
@@ -181,9 +182,9 @@ jobs:
             dist/Pulumi.Mengi.*.nupkg
           if-no-files-found: error
 
-  dry-run:
+  # The plugin archives, built as the release builds them, and checked.
+  plugin:
     needs: [version, packages]
-    if: ${{ needs.version.outputs.mode == 'dry-run' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -225,15 +226,16 @@ jobs:
           if-no-files-found: error
 
   install-proof:
-    needs: [version, dry-run]
+    needs: [version, plugin]
     uses: ./.github/workflows/acceptance.yml
     with:
       version: ${{ needs.version.outputs.version }}
+      required: ${{ needs.version.outputs.mode == 'release' }}
     secrets:
       MENGICLOUD_READ_TOKEN: ${{ secrets.MENGICLOUD_READ_TOKEN }}
 
   release:
-    needs: [version, packages]
+    needs: [version, packages, plugin, install-proof]
     if: ${{ needs.version.outputs.mode == 'release' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -248,8 +250,8 @@ jobs:
       TAG: ${{ needs.version.outputs.version }}
     steps:
       # Before anything is tagged or published: npm trusts this workflow
-      # only with a package that exists, so its first version is published
-      # by hand (RELEASING.md).
+      # only with a package that exists, so a placeholder is published by
+      # hand first (RELEASING.md).
       - name: Check the settings
         env:
           NUGET_USER: ${{ vars.NUGET_USER }}
@@ -259,7 +261,7 @@ jobs:
             exit 1
           fi
           if ! npm view @mengicloud/pulumi name > /dev/null; then
-            echo "::error::@mengicloud/pulumi is not on npm yet: publish its first version by hand (RELEASING.md)."
+            echo "::error::@mengicloud/pulumi is not on npm yet: publish the placeholder (RELEASING.md)."
             exit 1
           fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -281,8 +283,9 @@ jobs:
         with:
           name: packages
           path: dist
-      # The checkout keeps no token; the push alone gets one, so no other
-      # step can read it from .git/config.
+      # The checkout keeps no token; each push alone gets one, so no other
+      # step can read it from .git/config. Both tags must be free or name
+      # this commit before anything is published.
       - name: Tag the release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -299,7 +302,7 @@ jobs:
           done
           auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
-            push origin "refs/tags/$TAG" "refs/tags/sdk/$TAG"
+            push origin "refs/tags/$TAG"
       - name: Put the plugin archives on the GitHub release
         uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
@@ -340,3 +343,12 @@ jobs:
         run: |
           dotnet nuget push "dist/Pulumi.Mengi.${TAG#v}.nupkg" --api-key "$NUGET_API_KEY" \
             --source https://api.nuget.org/v3/index.json --skip-duplicate
+      # Last: Go programs see the version, and scripts/next-version.sh counts
+      # it as released, only once everything else is published.
+      - name: Tag the Go SDK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
+            push origin "refs/tags/sdk/$TAG"

@@ -6,8 +6,8 @@
 #
 # The last release is the highest vX.Y.Z tag on an ancestor of HEAD that has
 # its sdk/vX.Y.Z tag on the same commit: the release workflow adds that one
-# only to a version it checked, so a refused, hand-pushed vX.Y.Z tag does not
-# count. A tag on HEAD itself is the release being checked, not the last
+# last, once everything is published, so a refused or unfinished release
+# does not count. A tag on HEAD itself is the release being checked, not the last
 # one. Without one, the first release is v0.1.0. Otherwise the terraform-provider-mengi module
 # that provider/go.mod pins chooses, with its cmd/nextversion, by the largest
 # change of two pairs:

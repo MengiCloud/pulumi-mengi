@@ -22,6 +22,10 @@ on:
         description: Test the run's release artifacts of this version, vX.Y.Z, instead of building from source.
         type: string
         default: ''
+      required:
+        description: Fail, instead of skipping the tests, without MENGICLOUD_READ_TOKEN.
+        type: boolean
+        default: false
     secrets:
       MENGICLOUD_READ_TOKEN:
         required: false
@@ -45,9 +49,13 @@ jobs:
       - id: token
         env:
           TOKEN: ${{ secrets.MENGICLOUD_READ_TOKEN }}
+          REQUIRED: ${{ inputs.required }}
         run: |
           if [ -n "$TOKEN" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
+          elif [ "$REQUIRED" = true ]; then
+            echo "::error::A release needs the lifecycle tests: set the repository secret MENGICLOUD_READ_TOKEN to a git.mengi.cloud token that can read mengi-cloud/mengicloud."
+            exit 1
           else
             echo "::warning::Acceptance tests skipped: set the repository secret MENGICLOUD_READ_TOKEN to a git.mengi.cloud token that can read mengi-cloud/mengicloud."
             echo "ready=false" >> "$GITHUB_OUTPUT"

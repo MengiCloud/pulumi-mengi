@@ -11,18 +11,20 @@ last release. Nobody picks the number.
    last release. It builds the plugin archives and the packages of that
    version, checks them, and runs the lifecycle tests in `examples/` against
    them. Pull requests to `main` run the same dry run.
-2. Run it again on `main` with "dry run" unticked. The release job waits in
-   the environment `release`: approve it there.
-3. It tags `vX.Y.Z` and `sdk/vX.Y.Z`, creates the GitHub release with the
-   plugin archives (`pulumi-resource-mengi-vX.Y.Z-<os>-<arch>.tar.gz`, which
-   Pulumi downloads) and their checksums, and publishes `@mengicloud/pulumi`
-   to npm, `pulumi-mengi` to PyPI and `Pulumi.Mengi` to NuGet. Go programs get
-   `github.com/MengiCloud/pulumi-mengi/sdk@vX.Y.Z` from the `sdk/` tag.
+2. Run it again on `main` with "dry run" unticked. It builds and checks the
+   same, then the release job waits in the environment `release`: approve
+   it there.
+3. It tags `vX.Y.Z`, creates the GitHub release with the plugin archives
+   (`pulumi-resource-mengi-vX.Y.Z-<os>-<arch>.tar.gz`, which Pulumi
+   downloads) and their checksums, publishes `@mengicloud/pulumi` to npm,
+   `pulumi-mengi` to PyPI and `Pulumi.Mengi` to NuGet, and last tags
+   `sdk/vX.Y.Z`, from which Go programs get
+   `github.com/MengiCloud/pulumi-mengi/sdk@vX.Y.Z`.
 
-A failed release can be rerun: what is already tagged or published stays as
-it is. Pushing a `vX.Y.Z` tag on `main` by hand also releases, after
-approval, but only when it is the version the workflow computes; any other
-tag fails the run.
+A failed release is finished by rerunning its failed jobs: what is already
+tagged or published stays as it is. Pushing a `vX.Y.Z` tag on `main` by hand
+also releases, after the checks and approval, but only when it is the version
+the workflow computes; any other tag fails the run.
 
 ## Versions
 
@@ -31,13 +33,13 @@ The first release is v0.1.0. After it, a breaking change raises the major
 version, any other change of the schema the minor, and no change the patch;
 before 1.0 a breaking change raises the minor and the rest the patch. It
 compares, from the last release to now (the highest `vX.Y.Z` tag with its
-`sdk/vX.Y.Z` tag on the same commit: the workflow adds that tag only to a
-version it accepted, so a refused tag does not count):
+`sdk/vX.Y.Z` tag on the same commit: the workflow adds that tag last, so a
+refused or unfinished release does not count):
 
 - `provider/cmd/pulumi-resource-mengi/schema.json`, the schema the plugin
   embeds and serves (`pulumi package get-schema`). CI fails when it differs
-  from what `make generate` writes, and the dry run checks that the plugin
-  in the archive serves it.
+  from what `make generate` writes, and the Release workflow checks that
+  the plugin in the archive serves it.
 - `provider-schema.json` of the Terraform provider version pinned in
   `provider/go.mod`. It tells which arguments replace a resource, which the
   Pulumi schema does not.
@@ -56,14 +58,14 @@ Nothing is stored as a secret: each registry trusts this repository's
 - GitHub: the environment `release` exists, with rvdh as required reviewer.
   Add reviewers if you like; it needs nothing else.
 - npm: create the organization `mengicloud` (the `@mengicloud` scope). npm
-  trusts a workflow only with a package that exists, so publish the first
-  version by hand: download the `packages` artifact of the dry run on `main`
-  and run `npm publish --access public mengicloud-pulumi-0.1.0.tgz`; the
-  release then leaves it as it is. Then, in the package's settings, add a
-  trusted publisher: GitHub Actions, organization `MengiCloud`, repository
-  `pulumi-mengi`, workflow `release.yml`, environment `release`, allowed to
-  `npm publish`. npm drops one that publishes nothing within two days: add
-  it again just before the next release if it is later.
+  trusts a workflow only with a package that exists, so publish a
+  placeholder by hand, which no release uses: `make build_nodejs
+  VERSION=0.0.0`, `npm publish --access public ./dist/mengicloud-pulumi-0.0.0.tgz`
+  and `npm deprecate @mengicloud/pulumi@0.0.0 "Placeholder: use 0.1.0 or later."`.
+  Then, in the package's settings, add a trusted publisher: GitHub Actions,
+  organization `MengiCloud`, repository `pulumi-mengi`, workflow
+  `release.yml`, environment `release`, allowed to `npm publish`. npm drops
+  one that publishes nothing within two days, so release within two days.
 - PyPI: add a pending trusted publisher (pypi.org, Your account,
   Publishing): project `pulumi-mengi`, owner `MengiCloud`, repository
   `pulumi-mengi`, workflow `release.yml`, environment `release`.
