@@ -1,0 +1,7 @@
+name: mengi-example-cluster-ts
+description: A Kubernetes cluster.
+runtime:
+  name: nodejs
+  options:
+    typescript: true
+    packagemanager: npm
