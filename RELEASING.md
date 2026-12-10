@@ -22,9 +22,11 @@ last release. Nobody picks the number.
    `github.com/MengiCloud/pulumi-mengi/sdk@vX.Y.Z`.
 
 A failed release is finished by rerunning its failed jobs: what is already
-tagged or published stays as it is. Pushing a `vX.Y.Z` tag on `main` by hand
-also releases, after the checks and approval, but only when it is the version
-the workflow computes; any other tag fails the run.
+tagged or published stays as it is. A release that finds another one
+finished while it waited fails before tagging: run it again. Pushing a
+`vX.Y.Z` tag on `main` by hand also releases, after the checks and approval,
+but only when it is the version the workflow computes; any other tag fails
+the run.
 
 ## Versions
 
@@ -52,11 +54,15 @@ then run `make generate`. The workflow refuses a vN release without it.
 
 ## Once, before the first release
 
-Nothing is stored as a secret: each registry trusts this repository's
-`release.yml` running in the environment `release`.
+No registry credential is stored as a secret: each registry trusts this
+repository's `release.yml` running in the environment `release`.
 
 - GitHub: the environment `release` exists, with rvdh as required reviewer.
   Add reviewers if you like; it needs nothing else.
+- GitHub: the repository secret `MENGICLOUD_READ_TOKEN`, a git.mengi.cloud
+  token that can read `mengi-cloud/mengicloud`, which the lifecycle tests
+  run against. CI already uses it. Without it a dry run skips those tests
+  and a release fails before approval.
 - npm: create the organization `mengicloud` (the `@mengicloud` scope). npm
   trusts a workflow only with a package that exists, so publish a
   placeholder by hand, which no release uses: `make build_nodejs

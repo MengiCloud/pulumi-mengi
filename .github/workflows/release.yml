@@ -283,6 +283,15 @@ jobs:
         with:
           name: packages
           path: dist
+      # The version was computed before this job held the release lock: a
+      # release that finished meanwhile may have changed it.
+      - name: Check that no release came first
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          later=$(git tag --list 'sdk/v*' --no-merged HEAD | tr '\n' ' ')
+          [ -z "$later" ] || fail "${later}released from a later commit: release main again."
+          now=$(scripts/next-version.sh 2> /dev/null) || fail "scripts/next-version.sh failed."
+          [ "$now" = "$TAG" ] || fail "A release came first: the changes now call for $now, not $TAG. Release again."
       # The checkout keeps no token; each push alone gets one, so no other
       # step can read it from .git/config. Both tags must be free or name
       # this commit before anything is published.
