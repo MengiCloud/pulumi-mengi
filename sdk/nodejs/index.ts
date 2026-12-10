@@ -5,6 +5,11 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 // Export members:
+export { ClusterArgs, ClusterState } from "./cluster";
+export type Cluster = import("./cluster").Cluster;
+export const Cluster: typeof import("./cluster").Cluster = null as any;
+utilities.lazyLoad(exports, ["Cluster"], () => require("./cluster"));
+
 export { DeploymentArgs, DeploymentState } from "./deployment";
 export type Deployment = import("./deployment").Deployment;
 export const Deployment: typeof import("./deployment").Deployment = null as any;
@@ -52,6 +57,8 @@ const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "mengi:index/cluster:Cluster":
+                return new Cluster(name, <any>undefined, { urn })
             case "mengi:index/deployment:Deployment":
                 return new Deployment(name, <any>undefined, { urn })
             case "mengi:index/secret:Secret":
@@ -61,6 +68,7 @@ const _module = {
         }
     },
 };
+pulumi.runtime.registerResourceModule("mengi", "index/cluster", _module)
 pulumi.runtime.registerResourceModule("mengi", "index/deployment", _module)
 pulumi.runtime.registerResourceModule("mengi", "index/secret", _module)
 pulumi.runtime.registerResourcePackage("mengi", {

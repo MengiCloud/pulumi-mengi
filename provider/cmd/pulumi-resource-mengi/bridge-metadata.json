@@ -1,6 +1,7 @@
 {
     "default-resource-schema-fixups": {
         "resources": {
+            "mengi_cluster": {},
             "mengi_deployment": {},
             "mengi_secret": {}
         }

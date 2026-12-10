@@ -13,6 +13,181 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type ClusterTimeouts struct {
+	// How long a create waits for the cluster to run, such as `90m`. Defaults to `60m`.
+	Create *string `pulumi:"create"`
+	// How long a delete waits for the cluster to be gone. Defaults to `30m`.
+	Delete *string `pulumi:"delete"`
+	// How long an update waits for Mengi Cloud to apply the change and an upgrade. Defaults to `60m`. Mengi Cloud goes on applying a change that takes longer, and the next update waits for it again.
+	Update *string `pulumi:"update"`
+}
+
+// ClusterTimeoutsInput is an input type that accepts ClusterTimeoutsArgs and ClusterTimeoutsOutput values.
+// You can construct a concrete instance of `ClusterTimeoutsInput` via:
+//
+//	ClusterTimeoutsArgs{...}
+type ClusterTimeoutsInput interface {
+	pulumi.Input
+
+	ToClusterTimeoutsOutput() ClusterTimeoutsOutput
+	ToClusterTimeoutsOutputWithContext(context.Context) ClusterTimeoutsOutput
+}
+
+type ClusterTimeoutsArgs struct {
+	// How long a create waits for the cluster to run, such as `90m`. Defaults to `60m`.
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// How long a delete waits for the cluster to be gone. Defaults to `30m`.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// How long an update waits for Mengi Cloud to apply the change and an upgrade. Defaults to `60m`. Mengi Cloud goes on applying a change that takes longer, and the next update waits for it again.
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (ClusterTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterTimeouts)(nil)).Elem()
+}
+
+func (i ClusterTimeoutsArgs) ToClusterTimeoutsOutput() ClusterTimeoutsOutput {
+	return i.ToClusterTimeoutsOutputWithContext(context.Background())
+}
+
+func (i ClusterTimeoutsArgs) ToClusterTimeoutsOutputWithContext(ctx context.Context) ClusterTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterTimeoutsOutput)
+}
+
+func (i ClusterTimeoutsArgs) ToClusterTimeoutsPtrOutput() ClusterTimeoutsPtrOutput {
+	return i.ToClusterTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i ClusterTimeoutsArgs) ToClusterTimeoutsPtrOutputWithContext(ctx context.Context) ClusterTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterTimeoutsOutput).ToClusterTimeoutsPtrOutputWithContext(ctx)
+}
+
+// ClusterTimeoutsPtrInput is an input type that accepts ClusterTimeoutsArgs, ClusterTimeoutsPtr and ClusterTimeoutsPtrOutput values.
+// You can construct a concrete instance of `ClusterTimeoutsPtrInput` via:
+//
+//	        ClusterTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ClusterTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToClusterTimeoutsPtrOutput() ClusterTimeoutsPtrOutput
+	ToClusterTimeoutsPtrOutputWithContext(context.Context) ClusterTimeoutsPtrOutput
+}
+
+type clusterTimeoutsPtrType ClusterTimeoutsArgs
+
+func ClusterTimeoutsPtr(v *ClusterTimeoutsArgs) ClusterTimeoutsPtrInput {
+	return (*clusterTimeoutsPtrType)(v)
+}
+
+func (*clusterTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterTimeouts)(nil)).Elem()
+}
+
+func (i *clusterTimeoutsPtrType) ToClusterTimeoutsPtrOutput() ClusterTimeoutsPtrOutput {
+	return i.ToClusterTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *clusterTimeoutsPtrType) ToClusterTimeoutsPtrOutputWithContext(ctx context.Context) ClusterTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterTimeoutsPtrOutput)
+}
+
+type ClusterTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (ClusterTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterTimeouts)(nil)).Elem()
+}
+
+func (o ClusterTimeoutsOutput) ToClusterTimeoutsOutput() ClusterTimeoutsOutput {
+	return o
+}
+
+func (o ClusterTimeoutsOutput) ToClusterTimeoutsOutputWithContext(ctx context.Context) ClusterTimeoutsOutput {
+	return o
+}
+
+func (o ClusterTimeoutsOutput) ToClusterTimeoutsPtrOutput() ClusterTimeoutsPtrOutput {
+	return o.ToClusterTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterTimeoutsOutput) ToClusterTimeoutsPtrOutputWithContext(ctx context.Context) ClusterTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClusterTimeouts) *ClusterTimeouts {
+		return &v
+	}).(ClusterTimeoutsPtrOutput)
+}
+
+// How long a create waits for the cluster to run, such as `90m`. Defaults to `60m`.
+func (o ClusterTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// How long a delete waits for the cluster to be gone. Defaults to `30m`.
+func (o ClusterTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// How long an update waits for Mengi Cloud to apply the change and an upgrade. Defaults to `60m`. Mengi Cloud goes on applying a change that takes longer, and the next update waits for it again.
+func (o ClusterTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type ClusterTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterTimeouts)(nil)).Elem()
+}
+
+func (o ClusterTimeoutsPtrOutput) ToClusterTimeoutsPtrOutput() ClusterTimeoutsPtrOutput {
+	return o
+}
+
+func (o ClusterTimeoutsPtrOutput) ToClusterTimeoutsPtrOutputWithContext(ctx context.Context) ClusterTimeoutsPtrOutput {
+	return o
+}
+
+func (o ClusterTimeoutsPtrOutput) Elem() ClusterTimeoutsOutput {
+	return o.ApplyT(func(v *ClusterTimeouts) ClusterTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterTimeouts
+		return ret
+	}).(ClusterTimeoutsOutput)
+}
+
+// How long a create waits for the cluster to run, such as `90m`. Defaults to `60m`.
+func (o ClusterTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// How long a delete waits for the cluster to be gone. Defaults to `30m`.
+func (o ClusterTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// How long an update waits for Mengi Cloud to apply the change and an upgrade. Defaults to `60m`. Mengi Cloud goes on applying a change that takes longer, and the next update waits for it again.
+func (o ClusterTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type DeploymentAdditionalPort struct {
 	// Port name: 1 to 15 lower-case letters, digits or `-`, with at least one letter, not starting or ending with `-`, and not `http`. Unset means `port-<port>`.
 	Name *string `pulumi:"name"`
@@ -2910,6 +3085,8 @@ func (o GetDeploymentVolumeArrayOutput) Index(i pulumi.IntInput) GetDeploymentVo
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterTimeoutsInput)(nil)).Elem(), ClusterTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterTimeoutsPtrInput)(nil)).Elem(), ClusterTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentAdditionalPortInput)(nil)).Elem(), DeploymentAdditionalPortArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentAdditionalPortArrayInput)(nil)).Elem(), DeploymentAdditionalPortArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentBackupsInput)(nil)).Elem(), DeploymentBackupsArgs{})
@@ -2942,6 +3119,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentHealthChecksStartupPtrInput)(nil)).Elem(), GetDeploymentHealthChecksStartupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentVolumeInput)(nil)).Elem(), GetDeploymentVolumeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentVolumeArrayInput)(nil)).Elem(), GetDeploymentVolumeArray{})
+	pulumi.RegisterOutputType(ClusterTimeoutsOutput{})
+	pulumi.RegisterOutputType(ClusterTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(DeploymentAdditionalPortOutput{})
 	pulumi.RegisterOutputType(DeploymentAdditionalPortArrayOutput{})
 	pulumi.RegisterOutputType(DeploymentBackupsOutput{})

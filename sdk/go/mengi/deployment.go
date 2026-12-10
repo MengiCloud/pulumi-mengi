@@ -31,7 +31,7 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			cfg := config.New(ctx, "")
 //			dbPassword := cfg.Require("dbPassword")
-//			prod, err := mengi.GetCluster(ctx, &mengi.GetClusterArgs{
+//			prod, err := mengi.GetCluster(ctx, &mengi.LookupClusterArgs{
 //				Name: pulumi.StringRef("prod-eu"),
 //			}, nil)
 //			if err != nil {
