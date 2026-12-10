@@ -94,6 +94,15 @@ func TestNextVersion(t *testing.T) {
 	git("tag", "v1.9.0-rc.1", "HEAD~1")
 	git("tag", "v3.0.0", "HEAD~1")
 	next("v2.0.0")
+
+	// A shallow clone has not the tags of earlier commits.
+	shallow := filepath.Join(t.TempDir(), "shallow")
+	git("clone", "-q", "--depth", "1", "file://"+repo, shallow)
+	cmd := exec.Command("scripts/next-version.sh")
+	cmd.Dir = shallow
+	if out, err := cmd.CombinedOutput(); err == nil || !strings.Contains(string(out), "shallow") {
+		t.Errorf("next-version.sh in a shallow clone: %v\n%s; want it refused", err, out)
+	}
 }
 
 func run(t *testing.T, dir, name string, args ...string) {

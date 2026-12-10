@@ -25,9 +25,16 @@ cd "$(dirname "$0")/.."
 schema=provider/cmd/pulumi-resource-mengi/schema.json
 tfmodule=github.com/MengiCloud/terraform-provider-mengi
 
+# A shallow clone lacks the tags of earlier commits, and would release
+# v0.1.0 again.
+if [ "$(git rev-parse --is-shallow-repository)" != false ]; then
+  echo "This clone is shallow: run git fetch --unshallow --tags and try again" >&2
+  exit 1
+fi
+# Listed on its own, so that a failing git tag stops the script.
+tags=$(git tag --list 'v*' --merged HEAD --no-contains HEAD)
 last=
-for tag in $(git tag --list 'v*' --merged HEAD --no-contains HEAD |
-  grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V -r || true); do
+for tag in $(grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' <<< "$tags" | sort -V -r || true); do
   if [ "$(git rev-parse -q --verify "refs/tags/sdk/$tag^{commit}" || true)" = "$(git rev-parse "$tag^{commit}")" ]; then
     last=$tag
     break
