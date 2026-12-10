@@ -139,7 +139,7 @@ jobs:
       # assembly carries the version.
       - name: Check the NuGet package
         run: |
-          check=$RUNNER_TEMP/nupkg-check
+          check=$PWD/.nupkg-check
           mkdir -p "$check"
           cat > "$check/check.csproj" <<EOF
           <Project Sdk="Microsoft.NET.Sdk">
@@ -154,7 +154,11 @@ jobs:
           </Project>
           EOF
           echo 'System.Console.WriteLine(typeof(Pulumi.Mengi.Deployment).Assembly.GetName().Version);' > "$check/Program.cs"
-          dotnet build "$check/check.csproj"
+          if ! dotnet restore "$check/check.csproj" -v:detailed > "$RUNNER_TEMP/restore.log" 2>&1; then
+            tail -n 120 "$RUNNER_TEMP/restore.log"
+            exit 1
+          fi
+          dotnet build --no-restore "$check/check.csproj"
           got=$(dotnet run --no-build --project "$check/check.csproj")
           echo "Pulumi.Mengi assembly version $got"
           [ "$got" = "${VERSION#v}.0" ] || { echo "::error::want assembly version ${VERSION#v}.0"; exit 1; }
