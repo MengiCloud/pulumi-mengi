@@ -67,13 +67,6 @@ var pulumiWording = []struct{ from, to string }{
 			"error says so and the stack keeps nothing of the deployment: find it in Mengi Cloud and import or " +
 			"delete it before running `pulumi up` again.",
 	},
-	// The example reads var.db_password without declaring it, which the
-	// converted examples then use undeclared.
-	{
-		"data \"mengi_cluster\" \"prod\" {\n  name = \"prod-eu\"\n}\n\nresource \"mengi_secret\" \"db_password\" {",
-		"variable \"db_password\" {\n  type      = string\n  sensitive = true\n}\n\n" +
-			"data \"mengi_cluster\" \"prod\" {\n  name = \"prod-eu\"\n}\n\nresource \"mengi_secret\" \"db_password\" {",
-	},
 	// mengi_database: the example converter has no tostring, and turns an
 	// interpolation into a number or, in C#, into a string of the output
 	// object rather than its value.
