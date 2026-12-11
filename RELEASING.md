@@ -61,7 +61,12 @@ No registry credential is stored as a secret: each registry trusts this
 repository's `release.yml` running in the environment `release`.
 
 - GitHub: the environment `release` exists, with rvdh as required reviewer.
-  Add reviewers if you like; it needs nothing else.
+  In its settings, under "Deployment branches and tags", choose "Selected
+  branches and tags" and add the branch `main` and the tag `v*`. The
+  workflow checks that a release runs from main, but a changed copy of it on
+  another branch would not; this rule holds outside the workflow, and npm,
+  PyPI and NuGet trust whatever runs in this environment. Before approving a
+  run started by a tag, check that the tag's commit is on main.
 - GitHub: the repository secret `MENGICLOUD_READ_TOKEN`, a git.mengi.cloud
   token that can read `mengi-cloud/mengicloud`, which the lifecycle tests
   run against. CI already uses it. Without it a dry run skips those tests
