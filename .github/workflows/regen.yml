@@ -68,17 +68,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
-      contents: read
-      pull-requests: write
+      contents: write
+      pull-requests: read
       issues: write
+      administration: read
     steps:
       - name: Enable auto-merge when additive and green, else label needs-review
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
           VERDICT: ${{ needs.classify.outputs.verdict }}
         run: |
           set -euo pipefail
+          head_now=$(gh pr view "$PR" --json headRefOid -q .headRefOid)
+          if [ "$head_now" != "$HEAD" ]; then
+            echo "head moved to $head_now since classification; a synchronize run decides it"
+            exit 0
+          fi
           required=$(gh api "repos/{owner}/{repo}/branches/main/protection/required_status_checks" \
             --jq '.contexts // [] | length')
           echo "required checks on main: $required"
@@ -86,23 +94,24 @@ jobs:
           # decides and a failing one labels, without a later event.
           checks='[]'
           for _ in $(seq 1 40); do
-            checks=$(gh pr checks "$PR" --required --json name,status,conclusion)
-            done=$(jq 'map(select(.status == "completed")) | length' <<< "$checks")
+            checks=$(gh pr checks "$PR" --required --json name,bucket)
+            done=$(jq 'map(select(.bucket != "pending")) | length' <<< "$checks")
             if [ "$done" -ge "$required" ]; then break; fi
             echo "waiting for required checks: $done/$required completed"
             sleep 30
           done
-          green=$(jq 'all(.[]; .conclusion == "success" or .conclusion == "skipped")' <<< "$checks")
+          green=$(jq 'all(.[]; .bucket == "pass" or .bucket == "skipping")' <<< "$checks")
           echo "verdict=$VERDICT completed=$done/$required all-green=$green"
           if [ "$VERDICT" = additive ] && [ "$required" -gt 0 ] && [ "$done" -ge "$required" ] && [ "$green" = true ]; then
             gh pr merge "$PR" --auto --squash
             gh pr edit "$PR" --remove-label needs-review 2>/dev/null || true
             echo "auto-merge enabled"
           else
-            gh pr merge "$PR" --disable-auto-merge 2>/dev/null || true
+            gh pr merge "$PR" --disable-auto 2>/dev/null || true
             gh label create needs-review \
               --description "A regen pull request whose schema diff is not additive or whose required checks did not pass" \
               2>/dev/null || true
             gh pr edit "$PR" --add-label needs-review
             echo "labelled needs-review"
           fi
+
