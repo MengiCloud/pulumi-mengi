@@ -144,7 +144,10 @@ type program struct {
 // it against the local packages and plugin, and creates a stack, in a
 // temporary local backend, that the test's end destroys. The names of the
 // deployment and the database end in suffix.
-func newProgram(t *testing.T, lang language, suffix string) *program {
+// newProgram builds a program whose deployment and database names end in
+// deploymentSuffix and databaseSuffix: the fake worker fails every resource
+// whose name contains "-fail".
+func newProgram(t *testing.T, lang language, deploymentSuffix, databaseSuffix string) *program {
 	t.Helper()
 	testAccPreCheck(t)
 	pt := pulumitest.NewPulumiTest(t, lang.dir,
@@ -169,8 +172,8 @@ func newProgram(t *testing.T, lang language, suffix string) *program {
 	id := randomID(t)
 	p := &program{
 		PulumiTest:     pt,
-		deploymentName: "tfacc-" + id + suffix,
-		databaseName:   "tfacc-" + id + "-db" + suffix,
+		deploymentName: "tfacc-" + id + deploymentSuffix,
+		databaseName:   "tfacc-" + id + "-db" + databaseSuffix,
 		passwordName:   "TFACC_" + strings.ToUpper(id) + "_PASSWORD",
 		tokenName:      "TFACC_" + strings.ToUpper(id) + "_TOKEN",
 		password:       "password-" + randomID(t),

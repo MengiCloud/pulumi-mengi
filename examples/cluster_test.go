@@ -40,7 +40,7 @@ var clusterConfigKeys = []string{"region", "kubernetesMinor", "serverType", "min
 // named tfacc-<random><suffix>.
 func newClusterProgram(t *testing.T, lang language, suffix string) (*program, string) {
 	t.Helper()
-	p := newProgram(t, lang, "")
+	p := newProgram(t, lang, "", "")
 	name := "tfacc-" + randomID(t) + suffix
 	p.SetConfig(t, "clusterName", name)
 	return p, name

@@ -351,10 +351,6 @@ def get_database(id: Optional[_builtins.str] = None,
                 "name": "DB_NAME",
                 "value": main.database_name,
             },
-            {
-                "name": "DATABASE_URL",
-                "secret_ref": main.credential_secrets.url,
-            },
         ])
     ```
 
@@ -415,10 +411,6 @@ def get_database_output(id: pulumi.Input[Optional[_builtins.str]] = None,
             {
                 "name": "DB_NAME",
                 "value": main.database_name,
-            },
-            {
-                "name": "DATABASE_URL",
-                "secret_ref": main.credential_secrets.url,
             },
         ])
     ```

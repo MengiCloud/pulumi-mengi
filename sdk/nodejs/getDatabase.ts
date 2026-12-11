@@ -31,10 +31,6 @@ import * as utilities from "./utilities";
  *             name: "DB_NAME",
  *             value: main.then(main => main.databaseName),
  *         },
- *         {
- *             name: "DATABASE_URL",
- *             secretRef: main.then(main => main.credentialSecrets?.url),
- *         },
  *     ],
  * });
  * ```
@@ -181,10 +177,6 @@ export interface GetDatabaseResult {
  *         {
  *             name: "DB_NAME",
  *             value: main.then(main => main.databaseName),
- *         },
- *         {
- *             name: "DATABASE_URL",
- *             secretRef: main.then(main => main.credentialSecrets?.url),
  *         },
  *     ],
  * });

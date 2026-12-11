@@ -46,11 +46,6 @@ namespace Pulumi.Mengi
         ///                 Name = "DB_NAME",
         ///                 Value = main.Apply(getDatabaseResult =&gt; getDatabaseResult.DatabaseName),
         ///             },
-        ///             new Mengi.Inputs.DeploymentEnvironmentVariableArgs
-        ///             {
-        ///                 Name = "DATABASE_URL",
-        ///                 SecretRef = main.Apply(getDatabaseResult =&gt; getDatabaseResult.CredentialSecrets?.Url),
-        ///             },
         ///         },
         ///     });
         /// 
@@ -95,11 +90,6 @@ namespace Pulumi.Mengi
         ///                 Name = "DB_NAME",
         ///                 Value = main.Apply(getDatabaseResult =&gt; getDatabaseResult.DatabaseName),
         ///             },
-        ///             new Mengi.Inputs.DeploymentEnvironmentVariableArgs
-        ///             {
-        ///                 Name = "DATABASE_URL",
-        ///                 SecretRef = main.Apply(getDatabaseResult =&gt; getDatabaseResult.CredentialSecrets?.Url),
-        ///             },
         ///         },
         ///     });
         /// 
@@ -143,11 +133,6 @@ namespace Pulumi.Mengi
         ///             {
         ///                 Name = "DB_NAME",
         ///                 Value = main.Apply(getDatabaseResult =&gt; getDatabaseResult.DatabaseName),
-        ///             },
-        ///             new Mengi.Inputs.DeploymentEnvironmentVariableArgs
-        ///             {
-        ///                 Name = "DATABASE_URL",
-        ///                 SecretRef = main.Apply(getDatabaseResult =&gt; getDatabaseResult.CredentialSecrets?.Url),
         ///             },
         ///         },
         ///     });

@@ -46,10 +46,6 @@ import (
 //						Name:  pulumi.String("DB_NAME"),
 //						Value: pulumi.String(main.DatabaseName),
 //					},
-//					&mengi.DeploymentEnvironmentVariableArgs{
-//						Name:      pulumi.String("DATABASE_URL"),
-//						SecretRef: pulumi.String(main.CredentialSecrets.Url),
-//					},
 //				},
 //			})
 //			if err != nil {
