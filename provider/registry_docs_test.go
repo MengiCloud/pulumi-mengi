@@ -14,7 +14,6 @@ import (
 
 var (
 	frontMatter = regexp.MustCompile(`(?s)\A---\n(.*?)\n---\n`)
-	codeFence   = regexp.MustCompile("(?s)```.*?```")
 	// The registry lints docs pages for relative images and links, which do
 	// not resolve once the page is published, and for links to .md files.
 	relativeLink = regexp.MustCompile(`<img[^>]+src=["'][^hH]|!\[[^\]]*\]\([./]|<a[^>]+href="[./]`)
@@ -22,6 +21,46 @@ var (
 	// Hugo shortcodes: chooser takes angle brackets, choosable percent signs.
 	shortcode = regexp.MustCompile(`\{\{([<%]) (/?)(chooser|choosable)\b[^}]*?([>%])\}\}`)
 )
+
+// fenceRun counts the run of c at the start of s.
+func fenceRun(s string, c byte) int {
+	n := 0
+	for n < len(s) && s[n] == c {
+		n++
+	}
+	return n
+}
+
+// stripCodeFences removes complete Markdown fenced code blocks, backtick or
+// tilde, per CommonMark: an opening fence is a run of at least three fence
+// characters indented at most three spaces, and the closing fence is a run
+// of the same character at least as long, followed by only whitespace. A
+// longer fence can hold a shorter one, so a regex cannot do this.
+func stripCodeFences(body string) string {
+	var out []string
+	var open byte
+	openLen := 0
+	for _, line := range strings.Split(body, "\n") {
+		indent := len(line) - len(strings.TrimLeft(line, " "))
+		rest := strings.TrimLeft(line, " ")
+		if open == 0 {
+			if indent < 4 && rest != "" && (rest[0] == '`' || rest[0] == '~') && fenceRun(rest, rest[0]) >= 3 {
+				// A backtick fence's info string cannot hold a backtick.
+				if rest[0] != '`' || !strings.Contains(rest[fenceRun(rest, '`'):], "`") {
+					open, openLen = rest[0], fenceRun(rest, rest[0])
+					continue
+				}
+			}
+			out = append(out, line)
+			continue
+		}
+		if n := fenceRun(rest, open); indent < 4 && rest != "" && rest[0] == open && n >= openLen && strings.TrimSpace(rest[n:]) == "" {
+			open, openLen = 0, 0
+			continue
+		}
+	}
+	return strings.Join(out, "\n")
+}
 
 // page reads a docs page and returns its front matter and its body.
 func page(t *testing.T, name string) (map[string]string, string) {
@@ -56,7 +95,7 @@ func TestDocsPagesMeetRegistryRules(t *testing.T) {
 				t.Errorf("layout is %q, want package", fields["layout"])
 			}
 
-			prose := codeFence.ReplaceAllString(body, "")
+			prose := stripCodeFences(body)
 			for _, line := range strings.Split(prose, "\n") {
 				// The page's heading comes from the title.
 				if strings.HasPrefix(line, "# ") {

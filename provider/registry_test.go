@@ -31,7 +31,7 @@ func TestSchemaHasRegistryMetadata(t *testing.T) {
 	if got := str("name"); got != strings.TrimPrefix(filepath.Base(registryRepo), "pulumi-") {
 		t.Errorf("name is %q", got)
 	}
-	for _, key := range []string{"displayName", "description", "publisher", "homepage", "license"} {
+	for _, key := range []string{"displayName", "description", "publisher", "homepage", "license", "logoUrl"} {
 		if str(key) == "" {
 			t.Errorf("%s is empty", key)
 		}
@@ -41,6 +41,18 @@ func TestSchemaHasRegistryMetadata(t *testing.T) {
 	}
 	if got := str("pluginDownloadURL"); got != "github://api.github.com/"+registryRepo {
 		t.Errorf("pluginDownloadURL is %q: Pulumi downloads the plugin from there", got)
+	}
+	// The plugin serves the same metadata the schema declares, so the two
+	// cannot drift apart.
+	info := Provider()
+	for _, pair := range []struct{ key, want string }{
+		{"publisher", info.Publisher},
+		{"logoUrl", info.LogoURL},
+		{"pluginDownloadURL", info.PluginDownloadURL},
+	} {
+		if got := str(pair.key); got != pair.want {
+			t.Errorf("schema %s %q is not the provider's %q", pair.key, got, pair.want)
+		}
 	}
 	// The registry fails a release whose schema names another version than
 	// its tag; the committed schema has none, the plugin serves its own.
