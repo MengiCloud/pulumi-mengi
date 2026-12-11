@@ -53,7 +53,6 @@ func TestSecretsAreSecret(t *testing.T) {
 
 var (
 	terraformWording = regexp.MustCompile(`(?i)terraform|opentofu|hashicorp|next plan|tainted`)
-	codeBlock        = regexp.MustCompile("(?s)```.*?```")
 	languageSpan     = regexp.MustCompile(`<span pulumi-lang-[^>]*>(.*?)</span>`)
 )
 
@@ -80,7 +79,7 @@ func TestSchemaSpeaksPulumi(t *testing.T) {
 			if !strings.HasSuffix(path, "/description") {
 				return
 			}
-			prose := languageSpan.ReplaceAllString(codeBlock.ReplaceAllString(v, ""), "$1")
+			prose := languageSpan.ReplaceAllString(stripCodeFences(v), "$1")
 			if m := terraformWording.FindAllString(prose, -1); m != nil {
 				t.Errorf("%s says %q; add the phrase to pulumiWording", path, m)
 			}
