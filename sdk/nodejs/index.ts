@@ -5,6 +5,11 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 // Export members:
+export { ClusterArgs, ClusterState } from "./cluster";
+export type Cluster = import("./cluster").Cluster;
+export const Cluster: typeof import("./cluster").Cluster = null as any;
+utilities.lazyLoad(exports, ["Cluster"], () => require("./cluster"));
+
 export { DatabaseArgs, DatabaseState } from "./database";
 export type Database = import("./database").Database;
 export const Database: typeof import("./database").Database = null as any;
@@ -57,6 +62,8 @@ const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "mengi:index/cluster:Cluster":
+                return new Cluster(name, <any>undefined, { urn })
             case "mengi:index/database:Database":
                 return new Database(name, <any>undefined, { urn })
             case "mengi:index/deployment:Deployment":
@@ -68,6 +75,7 @@ const _module = {
         }
     },
 };
+pulumi.runtime.registerResourceModule("mengi", "index/cluster", _module)
 pulumi.runtime.registerResourceModule("mengi", "index/database", _module)
 pulumi.runtime.registerResourceModule("mengi", "index/deployment", _module)
 pulumi.runtime.registerResourceModule("mengi", "index/secret", _module)

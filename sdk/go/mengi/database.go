@@ -28,7 +28,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			prod, err := mengi.GetCluster(ctx, &mengi.GetClusterArgs{
+//			prod, err := mengi.GetCluster(ctx, &mengi.LookupClusterArgs{
 //				Name: pulumi.StringRef("prod-eu"),
 //			}, nil)
 //			if err != nil {

@@ -16,6 +16,7 @@ from . import _utilities
 from . import outputs
 
 __all__ = [
+    'ClusterTimeouts',
     'DatabaseTimeouts',
     'DeploymentAdditionalPort',
     'DeploymentBackups',
@@ -34,6 +35,49 @@ __all__ = [
     'GetDeploymentHealthChecksStartupResult',
     'GetDeploymentVolumeResult',
 ]
+
+@pulumi.output_type
+class ClusterTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: How long a create waits for the cluster to run, such as `90m`. Defaults to `60m`.
+        :param _builtins.str delete: How long a delete waits for the cluster to be gone. Defaults to `30m`.
+        :param _builtins.str update: How long an update waits for Mengi Cloud to apply the change and an upgrade. Defaults to `60m`. Mengi Cloud goes on applying a change that takes longer, and the next update waits for it again.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        How long a create waits for the cluster to run, such as `90m`. Defaults to `60m`.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        How long a delete waits for the cluster to be gone. Defaults to `30m`.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        How long an update waits for Mengi Cloud to apply the change and an upgrade. Defaults to `60m`. Mengi Cloud goes on applying a change that takes longer, and the next update waits for it again.
+        """
+        return pulumi.get(self, "update")
+
 
 @pulumi.output_type
 class DatabaseTimeouts(dict):

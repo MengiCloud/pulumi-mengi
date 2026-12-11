@@ -27,7 +27,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			prod, err := mengi.GetCluster(ctx, &mengi.GetClusterArgs{
+//			prod, err := mengi.GetCluster(ctx, &mengi.LookupClusterArgs{
 //				Name: pulumi.StringRef("prod-eu"),
 //			}, nil)
 //			if err != nil {
@@ -39,9 +39,9 @@ import (
 //	}
 //
 // ```
-func GetCluster(ctx *pulumi.Context, args *GetClusterArgs, opts ...pulumi.InvokeOption) (*GetClusterResult, error) {
+func LookupCluster(ctx *pulumi.Context, args *LookupClusterArgs, opts ...pulumi.InvokeOption) (*LookupClusterResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
-	var rv GetClusterResult
+	var rv LookupClusterResult
 	err := ctx.Invoke("mengi:index/getCluster:getCluster", args, &rv, opts...)
 	if err != nil {
 		return nil, err
@@ -50,7 +50,7 @@ func GetCluster(ctx *pulumi.Context, args *GetClusterArgs, opts ...pulumi.Invoke
 }
 
 // A collection of arguments for invoking getCluster.
-type GetClusterArgs struct {
+type LookupClusterArgs struct {
 	// ID of the cluster. Exactly one of `id` and `name` must be set.
 	Id *string `pulumi:"id"`
 	// Name of the cluster, in lower case as the API stores it. Exactly one of `id` and `name` must be set.
@@ -58,7 +58,7 @@ type GetClusterArgs struct {
 }
 
 // A collection of values returned by getCluster.
-type GetClusterResult struct {
+type LookupClusterResult struct {
 	// Whether the number of worker nodes follows the load.
 	AutoscalingEnabled bool `pulumi:"autoscalingEnabled"`
 	// Cloud provider the cluster runs at, such as `hetzner` or `aws`.
@@ -89,108 +89,108 @@ type GetClusterResult struct {
 	Tier string `pulumi:"tier"`
 }
 
-func GetClusterOutput(ctx *pulumi.Context, args GetClusterOutputArgs, opts ...pulumi.InvokeOption) GetClusterResultOutput {
+func LookupClusterOutput(ctx *pulumi.Context, args LookupClusterOutputArgs, opts ...pulumi.InvokeOption) LookupClusterResultOutput {
 	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-	return ctx.InvokeOutput("mengi:index/getCluster:getCluster", args, GetClusterResultOutput{}, options).(GetClusterResultOutput)
+	return ctx.InvokeOutput("mengi:index/getCluster:getCluster", args, LookupClusterResultOutput{}, options).(LookupClusterResultOutput)
 }
 
 // A collection of arguments for invoking getCluster.
-type GetClusterOutputArgs struct {
+type LookupClusterOutputArgs struct {
 	// ID of the cluster. Exactly one of `id` and `name` must be set.
 	Id pulumi.StringPtrInput `pulumi:"id"`
 	// Name of the cluster, in lower case as the API stores it. Exactly one of `id` and `name` must be set.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 }
 
-func (GetClusterOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetClusterArgs)(nil)).Elem()
+func (LookupClusterOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LookupClusterArgs)(nil)).Elem()
 }
 
 // A collection of values returned by getCluster.
-type GetClusterResultOutput struct{ *pulumi.OutputState }
+type LookupClusterResultOutput struct{ *pulumi.OutputState }
 
-func (GetClusterResultOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetClusterResult)(nil)).Elem()
+func (LookupClusterResultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LookupClusterResult)(nil)).Elem()
 }
 
-func (o GetClusterResultOutput) ToGetClusterResultOutput() GetClusterResultOutput {
+func (o LookupClusterResultOutput) ToLookupClusterResultOutput() LookupClusterResultOutput {
 	return o
 }
 
-func (o GetClusterResultOutput) ToGetClusterResultOutputWithContext(ctx context.Context) GetClusterResultOutput {
+func (o LookupClusterResultOutput) ToLookupClusterResultOutputWithContext(ctx context.Context) LookupClusterResultOutput {
 	return o
 }
 
 // Whether the number of worker nodes follows the load.
-func (o GetClusterResultOutput) AutoscalingEnabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetClusterResult) bool { return v.AutoscalingEnabled }).(pulumi.BoolOutput)
+func (o LookupClusterResultOutput) AutoscalingEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupClusterResult) bool { return v.AutoscalingEnabled }).(pulumi.BoolOutput)
 }
 
 // Cloud provider the cluster runs at, such as `hetzner` or `aws`.
-func (o GetClusterResultOutput) CloudProvider() pulumi.StringOutput {
-	return o.ApplyT(func(v GetClusterResult) string { return v.CloudProvider }).(pulumi.StringOutput)
+func (o LookupClusterResultOutput) CloudProvider() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupClusterResult) string { return v.CloudProvider }).(pulumi.StringOutput)
 }
 
 // Fixed IP address the cluster's outbound traffic comes from, when it has one.
-func (o GetClusterResultOutput) EgressIp() pulumi.StringOutput {
-	return o.ApplyT(func(v GetClusterResult) string { return v.EgressIp }).(pulumi.StringOutput)
+func (o LookupClusterResultOutput) EgressIp() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupClusterResult) string { return v.EgressIp }).(pulumi.StringOutput)
 }
 
 // ID of the cluster. Exactly one of `id` and `name` must be set.
-func (o GetClusterResultOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetClusterResult) string { return v.Id }).(pulumi.StringOutput)
+func (o LookupClusterResultOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupClusterResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
 // Kubernetes minor version the owner chose, such as `1.33`.
-func (o GetClusterResultOutput) KubernetesMinor() pulumi.StringOutput {
-	return o.ApplyT(func(v GetClusterResult) string { return v.KubernetesMinor }).(pulumi.StringOutput)
+func (o LookupClusterResultOutput) KubernetesMinor() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupClusterResult) string { return v.KubernetesMinor }).(pulumi.StringOutput)
 }
 
 // Kubernetes release the cluster was built with or last upgraded to.
-func (o GetClusterResultOutput) KubernetesVersion() pulumi.StringOutput {
-	return o.ApplyT(func(v GetClusterResult) string { return v.KubernetesVersion }).(pulumi.StringOutput)
+func (o LookupClusterResultOutput) KubernetesVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupClusterResult) string { return v.KubernetesVersion }).(pulumi.StringOutput)
 }
 
 // Most worker nodes when autoscaling.
-func (o GetClusterResultOutput) MaxNodes() pulumi.IntOutput {
-	return o.ApplyT(func(v GetClusterResult) int { return v.MaxNodes }).(pulumi.IntOutput)
+func (o LookupClusterResultOutput) MaxNodes() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupClusterResult) int { return v.MaxNodes }).(pulumi.IntOutput)
 }
 
 // Fewest worker nodes when autoscaling.
-func (o GetClusterResultOutput) MinNodes() pulumi.IntOutput {
-	return o.ApplyT(func(v GetClusterResult) int { return v.MinNodes }).(pulumi.IntOutput)
+func (o LookupClusterResultOutput) MinNodes() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupClusterResult) int { return v.MinNodes }).(pulumi.IntOutput)
 }
 
 // Name of the cluster, in lower case as the API stores it. Exactly one of `id` and `name` must be set.
-func (o GetClusterResultOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetClusterResult) string { return v.Name }).(pulumi.StringOutput)
+func (o LookupClusterResultOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupClusterResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
 // ID of the organization that owns the cluster.
-func (o GetClusterResultOutput) OrganizationId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetClusterResult) string { return v.OrganizationId }).(pulumi.StringOutput)
+func (o LookupClusterResultOutput) OrganizationId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupClusterResult) string { return v.OrganizationId }).(pulumi.StringOutput)
 }
 
 // Region the cluster runs in.
-func (o GetClusterResultOutput) Region() pulumi.StringOutput {
-	return o.ApplyT(func(v GetClusterResult) string { return v.Region }).(pulumi.StringOutput)
+func (o LookupClusterResultOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupClusterResult) string { return v.Region }).(pulumi.StringOutput)
 }
 
 // Server type of the worker nodes.
-func (o GetClusterResultOutput) ServerType() pulumi.StringOutput {
-	return o.ApplyT(func(v GetClusterResult) string { return v.ServerType }).(pulumi.StringOutput)
+func (o LookupClusterResultOutput) ServerType() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupClusterResult) string { return v.ServerType }).(pulumi.StringOutput)
 }
 
 // Status of the cluster, such as `running` or `provisioning`.
-func (o GetClusterResultOutput) Status() pulumi.StringOutput {
-	return o.ApplyT(func(v GetClusterResult) string { return v.Status }).(pulumi.StringOutput)
+func (o LookupClusterResultOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupClusterResult) string { return v.Status }).(pulumi.StringOutput)
 }
 
 // `shared`, `dedicated` or `production`.
-func (o GetClusterResultOutput) Tier() pulumi.StringOutput {
-	return o.ApplyT(func(v GetClusterResult) string { return v.Tier }).(pulumi.StringOutput)
+func (o LookupClusterResultOutput) Tier() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupClusterResult) string { return v.Tier }).(pulumi.StringOutput)
 }
 
 func init() {
-	pulumi.RegisterOutputType(GetClusterResultOutput{})
+	pulumi.RegisterOutputType(LookupClusterResultOutput{})
 }
