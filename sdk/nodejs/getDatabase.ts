@@ -2,10 +2,12 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * Reads a managed database by its ID, for example to connect a deployment to it. The credentials are not part of it.
+ * Reads a managed database by its ID, for example to connect a deployment to it. The credentials are not part of it; `credentialSecrets` names the secrets that hold them.
  *
  * ## Example Usage
  *
@@ -28,6 +30,10 @@ import * as utilities from "./utilities";
  *         {
  *             name: "DB_NAME",
  *             value: main.then(main => main.databaseName),
+ *         },
+ *         {
+ *             name: "DATABASE_URL",
+ *             secretRef: main.then(main => main.credentialSecrets?.url),
  *         },
  *     ],
  * });
@@ -86,6 +92,10 @@ export interface GetDatabaseResult {
      * CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.
      */
     readonly cpuRequest: number;
+    /**
+     * Names of the secrets that hold the database's credentials, as the API names them. Reference one from a deployment's `environment_variables.secret_ref`, for example `credential_secrets.url` as `DATABASE_URL`. The names, never the values.
+     */
+    readonly credentialSecrets?: outputs.GetDatabaseCredentialSecrets;
     /**
      * Name of the database inside the instance. For MySQL: letters, digits and underscores, not starting with a digit, at most 64 characters, and not a word MySQL reserves. Defaults to `app`.
      */
@@ -148,7 +158,7 @@ export interface GetDatabaseResult {
     readonly tier: string;
 }
 /**
- * Reads a managed database by its ID, for example to connect a deployment to it. The credentials are not part of it.
+ * Reads a managed database by its ID, for example to connect a deployment to it. The credentials are not part of it; `credentialSecrets` names the secrets that hold them.
  *
  * ## Example Usage
  *
@@ -171,6 +181,10 @@ export interface GetDatabaseResult {
  *         {
  *             name: "DB_NAME",
  *             value: main.then(main => main.databaseName),
+ *         },
+ *         {
+ *             name: "DATABASE_URL",
+ *             secretRef: main.then(main => main.credentialSecrets?.url),
  *         },
  *     ],
  * });

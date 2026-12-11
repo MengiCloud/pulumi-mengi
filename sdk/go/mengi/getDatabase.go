@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Reads a managed database by its ID, for example to connect a deployment to it. The credentials are not part of it.
+// Reads a managed database by its ID, for example to connect a deployment to it. The credentials are not part of it; `credentialSecrets` names the secrets that hold them.
 //
 // ## Example Usage
 //
@@ -45,6 +45,10 @@ import (
 //					&mengi.DeploymentEnvironmentVariableArgs{
 //						Name:  pulumi.String("DB_NAME"),
 //						Value: pulumi.String(main.DatabaseName),
+//					},
+//					&mengi.DeploymentEnvironmentVariableArgs{
+//						Name:      pulumi.String("DATABASE_URL"),
+//						SecretRef: pulumi.String(main.CredentialSecrets.Url),
 //					},
 //				},
 //			})
@@ -90,6 +94,8 @@ type LookupDatabaseResult struct {
 	ConnectionSecretName string `pulumi:"connectionSecretName"`
 	// CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.
 	CpuRequest float64 `pulumi:"cpuRequest"`
+	// Names of the secrets that hold the database's credentials, as the API names them. Reference one from a deployment's `environment_variables.secret_ref`, for example `credential_secrets.url` as `DATABASE_URL`. The names, never the values.
+	CredentialSecrets *GetDatabaseCredentialSecrets `pulumi:"credentialSecrets"`
 	// Name of the database inside the instance. For MySQL: letters, digits and underscores, not starting with a digit, at most 64 characters, and not a word MySQL reserves. Defaults to `app`.
 	DatabaseName string `pulumi:"databaseName"`
 	// `postgresql` or `mysql`.
@@ -190,6 +196,11 @@ func (o LookupDatabaseResultOutput) ConnectionSecretName() pulumi.StringOutput {
 // CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.
 func (o LookupDatabaseResultOutput) CpuRequest() pulumi.Float64Output {
 	return o.ApplyT(func(v LookupDatabaseResult) float64 { return v.CpuRequest }).(pulumi.Float64Output)
+}
+
+// Names of the secrets that hold the database's credentials, as the API names them. Reference one from a deployment's `environment_variables.secret_ref`, for example `credential_secrets.url` as `DATABASE_URL`. The names, never the values.
+func (o LookupDatabaseResultOutput) CredentialSecrets() GetDatabaseCredentialSecretsPtrOutput {
+	return o.ApplyT(func(v LookupDatabaseResult) *GetDatabaseCredentialSecrets { return v.CredentialSecrets }).(GetDatabaseCredentialSecretsPtrOutput)
 }
 
 // Name of the database inside the instance. For MySQL: letters, digits and underscores, not starting with a digit, at most 64 characters, and not a word MySQL reserves. Defaults to `app`.

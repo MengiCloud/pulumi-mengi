@@ -13,6 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
 
 __all__ = [
     'GetDatabaseResult',
@@ -26,7 +27,7 @@ class GetDatabaseResult:
     """
     A collection of values returned by getDatabase.
     """
-    def __init__(__self__, backup_enabled=None, backup_retention_days=None, backup_schedule=None, cluster_id=None, connection_host=None, connection_port=None, connection_secret_name=None, cpu_request=None, database_name=None, engine=None, engine_version=None, extensions=None, external_access=None, external_host=None, id=None, max_connections=None, memory_request_mb=None, name=None, organization_id=None, replicas=None, status=None, storage_size_gb=None, tier=None):
+    def __init__(__self__, backup_enabled=None, backup_retention_days=None, backup_schedule=None, cluster_id=None, connection_host=None, connection_port=None, connection_secret_name=None, cpu_request=None, credential_secrets=None, database_name=None, engine=None, engine_version=None, extensions=None, external_access=None, external_host=None, id=None, max_connections=None, memory_request_mb=None, name=None, organization_id=None, replicas=None, status=None, storage_size_gb=None, tier=None):
         if backup_enabled and not isinstance(backup_enabled, bool):
             raise TypeError("Expected argument 'backup_enabled' to be a bool")
         pulumi.set(__self__, "backup_enabled", backup_enabled)
@@ -51,6 +52,9 @@ class GetDatabaseResult:
         if cpu_request and not isinstance(cpu_request, float):
             raise TypeError("Expected argument 'cpu_request' to be a float")
         pulumi.set(__self__, "cpu_request", cpu_request)
+        if credential_secrets and not isinstance(credential_secrets, dict):
+            raise TypeError("Expected argument 'credential_secrets' to be a dict")
+        pulumi.set(__self__, "credential_secrets", credential_secrets)
         if database_name and not isinstance(database_name, str):
             raise TypeError("Expected argument 'database_name' to be a str")
         pulumi.set(__self__, "database_name", database_name)
@@ -160,6 +164,14 @@ class GetDatabaseResult:
         CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.
         """
         return pulumi.get(self, "cpu_request")
+
+    @_builtins.property
+    @pulumi.getter(name="credentialSecrets")
+    def credential_secrets(self) -> Optional['outputs.GetDatabaseCredentialSecretsResult']:
+        """
+        Names of the secrets that hold the database's credentials, as the API names them. Reference one from a deployment's `environment_variables.secret_ref`, for example `credential_secrets.url` as `DATABASE_URL`. The names, never the values.
+        """
+        return pulumi.get(self, "credential_secrets")
 
     @_builtins.property
     @pulumi.getter(name="databaseName")
@@ -296,6 +308,7 @@ class AwaitableGetDatabaseResult(GetDatabaseResult):
             connection_port=self.connection_port,
             connection_secret_name=self.connection_secret_name,
             cpu_request=self.cpu_request,
+            credential_secrets=self.credential_secrets,
             database_name=self.database_name,
             engine=self.engine,
             engine_version=self.engine_version,
@@ -316,7 +329,7 @@ class AwaitableGetDatabaseResult(GetDatabaseResult):
 def get_database(id: Optional[_builtins.str] = None,
                  opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDatabaseResult:
     """
-    Reads a managed database by its ID, for example to connect a deployment to it. The credentials are not part of it.
+    Reads a managed database by its ID, for example to connect a deployment to it. The credentials are not part of it; `credential_secrets` names the secrets that hold them.
 
     ## Example Usage
 
@@ -337,6 +350,10 @@ def get_database(id: Optional[_builtins.str] = None,
             {
                 "name": "DB_NAME",
                 "value": main.database_name,
+            },
+            {
+                "name": "DATABASE_URL",
+                "secret_ref": main.credential_secrets.url,
             },
         ])
     ```
@@ -358,6 +375,7 @@ def get_database(id: Optional[_builtins.str] = None,
         connection_port=pulumi.get(__ret__, 'connection_port'),
         connection_secret_name=pulumi.get(__ret__, 'connection_secret_name'),
         cpu_request=pulumi.get(__ret__, 'cpu_request'),
+        credential_secrets=pulumi.get(__ret__, 'credential_secrets'),
         database_name=pulumi.get(__ret__, 'database_name'),
         engine=pulumi.get(__ret__, 'engine'),
         engine_version=pulumi.get(__ret__, 'engine_version'),
@@ -376,7 +394,7 @@ def get_database(id: Optional[_builtins.str] = None,
 def get_database_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabaseResult]:
     """
-    Reads a managed database by its ID, for example to connect a deployment to it. The credentials are not part of it.
+    Reads a managed database by its ID, for example to connect a deployment to it. The credentials are not part of it; `credential_secrets` names the secrets that hold them.
 
     ## Example Usage
 
@@ -398,6 +416,10 @@ def get_database_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                 "name": "DB_NAME",
                 "value": main.database_name,
             },
+            {
+                "name": "DATABASE_URL",
+                "secret_ref": main.credential_secrets.url,
+            },
         ])
     ```
 
@@ -417,6 +439,7 @@ def get_database_output(id: pulumi.Input[Optional[_builtins.str]] = None,
         connection_port=pulumi.get(__response__, 'connection_port'),
         connection_secret_name=pulumi.get(__response__, 'connection_secret_name'),
         cpu_request=pulumi.get(__response__, 'cpu_request'),
+        credential_secrets=pulumi.get(__response__, 'credential_secrets'),
         database_name=pulumi.get(__response__, 'database_name'),
         engine=pulumi.get(__response__, 'engine'),
         engine_version=pulumi.get(__response__, 'engine_version'),

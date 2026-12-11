@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/pulumi/pulumi/sdk/v3/go/auto"
 	"github.com/pulumi/pulumi/sdk/v3/go/auto/optpreview"
 )
 
@@ -40,6 +41,7 @@ func TestAccLifecycle(t *testing.T) {
 			}
 			p.wantDeployment(t, deploymentID, "nginx:1.27")
 			p.wantDatabase(t, databaseID, 10)
+			p.wantDatabaseCredentialUrlSecret(t, up.Outputs, databaseID)
 			p.wantSecretValue(t, p.passwordName, p.password)
 			p.wantSecretValue(t, p.tokenName, p.token)
 			p.Preview(t, optpreview.Refresh(), optpreview.ExpectNoChanges())
@@ -161,6 +163,20 @@ func (p *program) wantDatabase(t *testing.T, id string, storageGB int) {
 	if status != http.StatusOK || d.Status != "running" || d.StorageSizeGB != storageGB {
 		t.Errorf("database %s: HTTP %d, status %q, storage %d GB; want 200, running, %d GB",
 			id, status, d.Status, d.StorageSizeGB, storageGB)
+	}
+}
+
+// wantDatabaseCredentialUrlSecret checks the program's exported credential
+// secret name against what the API returns for the database: the provider
+// carries the API's value, it does not compute a naming rule itself.
+func (p *program) wantDatabaseCredentialUrlSecret(t *testing.T, outputs auto.OutputMap, id string) {
+	t.Helper()
+	d, status := databaseStatus(t, id)
+	if status != http.StatusOK || d.CredentialSecrets == nil || d.CredentialSecrets.URL == "" {
+		t.Fatalf("database %s: HTTP %d, credential_secrets %+v; want the names the API returned", id, status, d.CredentialSecrets)
+	}
+	if got := outputString(t, outputs, "databaseCredentialUrlSecret"); got != d.CredentialSecrets.URL {
+		t.Errorf("databaseCredentialUrlSecret = %q; want the API's %q", got, d.CredentialSecrets.URL)
 	}
 }
 

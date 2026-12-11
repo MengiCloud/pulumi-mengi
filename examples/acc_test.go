@@ -315,10 +315,15 @@ func deploymentsNamed(t *testing.T, name string) []apiDeployment {
 }
 
 type apiDatabase struct {
-	ID            string `json:"id"`
-	Name          string `json:"name"`
-	Status        string `json:"status"`
-	StorageSizeGB int    `json:"storage_size_gb"`
+	ID                string                `json:"id"`
+	Name              string                `json:"name"`
+	Status            string                `json:"status"`
+	StorageSizeGB     int                   `json:"storage_size_gb"`
+	CredentialSecrets *apiCredentialSecrets `json:"credential_secrets"`
+}
+
+type apiCredentialSecrets struct {
+	URL string `json:"url"`
 }
 
 func databaseStatus(t *testing.T, id string) (apiDatabase, int) {

@@ -17,6 +17,8 @@ from . import _utilities
 __all__ = [
     'ClusterTimeoutsArgs',
     'ClusterTimeoutsArgsDict',
+    'DatabaseCredentialSecretsArgs',
+    'DatabaseCredentialSecretsArgsDict',
     'DatabaseTimeoutsArgs',
     'DatabaseTimeoutsArgsDict',
     'DeploymentAdditionalPortArgs',
@@ -104,6 +106,175 @@ class ClusterTimeoutsArgs:
     @update.setter
     def update(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "update", value)
+
+
+class DatabaseCredentialSecretsArgsDict(TypedDict):
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Secret holding the database name.
+    """
+    external_host: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Secret holding the public host name, while `external_access` is on.
+    """
+    external_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Secret holding the public connection URL, while `external_access` is on.
+    """
+    host: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Secret holding the host name inside the cluster.
+    """
+    password: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Secret holding the password.
+    """
+    port: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Secret holding the port.
+    """
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Secret holding the full connection URL, with user and password, for use inside the cluster.
+    """
+    user: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Secret holding the user name.
+    """
+
+@pulumi.input_type
+class DatabaseCredentialSecretsArgs:
+    def __init__(__self__, *,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 external_host: pulumi.Input[Optional[_builtins.str]] = None,
+                 external_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 host: pulumi.Input[Optional[_builtins.str]] = None,
+                 password: pulumi.Input[Optional[_builtins.str]] = None,
+                 port: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None,
+                 user: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] database: Secret holding the database name.
+        :param pulumi.Input[_builtins.str] external_host: Secret holding the public host name, while `external_access` is on.
+        :param pulumi.Input[_builtins.str] external_url: Secret holding the public connection URL, while `external_access` is on.
+        :param pulumi.Input[_builtins.str] host: Secret holding the host name inside the cluster.
+        :param pulumi.Input[_builtins.str] password: Secret holding the password.
+        :param pulumi.Input[_builtins.str] port: Secret holding the port.
+        :param pulumi.Input[_builtins.str] url: Secret holding the full connection URL, with user and password, for use inside the cluster.
+        :param pulumi.Input[_builtins.str] user: Secret holding the user name.
+        """
+        if database is not None:
+            pulumi.set(__self__, "database", database)
+        if external_host is not None:
+            pulumi.set(__self__, "external_host", external_host)
+        if external_url is not None:
+            pulumi.set(__self__, "external_url", external_url)
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if url is not None:
+            pulumi.set(__self__, "url", url)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Secret holding the database name.
+        """
+        return pulumi.get(self, "database")
+
+    @database.setter
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database", value)
+
+    @_builtins.property
+    @pulumi.getter(name="externalHost")
+    def external_host(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Secret holding the public host name, while `external_access` is on.
+        """
+        return pulumi.get(self, "external_host")
+
+    @external_host.setter
+    def external_host(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "external_host", value)
+
+    @_builtins.property
+    @pulumi.getter(name="externalUrl")
+    def external_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Secret holding the public connection URL, while `external_access` is on.
+        """
+        return pulumi.get(self, "external_url")
+
+    @external_url.setter
+    def external_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "external_url", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Secret holding the host name inside the cluster.
+        """
+        return pulumi.get(self, "host")
+
+    @host.setter
+    def host(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "host", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Secret holding the password.
+        """
+        return pulumi.get(self, "password")
+
+    @password.setter
+    def password(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Secret holding the port.
+        """
+        return pulumi.get(self, "port")
+
+    @port.setter
+    def port(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "port", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Secret holding the full connection URL, with user and password, for use inside the cluster.
+        """
+        return pulumi.get(self, "url")
+
+    @url.setter
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "url", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Secret holding the user name.
+        """
+        return pulumi.get(self, "user")
+
+    @user.setter
+    def user(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "user", value)
 
 
 class DatabaseTimeoutsArgsDict(TypedDict):
