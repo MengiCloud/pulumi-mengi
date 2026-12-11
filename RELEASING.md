@@ -53,7 +53,8 @@ From v2 on, Go needs the major version in the module path. In the pull
 request that makes the breaking change, set `module` in `sdk/go.mod` to
 `github.com/MengiCloud/pulumi-mengi/sdk/vN` and `ImportBasePath` in
 `provider/resources.go` to `github.com/MengiCloud/pulumi-mengi/sdk/vN/go/mengi`,
-then run `make generate`. The workflow refuses a vN release without it.
+then run `make generate`. The workflow refuses a vN release whose
+`sdk/go.mod` lacks the vN module path; it does not check `ImportBasePath`.
 
 ## Once, before the first release
 
