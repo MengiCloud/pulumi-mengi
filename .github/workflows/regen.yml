@@ -19,8 +19,11 @@ on:
     types: [opened, reopened, synchronize, ready_for_review]
   workflow_dispatch:
 
+# The top level sets the ceiling: the decide job needs contents: write (to
+# enable auto-merge) and administration: read (to read the required checks).
 permissions:
-  contents: read
+  contents: write
+  administration: read
 
 concurrency:
   group: regen-${{ github.event.pull_request.number || github.ref }}
@@ -34,6 +37,8 @@ jobs:
   classify:
     if: ${{ (github.event_name == 'pull_request' && startsWith(github.head_ref, 'regen/') && !github.event.pull_request.draft) || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     timeout-minutes: 15
     outputs:
       verdict: ${{ steps.classify.outputs.verdict }}
