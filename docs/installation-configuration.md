@@ -80,8 +80,9 @@ const partner = new mengi.Provider("partner", {
     apiKey: config.requireSecret("partnerApiKey"),
 });
 
-// The organization the second key manages, found by its slug.
-const partnerOrg = mengi.getOrganizationOutput({ slug: "partner-org" });
+// The organization the second key manages, found by its slug. The lookup
+// runs with the second key too: the first key's user may not see that org.
+const partnerOrg = mengi.getOrganizationOutput({ slug: "partner-org" }, { provider: partner });
 
 new mengi.Secret("shared-token", {
     name: "SHARED_TOKEN",
@@ -103,8 +104,10 @@ config = pulumi.Config()
 partner = mengi.Provider("partner",
     api_key=config.require_secret("partnerApiKey"))
 
-# The organization the second key manages, found by its slug.
-partner_org = mengi.get_organization_output(slug="partner-org")
+# The organization the second key manages, found by its slug. The lookup
+# runs with the second key too: the first key's user may not see that org.
+partner_org = mengi.get_organization_output(slug="partner-org",
+    opts=pulumi.InvokeOptions(provider=partner))
 
 mengi.Secret("shared-token",
     name="SHARED_TOKEN",
@@ -137,10 +140,12 @@ func main() {
 			return err
 		}
 
-		// The organization the second key manages, found by its slug.
+		// The organization the second key manages, found by its slug. The
+		// lookup runs with the second key too: the first key's user may not
+		// see that organization.
 		partnerOrg := mengi.GetOrganizationOutput(ctx, mengi.GetOrganizationOutputArgs{
 			Slug: pulumi.String("partner-org"),
-		})
+		}, pulumi.Provider(partner))
 
 		_, err = mengi.NewSecret(ctx, "shared-token", &mengi.SecretArgs{
 			Name:           pulumi.String("SHARED_TOKEN"),
@@ -169,8 +174,11 @@ return await Deployment.RunAsync(() =>
         ApiKey = config.RequireSecret("partnerApiKey"),
     });
 
-    // The organization the second key manages, found by its slug.
-    var partnerOrg = Mengi.GetOrganization.Invoke(new() { Slug = "partner-org" });
+    // The organization the second key manages, found by its slug. The lookup
+    // runs with the second key too: the first key's user may not see that org.
+    var partnerOrg = Mengi.GetOrganization.Invoke(
+        new() { Slug = "partner-org" },
+        new InvokeOptions { Provider = partner });
 
     new Mengi.Secret("shared-token", new()
     {
