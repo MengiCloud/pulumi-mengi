@@ -288,7 +288,12 @@ jobs:
       - name: Check that no release came first
         run: |
           fail() { echo "::error::$1"; exit 1; }
-          if [ "$(git rev-parse -q --verify "refs/tags/sdk/$TAG^{commit}" || true)" = "$(git rev-parse HEAD)" ]; then
+          # Released already means a completed release: both tags on this
+          # commit. An unpaired sdk/ tag on HEAD is a rerun that tagged, not a
+          # publication.
+          sdk_commit=$(git rev-parse -q --verify "refs/tags/sdk/$TAG^{commit}" || true)
+          v_commit=$(git rev-parse -q --verify "refs/tags/$TAG^{commit}" || true)
+          if [ -n "$sdk_commit" ] && [ "$sdk_commit" = "$v_commit" ] && [ "$sdk_commit" = "$(git rev-parse HEAD)" ]; then
             fail "$TAG is released already."
           fi
           # A completed later release (a vX.Y.Z tag with its sdk/ tag on the

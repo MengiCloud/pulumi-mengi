@@ -25,7 +25,10 @@ last release. Nobody picks the number.
 A failed release is finished by rerunning its failed jobs, before any other
 release: the tags and the npm, PyPI and NuGet packages already published stay
 as they are, and the plugin archives on the GitHub release are uploaded
-again, rebuilt from the same commit. Once a later release is out, a failed
+again, rebuilt from the same commit. If the `packages` artifact has expired
+by then, rerunning only the failed jobs fails at the artifact download before
+any tag is pushed: rerun all jobs instead, which builds the artifact again.
+Once a later release is out, a failed
 one can no longer be finished, and its version stays on only the channels it
 reached. A release that finds another one finished while it waited fails
 before tagging: run it again. Pushing a `vX.Y.Z` tag on `main` by hand also
