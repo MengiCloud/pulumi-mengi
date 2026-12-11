@@ -27,7 +27,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			main, err := mengi.GetDatabase(ctx, &mengi.GetDatabaseArgs{
+//			main, err := mengi.GetDatabase(ctx, &mengi.LookupDatabaseArgs{
 //				Id: "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
 //			}, nil)
 //			if err != nil {
@@ -56,9 +56,9 @@ import (
 //	}
 //
 // ```
-func GetDatabase(ctx *pulumi.Context, args *GetDatabaseArgs, opts ...pulumi.InvokeOption) (*GetDatabaseResult, error) {
+func LookupDatabase(ctx *pulumi.Context, args *LookupDatabaseArgs, opts ...pulumi.InvokeOption) (*LookupDatabaseResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
-	var rv GetDatabaseResult
+	var rv LookupDatabaseResult
 	err := ctx.Invoke("mengi:index/getDatabase:getDatabase", args, &rv, opts...)
 	if err != nil {
 		return nil, err
@@ -67,206 +67,206 @@ func GetDatabase(ctx *pulumi.Context, args *GetDatabaseArgs, opts ...pulumi.Invo
 }
 
 // A collection of arguments for invoking getDatabase.
-type GetDatabaseArgs struct {
+type LookupDatabaseArgs struct {
 	// ID of the database.
 	Id string `pulumi:"id"`
 }
 
 // A collection of values returned by getDatabase.
-type GetDatabaseResult struct {
-	// Whether scheduled backups run.
+type LookupDatabaseResult struct {
+	// Whether scheduled backups run. Defaults to true.
 	BackupEnabled bool `pulumi:"backupEnabled"`
-	// Days a backup is kept.
+	// Days a backup is kept. Defaults to 14.
 	BackupRetentionDays int `pulumi:"backupRetentionDays"`
-	// When backups run.
+	// When backups run, as a cron schedule of five fields. Defaults to `0 2 * * *`: daily at 02:00.
 	BackupSchedule string `pulumi:"backupSchedule"`
 	// ID of the cluster the database runs on.
 	ClusterId string `pulumi:"clusterId"`
 	// Host name deployments in the cluster connect to.
 	ConnectionHost string `pulumi:"connectionHost"`
-	// Port deployments in the cluster connect to.
+	// Port to connect to.
 	ConnectionPort int `pulumi:"connectionPort"`
 	// Name of the Kubernetes secret in the cluster that holds the connection credentials.
 	ConnectionSecretName string `pulumi:"connectionSecretName"`
-	// CPU reserved for each instance, in vCPUs.
+	// CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.
 	CpuRequest float64 `pulumi:"cpuRequest"`
-	// Name of the database inside the instance.
+	// Name of the database inside the instance. For MySQL: letters, digits and underscores, not starting with a digit, at most 64 characters, and not a word MySQL reserves. Defaults to `app`.
 	DatabaseName string `pulumi:"databaseName"`
 	// `postgresql` or `mysql`.
 	Engine string `pulumi:"engine"`
-	// Version of the database engine.
+	// Version of the database engine: a PostgreSQL version such as `17`, or MySQL `8.0` or `8.4`. Unset picks the platform's default version.
 	EngineVersion string `pulumi:"engineVersion"`
-	// Database extensions that are installed.
+	// PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
 	Extensions []string `pulumi:"extensions"`
-	// Whether the database is reachable from outside the cluster.
+	// Whether the database is reachable from outside the cluster, at `externalHost`. Defaults to false.
 	ExternalAccess bool `pulumi:"externalAccess"`
-	// Host name to connect to from outside the cluster, when `externalAccess` is on.
+	// Host name to connect to from outside the cluster, while `externalAccess` is on.
 	ExternalHost string `pulumi:"externalHost"`
 	// ID of the database.
 	Id string `pulumi:"id"`
-	// Most client connections the database accepts.
+	// Most client connections the database accepts. Defaults to 100.
 	MaxConnections int `pulumi:"maxConnections"`
-	// Memory reserved for each instance, in MB.
+	// Memory reserved for each instance, in MB. Defaults to 512.
 	MemoryRequestMb int `pulumi:"memoryRequestMb"`
-	// Name of the database instance.
+	// Name of the database instance, unique within its organization.
 	Name string `pulumi:"name"`
-	// ID of the organization that owns the database.
+	// ID of the organization that owns the database: the one that owns its cluster.
 	OrganizationId string `pulumi:"organizationId"`
-	// Number of instances.
+	// Number of instances: 1 for `single`, 3 for `ha`.
 	Replicas int `pulumi:"replicas"`
-	// Status of the database, such as `running` or `provisioning`.
+	// Status of the database, such as `running`, `updating` or `error`.
 	Status string `pulumi:"status"`
-	// Storage size, in GB.
+	// Storage of each instance, in GB. It can grow but not shrink: the API refuses a smaller size. MySQL needs at least 10. Defaults to 10.
 	StorageSizeGb int `pulumi:"storageSizeGb"`
-	// `single`, `replicated` or `ha`.
+	// `single` runs one instance; `ha` runs three with automatic failover; `replicated` is a member of a replication group.
 	Tier string `pulumi:"tier"`
 }
 
-func GetDatabaseOutput(ctx *pulumi.Context, args GetDatabaseOutputArgs, opts ...pulumi.InvokeOption) GetDatabaseResultOutput {
+func LookupDatabaseOutput(ctx *pulumi.Context, args LookupDatabaseOutputArgs, opts ...pulumi.InvokeOption) LookupDatabaseResultOutput {
 	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-	return ctx.InvokeOutput("mengi:index/getDatabase:getDatabase", args, GetDatabaseResultOutput{}, options).(GetDatabaseResultOutput)
+	return ctx.InvokeOutput("mengi:index/getDatabase:getDatabase", args, LookupDatabaseResultOutput{}, options).(LookupDatabaseResultOutput)
 }
 
 // A collection of arguments for invoking getDatabase.
-type GetDatabaseOutputArgs struct {
+type LookupDatabaseOutputArgs struct {
 	// ID of the database.
 	Id pulumi.StringInput `pulumi:"id"`
 }
 
-func (GetDatabaseOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetDatabaseArgs)(nil)).Elem()
+func (LookupDatabaseOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LookupDatabaseArgs)(nil)).Elem()
 }
 
 // A collection of values returned by getDatabase.
-type GetDatabaseResultOutput struct{ *pulumi.OutputState }
+type LookupDatabaseResultOutput struct{ *pulumi.OutputState }
 
-func (GetDatabaseResultOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetDatabaseResult)(nil)).Elem()
+func (LookupDatabaseResultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LookupDatabaseResult)(nil)).Elem()
 }
 
-func (o GetDatabaseResultOutput) ToGetDatabaseResultOutput() GetDatabaseResultOutput {
+func (o LookupDatabaseResultOutput) ToLookupDatabaseResultOutput() LookupDatabaseResultOutput {
 	return o
 }
 
-func (o GetDatabaseResultOutput) ToGetDatabaseResultOutputWithContext(ctx context.Context) GetDatabaseResultOutput {
+func (o LookupDatabaseResultOutput) ToLookupDatabaseResultOutputWithContext(ctx context.Context) LookupDatabaseResultOutput {
 	return o
 }
 
-// Whether scheduled backups run.
-func (o GetDatabaseResultOutput) BackupEnabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetDatabaseResult) bool { return v.BackupEnabled }).(pulumi.BoolOutput)
+// Whether scheduled backups run. Defaults to true.
+func (o LookupDatabaseResultOutput) BackupEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupDatabaseResult) bool { return v.BackupEnabled }).(pulumi.BoolOutput)
 }
 
-// Days a backup is kept.
-func (o GetDatabaseResultOutput) BackupRetentionDays() pulumi.IntOutput {
-	return o.ApplyT(func(v GetDatabaseResult) int { return v.BackupRetentionDays }).(pulumi.IntOutput)
+// Days a backup is kept. Defaults to 14.
+func (o LookupDatabaseResultOutput) BackupRetentionDays() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupDatabaseResult) int { return v.BackupRetentionDays }).(pulumi.IntOutput)
 }
 
-// When backups run.
-func (o GetDatabaseResultOutput) BackupSchedule() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDatabaseResult) string { return v.BackupSchedule }).(pulumi.StringOutput)
+// When backups run, as a cron schedule of five fields. Defaults to `0 2 * * *`: daily at 02:00.
+func (o LookupDatabaseResultOutput) BackupSchedule() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupDatabaseResult) string { return v.BackupSchedule }).(pulumi.StringOutput)
 }
 
 // ID of the cluster the database runs on.
-func (o GetDatabaseResultOutput) ClusterId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDatabaseResult) string { return v.ClusterId }).(pulumi.StringOutput)
+func (o LookupDatabaseResultOutput) ClusterId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupDatabaseResult) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
 // Host name deployments in the cluster connect to.
-func (o GetDatabaseResultOutput) ConnectionHost() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDatabaseResult) string { return v.ConnectionHost }).(pulumi.StringOutput)
+func (o LookupDatabaseResultOutput) ConnectionHost() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupDatabaseResult) string { return v.ConnectionHost }).(pulumi.StringOutput)
 }
 
-// Port deployments in the cluster connect to.
-func (o GetDatabaseResultOutput) ConnectionPort() pulumi.IntOutput {
-	return o.ApplyT(func(v GetDatabaseResult) int { return v.ConnectionPort }).(pulumi.IntOutput)
+// Port to connect to.
+func (o LookupDatabaseResultOutput) ConnectionPort() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupDatabaseResult) int { return v.ConnectionPort }).(pulumi.IntOutput)
 }
 
 // Name of the Kubernetes secret in the cluster that holds the connection credentials.
-func (o GetDatabaseResultOutput) ConnectionSecretName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDatabaseResult) string { return v.ConnectionSecretName }).(pulumi.StringOutput)
+func (o LookupDatabaseResultOutput) ConnectionSecretName() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupDatabaseResult) string { return v.ConnectionSecretName }).(pulumi.StringOutput)
 }
 
-// CPU reserved for each instance, in vCPUs.
-func (o GetDatabaseResultOutput) CpuRequest() pulumi.Float64Output {
-	return o.ApplyT(func(v GetDatabaseResult) float64 { return v.CpuRequest }).(pulumi.Float64Output)
+// CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.
+func (o LookupDatabaseResultOutput) CpuRequest() pulumi.Float64Output {
+	return o.ApplyT(func(v LookupDatabaseResult) float64 { return v.CpuRequest }).(pulumi.Float64Output)
 }
 
-// Name of the database inside the instance.
-func (o GetDatabaseResultOutput) DatabaseName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDatabaseResult) string { return v.DatabaseName }).(pulumi.StringOutput)
+// Name of the database inside the instance. For MySQL: letters, digits and underscores, not starting with a digit, at most 64 characters, and not a word MySQL reserves. Defaults to `app`.
+func (o LookupDatabaseResultOutput) DatabaseName() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupDatabaseResult) string { return v.DatabaseName }).(pulumi.StringOutput)
 }
 
 // `postgresql` or `mysql`.
-func (o GetDatabaseResultOutput) Engine() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDatabaseResult) string { return v.Engine }).(pulumi.StringOutput)
+func (o LookupDatabaseResultOutput) Engine() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupDatabaseResult) string { return v.Engine }).(pulumi.StringOutput)
 }
 
-// Version of the database engine.
-func (o GetDatabaseResultOutput) EngineVersion() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDatabaseResult) string { return v.EngineVersion }).(pulumi.StringOutput)
+// Version of the database engine: a PostgreSQL version such as `17`, or MySQL `8.0` or `8.4`. Unset picks the platform's default version.
+func (o LookupDatabaseResultOutput) EngineVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupDatabaseResult) string { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// Database extensions that are installed.
-func (o GetDatabaseResultOutput) Extensions() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetDatabaseResult) []string { return v.Extensions }).(pulumi.StringArrayOutput)
+// PostgreSQL extensions to load when the server starts, such as pg_stat_statements. MySQL ignores them.
+func (o LookupDatabaseResultOutput) Extensions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v LookupDatabaseResult) []string { return v.Extensions }).(pulumi.StringArrayOutput)
 }
 
-// Whether the database is reachable from outside the cluster.
-func (o GetDatabaseResultOutput) ExternalAccess() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetDatabaseResult) bool { return v.ExternalAccess }).(pulumi.BoolOutput)
+// Whether the database is reachable from outside the cluster, at `externalHost`. Defaults to false.
+func (o LookupDatabaseResultOutput) ExternalAccess() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupDatabaseResult) bool { return v.ExternalAccess }).(pulumi.BoolOutput)
 }
 
-// Host name to connect to from outside the cluster, when `externalAccess` is on.
-func (o GetDatabaseResultOutput) ExternalHost() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDatabaseResult) string { return v.ExternalHost }).(pulumi.StringOutput)
+// Host name to connect to from outside the cluster, while `externalAccess` is on.
+func (o LookupDatabaseResultOutput) ExternalHost() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupDatabaseResult) string { return v.ExternalHost }).(pulumi.StringOutput)
 }
 
 // ID of the database.
-func (o GetDatabaseResultOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDatabaseResult) string { return v.Id }).(pulumi.StringOutput)
+func (o LookupDatabaseResultOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupDatabaseResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Most client connections the database accepts.
-func (o GetDatabaseResultOutput) MaxConnections() pulumi.IntOutput {
-	return o.ApplyT(func(v GetDatabaseResult) int { return v.MaxConnections }).(pulumi.IntOutput)
+// Most client connections the database accepts. Defaults to 100.
+func (o LookupDatabaseResultOutput) MaxConnections() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupDatabaseResult) int { return v.MaxConnections }).(pulumi.IntOutput)
 }
 
-// Memory reserved for each instance, in MB.
-func (o GetDatabaseResultOutput) MemoryRequestMb() pulumi.IntOutput {
-	return o.ApplyT(func(v GetDatabaseResult) int { return v.MemoryRequestMb }).(pulumi.IntOutput)
+// Memory reserved for each instance, in MB. Defaults to 512.
+func (o LookupDatabaseResultOutput) MemoryRequestMb() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupDatabaseResult) int { return v.MemoryRequestMb }).(pulumi.IntOutput)
 }
 
-// Name of the database instance.
-func (o GetDatabaseResultOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDatabaseResult) string { return v.Name }).(pulumi.StringOutput)
+// Name of the database instance, unique within its organization.
+func (o LookupDatabaseResultOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupDatabaseResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// ID of the organization that owns the database.
-func (o GetDatabaseResultOutput) OrganizationId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDatabaseResult) string { return v.OrganizationId }).(pulumi.StringOutput)
+// ID of the organization that owns the database: the one that owns its cluster.
+func (o LookupDatabaseResultOutput) OrganizationId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupDatabaseResult) string { return v.OrganizationId }).(pulumi.StringOutput)
 }
 
-// Number of instances.
-func (o GetDatabaseResultOutput) Replicas() pulumi.IntOutput {
-	return o.ApplyT(func(v GetDatabaseResult) int { return v.Replicas }).(pulumi.IntOutput)
+// Number of instances: 1 for `single`, 3 for `ha`.
+func (o LookupDatabaseResultOutput) Replicas() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupDatabaseResult) int { return v.Replicas }).(pulumi.IntOutput)
 }
 
-// Status of the database, such as `running` or `provisioning`.
-func (o GetDatabaseResultOutput) Status() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDatabaseResult) string { return v.Status }).(pulumi.StringOutput)
+// Status of the database, such as `running`, `updating` or `error`.
+func (o LookupDatabaseResultOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupDatabaseResult) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Storage size, in GB.
-func (o GetDatabaseResultOutput) StorageSizeGb() pulumi.IntOutput {
-	return o.ApplyT(func(v GetDatabaseResult) int { return v.StorageSizeGb }).(pulumi.IntOutput)
+// Storage of each instance, in GB. It can grow but not shrink: the API refuses a smaller size. MySQL needs at least 10. Defaults to 10.
+func (o LookupDatabaseResultOutput) StorageSizeGb() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupDatabaseResult) int { return v.StorageSizeGb }).(pulumi.IntOutput)
 }
 
-// `single`, `replicated` or `ha`.
-func (o GetDatabaseResultOutput) Tier() pulumi.StringOutput {
-	return o.ApplyT(func(v GetDatabaseResult) string { return v.Tier }).(pulumi.StringOutput)
+// `single` runs one instance; `ha` runs three with automatic failover; `replicated` is a member of a replication group.
+func (o LookupDatabaseResultOutput) Tier() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupDatabaseResult) string { return v.Tier }).(pulumi.StringOutput)
 }
 
 func init() {
-	pulumi.RegisterOutputType(GetDatabaseResultOutput{})
+	pulumi.RegisterOutputType(LookupDatabaseResultOutput{})
 }

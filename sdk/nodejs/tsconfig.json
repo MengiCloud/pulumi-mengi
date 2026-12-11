@@ -19,8 +19,10 @@
         "skipLibCheck": true
     },
     "files": [
+        "cluster.ts",
         "config/index.ts",
         "config/vars.ts",
+        "database.ts",
         "deployment.ts",
         "getCluster.ts",
         "getDatabase.ts",

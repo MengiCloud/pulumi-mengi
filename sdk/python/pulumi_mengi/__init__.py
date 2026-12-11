@@ -6,6 +6,8 @@ import builtins as _builtins
 from . import _utilities
 import typing
 # Export this package's modules as members:
+from .cluster import *
+from .database import *
 from .deployment import *
 from .get_cluster import *
 from .get_database import *
@@ -26,6 +28,22 @@ else:
 _utilities.register(
     resource_modules="""
 [
+ {
+  "pkg": "mengi",
+  "mod": "index/cluster",
+  "fqn": "pulumi_mengi",
+  "classes": {
+   "mengi:index/cluster:Cluster": "Cluster"
+  }
+ },
+ {
+  "pkg": "mengi",
+  "mod": "index/database",
+  "fqn": "pulumi_mengi",
+  "classes": {
+   "mengi:index/database:Database": "Database"
+  }
+ },
  {
   "pkg": "mengi",
   "mod": "index/deployment",

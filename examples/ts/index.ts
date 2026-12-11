@@ -1,7 +1,8 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as mengi from "@mengicloud/pulumi";
 
-// A deployment that reads a password from a secret, on a cluster found by ID.
+// A deployment that reads a password from a secret, and a database, on a
+// cluster found by ID.
 // The API key comes from MENGI_API_KEY, the API URL from MENGI_API_URL.
 const config = new pulumi.Config();
 
@@ -36,9 +37,19 @@ const web = new mengi.Deployment("web", {
 
 const running = mengi.getDeploymentOutput({ id: web.id });
 
+const database = new mengi.Database("database", {
+    name: config.require("databaseName"),
+    clusterId: cluster.id,
+    engine: "postgresql",
+    engineVersion: "17",
+    storageSizeGb: config.requireNumber("databaseStorage"),
+});
+
 export const clusterName = cluster.name;
 export const organizationSlug = organization.slug;
 export const deploymentId = web.id;
 export const runningImage = running.dockerImage;
 export const passwordId = password.id;
 export const tokenId = token.id;
+export const databaseId = database.id;
+export const databaseStatus = database.status;

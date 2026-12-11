@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// An application deployed to a Mengi Cloud cluster, from a container image or a Helm chart. Create and update wait until the deployment runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of the deployment: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `clusterId`, `deploymentType`, `helmRepoUrl` or `helmChartName` replaces the deployment.
+// An application deployed to a Mengi Cloud cluster, from a container image or a Helm chart. Create and update wait until the deployment runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `clusterId`, `deploymentType`, `helmRepoUrl` or `helmChartName` replaces the deployment.
 //
 // ## Example Usage
 //
@@ -31,7 +31,7 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			cfg := config.New(ctx, "")
 //			dbPassword := cfg.Require("dbPassword")
-//			prod, err := mengi.GetCluster(ctx, &mengi.GetClusterArgs{
+//			prod, err := mengi.GetCluster(ctx, &mengi.LookupClusterArgs{
 //				Name: pulumi.StringRef("prod-eu"),
 //			}, nil)
 //			if err != nil {

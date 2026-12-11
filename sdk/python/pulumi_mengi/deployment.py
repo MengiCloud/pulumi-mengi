@@ -1047,7 +1047,7 @@ class Deployment(pulumi.CustomResource):
                  volumes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DeploymentVolumeArgs', 'DeploymentVolumeArgsDict', 'outputs.DeploymentVolume']]]]] = None,
                  __props__=None):
         """
-        An application deployed to a Mengi Cloud cluster, from a container image or a Helm chart. Create and update wait until the deployment runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of the deployment: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `cluster_id`, `deployment_type`, `helm_repo_url` or `helm_chart_name` replaces the deployment.
+        An application deployed to a Mengi Cloud cluster, from a container image or a Helm chart. Create and update wait until the deployment runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `cluster_id`, `deployment_type`, `helm_repo_url` or `helm_chart_name` replaces the deployment.
 
         ## Example Usage
 
@@ -1141,7 +1141,7 @@ class Deployment(pulumi.CustomResource):
                  args: DeploymentArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        An application deployed to a Mengi Cloud cluster, from a container image or a Helm chart. Create and update wait until the deployment runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of the deployment: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `cluster_id`, `deployment_type`, `helm_repo_url` or `helm_chart_name` replaces the deployment.
+        An application deployed to a Mengi Cloud cluster, from a container image or a Helm chart. Create and update wait until the deployment runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `cluster_id`, `deployment_type`, `helm_repo_url` or `helm_chart_name` replaces the deployment.
 
         ## Example Usage
 

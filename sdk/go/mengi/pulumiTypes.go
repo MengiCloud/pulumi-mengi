@@ -13,6 +13,356 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type ClusterTimeouts struct {
+	// How long a create waits for the cluster to run, such as `90m`. Defaults to `60m`.
+	Create *string `pulumi:"create"`
+	// How long a delete waits for the cluster to be gone. Defaults to `30m`.
+	Delete *string `pulumi:"delete"`
+	// How long an update waits for Mengi Cloud to apply the change and an upgrade. Defaults to `60m`. Mengi Cloud goes on applying a change that takes longer, and the next update waits for it again.
+	Update *string `pulumi:"update"`
+}
+
+// ClusterTimeoutsInput is an input type that accepts ClusterTimeoutsArgs and ClusterTimeoutsOutput values.
+// You can construct a concrete instance of `ClusterTimeoutsInput` via:
+//
+//	ClusterTimeoutsArgs{...}
+type ClusterTimeoutsInput interface {
+	pulumi.Input
+
+	ToClusterTimeoutsOutput() ClusterTimeoutsOutput
+	ToClusterTimeoutsOutputWithContext(context.Context) ClusterTimeoutsOutput
+}
+
+type ClusterTimeoutsArgs struct {
+	// How long a create waits for the cluster to run, such as `90m`. Defaults to `60m`.
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// How long a delete waits for the cluster to be gone. Defaults to `30m`.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// How long an update waits for Mengi Cloud to apply the change and an upgrade. Defaults to `60m`. Mengi Cloud goes on applying a change that takes longer, and the next update waits for it again.
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (ClusterTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterTimeouts)(nil)).Elem()
+}
+
+func (i ClusterTimeoutsArgs) ToClusterTimeoutsOutput() ClusterTimeoutsOutput {
+	return i.ToClusterTimeoutsOutputWithContext(context.Background())
+}
+
+func (i ClusterTimeoutsArgs) ToClusterTimeoutsOutputWithContext(ctx context.Context) ClusterTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterTimeoutsOutput)
+}
+
+func (i ClusterTimeoutsArgs) ToClusterTimeoutsPtrOutput() ClusterTimeoutsPtrOutput {
+	return i.ToClusterTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i ClusterTimeoutsArgs) ToClusterTimeoutsPtrOutputWithContext(ctx context.Context) ClusterTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterTimeoutsOutput).ToClusterTimeoutsPtrOutputWithContext(ctx)
+}
+
+// ClusterTimeoutsPtrInput is an input type that accepts ClusterTimeoutsArgs, ClusterTimeoutsPtr and ClusterTimeoutsPtrOutput values.
+// You can construct a concrete instance of `ClusterTimeoutsPtrInput` via:
+//
+//	        ClusterTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ClusterTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToClusterTimeoutsPtrOutput() ClusterTimeoutsPtrOutput
+	ToClusterTimeoutsPtrOutputWithContext(context.Context) ClusterTimeoutsPtrOutput
+}
+
+type clusterTimeoutsPtrType ClusterTimeoutsArgs
+
+func ClusterTimeoutsPtr(v *ClusterTimeoutsArgs) ClusterTimeoutsPtrInput {
+	return (*clusterTimeoutsPtrType)(v)
+}
+
+func (*clusterTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterTimeouts)(nil)).Elem()
+}
+
+func (i *clusterTimeoutsPtrType) ToClusterTimeoutsPtrOutput() ClusterTimeoutsPtrOutput {
+	return i.ToClusterTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *clusterTimeoutsPtrType) ToClusterTimeoutsPtrOutputWithContext(ctx context.Context) ClusterTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterTimeoutsPtrOutput)
+}
+
+type ClusterTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (ClusterTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterTimeouts)(nil)).Elem()
+}
+
+func (o ClusterTimeoutsOutput) ToClusterTimeoutsOutput() ClusterTimeoutsOutput {
+	return o
+}
+
+func (o ClusterTimeoutsOutput) ToClusterTimeoutsOutputWithContext(ctx context.Context) ClusterTimeoutsOutput {
+	return o
+}
+
+func (o ClusterTimeoutsOutput) ToClusterTimeoutsPtrOutput() ClusterTimeoutsPtrOutput {
+	return o.ToClusterTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterTimeoutsOutput) ToClusterTimeoutsPtrOutputWithContext(ctx context.Context) ClusterTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClusterTimeouts) *ClusterTimeouts {
+		return &v
+	}).(ClusterTimeoutsPtrOutput)
+}
+
+// How long a create waits for the cluster to run, such as `90m`. Defaults to `60m`.
+func (o ClusterTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// How long a delete waits for the cluster to be gone. Defaults to `30m`.
+func (o ClusterTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// How long an update waits for Mengi Cloud to apply the change and an upgrade. Defaults to `60m`. Mengi Cloud goes on applying a change that takes longer, and the next update waits for it again.
+func (o ClusterTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type ClusterTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterTimeouts)(nil)).Elem()
+}
+
+func (o ClusterTimeoutsPtrOutput) ToClusterTimeoutsPtrOutput() ClusterTimeoutsPtrOutput {
+	return o
+}
+
+func (o ClusterTimeoutsPtrOutput) ToClusterTimeoutsPtrOutputWithContext(ctx context.Context) ClusterTimeoutsPtrOutput {
+	return o
+}
+
+func (o ClusterTimeoutsPtrOutput) Elem() ClusterTimeoutsOutput {
+	return o.ApplyT(func(v *ClusterTimeouts) ClusterTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterTimeouts
+		return ret
+	}).(ClusterTimeoutsOutput)
+}
+
+// How long a create waits for the cluster to run, such as `90m`. Defaults to `60m`.
+func (o ClusterTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// How long a delete waits for the cluster to be gone. Defaults to `30m`.
+func (o ClusterTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// How long an update waits for Mengi Cloud to apply the change and an upgrade. Defaults to `60m`. Mengi Cloud goes on applying a change that takes longer, and the next update waits for it again.
+func (o ClusterTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
+type DatabaseTimeouts struct {
+	// How long a create waits for the database to run, such as `45m`. Defaults to `30m`.
+	Create *string `pulumi:"create"`
+	// How long a delete waits for the database to be gone. Defaults to `20m`. A destroy reads it from the state, so a new value needs a `pulumi up` first.
+	Delete *string `pulumi:"delete"`
+	// How long an update waits for the database to run again. Defaults to `30m`.
+	Update *string `pulumi:"update"`
+}
+
+// DatabaseTimeoutsInput is an input type that accepts DatabaseTimeoutsArgs and DatabaseTimeoutsOutput values.
+// You can construct a concrete instance of `DatabaseTimeoutsInput` via:
+//
+//	DatabaseTimeoutsArgs{...}
+type DatabaseTimeoutsInput interface {
+	pulumi.Input
+
+	ToDatabaseTimeoutsOutput() DatabaseTimeoutsOutput
+	ToDatabaseTimeoutsOutputWithContext(context.Context) DatabaseTimeoutsOutput
+}
+
+type DatabaseTimeoutsArgs struct {
+	// How long a create waits for the database to run, such as `45m`. Defaults to `30m`.
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// How long a delete waits for the database to be gone. Defaults to `20m`. A destroy reads it from the state, so a new value needs a `pulumi up` first.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// How long an update waits for the database to run again. Defaults to `30m`.
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (DatabaseTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabaseTimeouts)(nil)).Elem()
+}
+
+func (i DatabaseTimeoutsArgs) ToDatabaseTimeoutsOutput() DatabaseTimeoutsOutput {
+	return i.ToDatabaseTimeoutsOutputWithContext(context.Background())
+}
+
+func (i DatabaseTimeoutsArgs) ToDatabaseTimeoutsOutputWithContext(ctx context.Context) DatabaseTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabaseTimeoutsOutput)
+}
+
+func (i DatabaseTimeoutsArgs) ToDatabaseTimeoutsPtrOutput() DatabaseTimeoutsPtrOutput {
+	return i.ToDatabaseTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i DatabaseTimeoutsArgs) ToDatabaseTimeoutsPtrOutputWithContext(ctx context.Context) DatabaseTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabaseTimeoutsOutput).ToDatabaseTimeoutsPtrOutputWithContext(ctx)
+}
+
+// DatabaseTimeoutsPtrInput is an input type that accepts DatabaseTimeoutsArgs, DatabaseTimeoutsPtr and DatabaseTimeoutsPtrOutput values.
+// You can construct a concrete instance of `DatabaseTimeoutsPtrInput` via:
+//
+//	        DatabaseTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type DatabaseTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToDatabaseTimeoutsPtrOutput() DatabaseTimeoutsPtrOutput
+	ToDatabaseTimeoutsPtrOutputWithContext(context.Context) DatabaseTimeoutsPtrOutput
+}
+
+type databaseTimeoutsPtrType DatabaseTimeoutsArgs
+
+func DatabaseTimeoutsPtr(v *DatabaseTimeoutsArgs) DatabaseTimeoutsPtrInput {
+	return (*databaseTimeoutsPtrType)(v)
+}
+
+func (*databaseTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DatabaseTimeouts)(nil)).Elem()
+}
+
+func (i *databaseTimeoutsPtrType) ToDatabaseTimeoutsPtrOutput() DatabaseTimeoutsPtrOutput {
+	return i.ToDatabaseTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *databaseTimeoutsPtrType) ToDatabaseTimeoutsPtrOutputWithContext(ctx context.Context) DatabaseTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabaseTimeoutsPtrOutput)
+}
+
+type DatabaseTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (DatabaseTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabaseTimeouts)(nil)).Elem()
+}
+
+func (o DatabaseTimeoutsOutput) ToDatabaseTimeoutsOutput() DatabaseTimeoutsOutput {
+	return o
+}
+
+func (o DatabaseTimeoutsOutput) ToDatabaseTimeoutsOutputWithContext(ctx context.Context) DatabaseTimeoutsOutput {
+	return o
+}
+
+func (o DatabaseTimeoutsOutput) ToDatabaseTimeoutsPtrOutput() DatabaseTimeoutsPtrOutput {
+	return o.ToDatabaseTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o DatabaseTimeoutsOutput) ToDatabaseTimeoutsPtrOutputWithContext(ctx context.Context) DatabaseTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DatabaseTimeouts) *DatabaseTimeouts {
+		return &v
+	}).(DatabaseTimeoutsPtrOutput)
+}
+
+// How long a create waits for the database to run, such as `45m`. Defaults to `30m`.
+func (o DatabaseTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DatabaseTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// How long a delete waits for the database to be gone. Defaults to `20m`. A destroy reads it from the state, so a new value needs a `pulumi up` first.
+func (o DatabaseTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DatabaseTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// How long an update waits for the database to run again. Defaults to `30m`.
+func (o DatabaseTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DatabaseTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type DatabaseTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (DatabaseTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DatabaseTimeouts)(nil)).Elem()
+}
+
+func (o DatabaseTimeoutsPtrOutput) ToDatabaseTimeoutsPtrOutput() DatabaseTimeoutsPtrOutput {
+	return o
+}
+
+func (o DatabaseTimeoutsPtrOutput) ToDatabaseTimeoutsPtrOutputWithContext(ctx context.Context) DatabaseTimeoutsPtrOutput {
+	return o
+}
+
+func (o DatabaseTimeoutsPtrOutput) Elem() DatabaseTimeoutsOutput {
+	return o.ApplyT(func(v *DatabaseTimeouts) DatabaseTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret DatabaseTimeouts
+		return ret
+	}).(DatabaseTimeoutsOutput)
+}
+
+// How long a create waits for the database to run, such as `45m`. Defaults to `30m`.
+func (o DatabaseTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DatabaseTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// How long a delete waits for the database to be gone. Defaults to `20m`. A destroy reads it from the state, so a new value needs a `pulumi up` first.
+func (o DatabaseTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DatabaseTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// How long an update waits for the database to run again. Defaults to `30m`.
+func (o DatabaseTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DatabaseTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type DeploymentAdditionalPort struct {
 	// Port name: 1 to 15 lower-case letters, digits or `-`, with at least one letter, not starting or ending with `-`, and not `http`. Unset means `port-<port>`.
 	Name *string `pulumi:"name"`
@@ -2910,6 +3260,10 @@ func (o GetDeploymentVolumeArrayOutput) Index(i pulumi.IntInput) GetDeploymentVo
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterTimeoutsInput)(nil)).Elem(), ClusterTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterTimeoutsPtrInput)(nil)).Elem(), ClusterTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseTimeoutsInput)(nil)).Elem(), DatabaseTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseTimeoutsPtrInput)(nil)).Elem(), DatabaseTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentAdditionalPortInput)(nil)).Elem(), DeploymentAdditionalPortArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentAdditionalPortArrayInput)(nil)).Elem(), DeploymentAdditionalPortArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentBackupsInput)(nil)).Elem(), DeploymentBackupsArgs{})
@@ -2942,6 +3296,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentHealthChecksStartupPtrInput)(nil)).Elem(), GetDeploymentHealthChecksStartupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentVolumeInput)(nil)).Elem(), GetDeploymentVolumeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentVolumeArrayInput)(nil)).Elem(), GetDeploymentVolumeArray{})
+	pulumi.RegisterOutputType(ClusterTimeoutsOutput{})
+	pulumi.RegisterOutputType(ClusterTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(DatabaseTimeoutsOutput{})
+	pulumi.RegisterOutputType(DatabaseTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(DeploymentAdditionalPortOutput{})
 	pulumi.RegisterOutputType(DeploymentAdditionalPortArrayOutput{})
 	pulumi.RegisterOutputType(DeploymentBackupsOutput{})

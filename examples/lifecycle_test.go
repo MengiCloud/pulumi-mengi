@@ -10,6 +10,7 @@ import (
 )
 
 const (
+	databaseType   = "mengi:index/database:Database"
 	deploymentType = "mengi:index/deployment:Deployment"
 	secretType     = "mengi:index/secret:Secret"
 )
@@ -26,16 +27,19 @@ func TestAccLifecycle(t *testing.T) {
 			up := p.Up(t)
 			deploymentID := outputString(t, up.Outputs, "deploymentId")
 			passwordID := outputString(t, up.Outputs, "passwordId")
+			databaseID := outputString(t, up.Outputs, "databaseId")
 			for key, want := range map[string]string{
 				"clusterName":      os.Getenv(envAccClusterName),
 				"organizationSlug": os.Getenv(envAccOrganizationSlug),
 				"runningImage":     "nginx:1.27",
+				"databaseStatus":   "running",
 			} {
 				if got := outputString(t, up.Outputs, key); got != want {
 					t.Errorf("output %s = %q, want %q", key, got, want)
 				}
 			}
 			p.wantDeployment(t, deploymentID, "nginx:1.27")
+			p.wantDatabase(t, databaseID, 10)
 			p.wantSecretValue(t, p.passwordName, p.password)
 			p.wantSecretValue(t, p.tokenName, p.token)
 			p.Preview(t, optpreview.Refresh(), optpreview.ExpectNoChanges())
@@ -46,11 +50,13 @@ func TestAccLifecycle(t *testing.T) {
 			newToken := "token-" + randomID(t)
 			p.setSecretConfig(t, "token", newToken)
 			p.SetConfig(t, "tokenVersion", "2")
+			p.SetConfig(t, "databaseStorage", "20")
 			up = p.Up(t)
 			if got := outputString(t, up.Outputs, "runningImage"); got != "nginx:1.28" {
 				t.Errorf("runningImage after the update = %q, want nginx:1.28", got)
 			}
 			p.wantDeployment(t, deploymentID, "nginx:1.28")
+			p.wantDatabase(t, databaseID, 20)
 			p.wantSecretValue(t, p.tokenName, newToken)
 			p.Preview(t, optpreview.Refresh(), optpreview.ExpectNoChanges())
 			p.wantNoPlaintext(t, map[string]string{
@@ -58,10 +64,12 @@ func TestAccLifecycle(t *testing.T) {
 				"the API key": os.Getenv(envAPIKey),
 			})
 
-			// Forget the deployment and the password, then import both.
-			// An import does not read a secret's value, so the next up
-			// sends it once; nothing is created or replaced.
-			for _, r := range []struct{ typ, name string }{{deploymentType, "web"}, {secretType, "password"}} {
+			// Forget the deployment, the database and the password, then
+			// import them. An import does not read a secret's value, so the
+			// next up sends it once; nothing is created or replaced.
+			for _, r := range []struct{ typ, name string }{
+				{deploymentType, "web"}, {databaseType, "database"}, {secretType, "password"},
+			} {
 				res := p.resource(t, r.typ, r.name)
 				if res == nil {
 					t.Fatalf("%s %s is not in the state", r.typ, r.name)
@@ -70,6 +78,7 @@ func TestAccLifecycle(t *testing.T) {
 			}
 			p.Import(t, secretType, "password", passwordID, "")
 			p.Import(t, deploymentType, "web", deploymentID, "")
+			p.Import(t, databaseType, "database", databaseID, "")
 			up = p.Up(t)
 			changes := *up.Summary.ResourceChanges
 			for op, n := range changes {
@@ -82,10 +91,14 @@ func TestAccLifecycle(t *testing.T) {
 			}
 			p.Preview(t, optpreview.Refresh(), optpreview.ExpectNoChanges())
 			p.wantDeployment(t, deploymentID, "nginx:1.28")
+			p.wantDatabase(t, databaseID, 20)
 
 			p.Destroy(t)
 			if _, status := deploymentStatus(t, deploymentID); status != http.StatusNotFound {
 				t.Errorf("deployment %s after destroy: HTTP %d, want 404", deploymentID, status)
+			}
+			if _, status := databaseStatus(t, databaseID); status != http.StatusNotFound {
+				t.Errorf("database %s after destroy: HTTP %d, want 404", databaseID, status)
 			}
 			for _, name := range []string{p.passwordName, p.tokenName} {
 				if status := api(t, secretPath(name), nil); status != http.StatusNotFound {
@@ -97,8 +110,8 @@ func TestAccLifecycle(t *testing.T) {
 }
 
 // TestAccFailedCreateLeavesNothing has the fake worker fail the deployment
-// while its create waits: the up must fail, and neither the state nor the
-// API may keep the deployment.
+// and the database while their creates wait: the up must fail, and neither
+// the state nor the API may keep either.
 func TestAccFailedCreateLeavesNothing(t *testing.T) {
 	for _, lang := range languages {
 		t.Run(lang.name, func(t *testing.T) {
@@ -109,14 +122,25 @@ func TestAccFailedCreateLeavesNothing(t *testing.T) {
 			if err == nil {
 				t.Fatal("up succeeded; the fake worker fails every deployment whose name contains -fail")
 			}
-			if !strings.Contains(err.Error(), "fake worker: the image could not be pulled") {
-				t.Errorf("up failed without the deployment's error: %v", err)
+			for what, reason := range map[string]string{
+				"deployment": "fake worker: the image could not be pulled",
+				"database":   "fake worker: the database did not start",
+			} {
+				if !strings.Contains(err.Error(), reason) {
+					t.Errorf("up failed without the %s's error: %v", what, err)
+				}
 			}
 			if r := p.resource(t, deploymentType, "web"); r != nil {
 				t.Errorf("the failed deployment is in the state as %s", r.ID)
 			}
 			if left := deploymentsNamed(t, p.deploymentName); len(left) > 0 {
 				t.Errorf("the failed deployment is left in the API: %+v", left)
+			}
+			if r := p.resource(t, databaseType, "database"); r != nil {
+				t.Errorf("the failed database is in the state as %s", r.ID)
+			}
+			if left := databasesNamed(t, p.databaseName); len(left) > 0 {
+				t.Errorf("the failed database is left in the API: %+v", left)
 			}
 		})
 	}
@@ -128,6 +152,15 @@ func (p *program) wantDeployment(t *testing.T, id, image string) {
 	if status != http.StatusOK || d.Status != "running" || d.DockerImage != image {
 		t.Errorf("deployment %s: HTTP %d, status %q, image %q; want 200, running, %s",
 			id, status, d.Status, d.DockerImage, image)
+	}
+}
+
+func (p *program) wantDatabase(t *testing.T, id string, storageGB int) {
+	t.Helper()
+	d, status := databaseStatus(t, id)
+	if status != http.StatusOK || d.Status != "running" || d.StorageSizeGB != storageGB {
+		t.Errorf("database %s: HTTP %d, status %q, storage %d GB; want 200, running, %d GB",
+			id, status, d.Status, d.StorageSizeGB, storageGB)
 	}
 }
 
