@@ -1,16 +1,20 @@
 {
     "name": "mengi",
     "displayName": "Mengi Cloud",
-    "description": "Manage Mengi Cloud deployments, secrets and more.",
+    "description": "Manage Mengi Cloud clusters, deployments, databases and secrets.",
     "keywords": [
         "mengi",
         "kubernetes",
+        "containers",
+        "databases",
+        "paas",
         "category/cloud"
     ],
     "homepage": "https://mengi.cloud",
     "license": "MPL-2.0",
     "attribution": "This Pulumi package is based on the [`mengi` Terraform Provider](https://github.com/MengiCloud/terraform-provider-mengi).",
     "repository": "https://github.com/MengiCloud/pulumi-mengi",
+    "logoUrl": "https://raw.githubusercontent.com/MengiCloud/pulumi-mengi/main/assets/logo.svg",
     "pluginDownloadURL": "github://api.github.com/MengiCloud/pulumi-mengi",
     "publisher": "Mengi Cloud",
     "meta": {
@@ -31,7 +35,7 @@
         },
         "nodejs": {
             "packageName": "@mengicloud/pulumi",
-            "packageDescription": "Manage Mengi Cloud deployments, secrets and more.",
+            "packageDescription": "Manage Mengi Cloud clusters, deployments, databases and secrets.",
             "readme": "\u003e This provider is a derived work of the [Terraform Provider](https://github.com/MengiCloud/terraform-provider-mengi)\n\u003e distributed under [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/). If you encounter a bug or missing feature,\n\u003e first check the [`pulumi-mengi` repo](https://github.com/MengiCloud/pulumi-mengi/issues); however, if that doesn't turn up anything,\n\u003e please consult the source [`terraform-provider-mengi` repo](https://github.com/MengiCloud/terraform-provider-mengi/issues).",
             "compatibility": "tfbridge20",
             "disableUnionOutputTypes": true
