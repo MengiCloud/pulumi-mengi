@@ -59,12 +59,18 @@ var pulumiWording = []struct{ from, to string }{
 	},
 	// mengi_deployment and mengi_database, resource and data source
 	{"such as `mengi_secret.example.key`.", "such as the `key` of a secret."},
-	// The bridge drops the state of a create that fails, so a deployment
-	// whose delete failed too is no longer in the stack.
+	// The bridge drops the state of a create that fails, so a deployment,
+	// database or cluster whose delete failed too is no longer in the stack.
 	{
 		"A create that fails deletes what it created and reports the reason.",
 		"A create that fails deletes what it created and reports the reason. If that delete fails too, the " +
 			"error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it " +
+			"before running `pulumi up` again.",
+	},
+	{
+		"a create that fails deletes the cluster and reports the reason.",
+		"a create that fails deletes the cluster and reports the reason. If that delete fails too, the error " +
+			"says so and the stack keeps nothing of it: find the cluster in Mengi Cloud and import or delete it " +
 			"before running `pulumi up` again.",
 	},
 	// The example reads var.db_password without declaring it, which the
