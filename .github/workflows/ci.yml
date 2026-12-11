@@ -74,8 +74,17 @@ jobs:
       - name: Build the provider plugin and every SDK
         run: make build
 
-  acceptance:
+  # The reusable workflow reports its checks as "acceptance-run / ..."; the
+  # plain job below reports the "acceptance" check the branch rule requires.
+  acceptance-run:
     if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && !github.event.pull_request.draft) }}
     uses: ./.github/workflows/acceptance.yml
     secrets:
       MENGICLOUD_READ_TOKEN: ${{ secrets.MENGICLOUD_READ_TOKEN }}
+
+  acceptance:
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && !github.event.pull_request.draft) }}
+    needs: acceptance-run
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "acceptance passed"
