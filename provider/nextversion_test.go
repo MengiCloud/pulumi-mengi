@@ -18,6 +18,7 @@ func TestNextVersion(t *testing.T) {
 	repo := t.TempDir()
 	for _, file := range []string{
 		"scripts/next-version.sh",
+		"scripts/release/check-later-releases.sh",
 		"provider/go.mod",
 		"provider/go.sum",
 		"provider/cmd/pulumi-resource-mengi/schema.json",
@@ -94,6 +95,32 @@ func TestNextVersion(t *testing.T) {
 	git("tag", "v1.9.0-rc.1", "HEAD~1")
 	git("tag", "v3.0.0", "HEAD~1")
 	next("v2.0.0")
+
+	// The in-lock guard refuses a completed later release: a vX.Y.Z tag
+	// with its sdk/vX.Y.Z tag on the same commit, not merged into HEAD. An
+	// unpaired sdk/v* ref is not a completed release and must not block one.
+	laterRelease := func(wantErr string) {
+		t.Helper()
+		cmd := exec.Command("scripts/release/check-later-releases.sh")
+		cmd.Dir = repo
+		var out bytes.Buffer
+		cmd.Stdout, cmd.Stderr = &out, &out
+		err := cmd.Run()
+		if wantErr == "" && err != nil {
+			t.Errorf("check-later-releases.sh: %v\n%s", err, out.String())
+		}
+		if wantErr != "" && (err == nil || !strings.Contains(out.String(), wantErr)) {
+			t.Errorf("check-later-releases.sh = %v\n%s, want an error naming %s", err, out.String(), wantErr)
+		}
+	}
+	git("checkout", "-q", "-b", "later", "HEAD~1")
+	commit("a later commit")
+	git("tag", "sdk/v9.9.9")
+	git("tag", "v9.9.9")
+	git("checkout", "-q", "-")
+	laterRelease("v9.9.9")
+	git("tag", "-d", "v9.9.9")
+	laterRelease("")
 
 	// A shallow clone has not the tags of earlier commits.
 	shallow := filepath.Join(t.TempDir(), "shallow")

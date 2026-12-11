@@ -291,8 +291,9 @@ jobs:
           if [ "$(git rev-parse -q --verify "refs/tags/sdk/$TAG^{commit}" || true)" = "$(git rev-parse HEAD)" ]; then
             fail "$TAG is released already."
           fi
-          later=$(git tag --list 'sdk/v*' --no-merged HEAD | tr '\n' ' ')
-          [ -z "$later" ] || fail "${later}released from a later commit: release main again."
+          # A completed later release (a vX.Y.Z tag with its sdk/ tag on the
+          # same commit) blocks this one; an unpaired sdk/v* ref does not.
+          scripts/release/check-later-releases.sh || exit 1
           now=$(scripts/next-version.sh 2> /dev/null) || fail "scripts/next-version.sh failed."
           [ "$now" = "$TAG" ] || fail "A release came first: the changes now call for $now, not $TAG. Release again."
       # The checkout keeps no token; each push alone gets one, so no other
