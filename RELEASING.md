@@ -7,10 +7,11 @@ last release. Nobody picks the number.
 ## How a release goes
 
 1. Actions, Release, Run workflow on `main`, with "dry run" ticked (the
-   default). The run's summary shows the version and every change since the
-   last release. It builds the plugin archives and the packages of that
-   version, checks them, and runs the lifecycle tests in `examples/` against
-   them. Pull requests to `main` run the same dry run.
+   default). The run's summary shows the version and every change the version
+   comparison found since the last release (schema changes); for anything
+   else, read the commits on GitHub. It builds the plugin archives and the
+   packages of that version, checks them, and runs the lifecycle tests in
+   `examples/` against them. Pull requests to `main` run the same dry run.
 2. Run it again on `main` with "dry run" unticked. It builds and checks the
    same, then the release job waits in the environment `release`: approve
    it there.
