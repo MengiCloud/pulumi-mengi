@@ -9,52 +9,6 @@ import * as utilities from "./utilities";
 /**
  * An application deployed to a Mengi Cloud cluster, from a container image or a Helm chart. Create and update wait until the deployment runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `clusterId`, `deploymentType`, `helmRepoUrl` or `helmChartName` replaces the deployment.
  *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as mengi from "@mengicloud/pulumi";
- *
- * const config = new pulumi.Config();
- * const dbPassword = config.require("dbPassword");
- * const prod = mengi.getCluster({
- *     name: "prod-eu",
- * });
- * const dbPasswordSecret = new mengi.Secret("db_password", {
- *     name: "DB_PASSWORD",
- *     organizationId: prod.then(prod => prod.organizationId),
- *     value: dbPassword,
- * });
- * const web = new mengi.Deployment("web", {
- *     name: "web",
- *     clusterId: prod.then(prod => prod.id),
- *     dockerImage: "ghcr.io/example/web:1.4.2",
- *     containerPort: 8080,
- *     replicas: 2,
- *     environmentVariables: [
- *         {
- *             name: "LOG_LEVEL",
- *             value: "info",
- *         },
- *         {
- *             name: "DB_PASSWORD",
- *             secretRef: dbPasswordSecret.key,
- *         },
- *     ],
- *     volumes: [{
- *         path: "/data",
- *         sizeGb: 10,
- *     }],
- *     healthChecks: {
- *         readiness: {
- *             type: "http",
- *             path: "/healthz",
- *         },
- *     },
- *     customDomain: "www.example.com",
- * });
- * ```
- *
  * ## Import
  *
  * The `pulumi import` command can be used, for example:

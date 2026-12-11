@@ -1049,48 +1049,6 @@ class Deployment(pulumi.CustomResource):
         """
         An application deployed to a Mengi Cloud cluster, from a container image or a Helm chart. Create and update wait until the deployment runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `cluster_id`, `deployment_type`, `helm_repo_url` or `helm_chart_name` replaces the deployment.
 
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumi_mengi as mengi
-
-        config = pulumi.Config()
-        db_password = config.require("dbPassword")
-        prod = mengi.get_cluster(name="prod-eu")
-        db_password_secret = mengi.Secret("db_password",
-            name="DB_PASSWORD",
-            organization_id=prod.organization_id,
-            value=db_password)
-        web = mengi.Deployment("web",
-            name="web",
-            cluster_id=prod.id,
-            docker_image="ghcr.io/example/web:1.4.2",
-            container_port=8080,
-            replicas=2,
-            environment_variables=[
-                {
-                    "name": "LOG_LEVEL",
-                    "value": "info",
-                },
-                {
-                    "name": "DB_PASSWORD",
-                    "secret_ref": db_password_secret.key,
-                },
-            ],
-            volumes=[{
-                "path": "/data",
-                "size_gb": 10,
-            }],
-            health_checks={
-                "readiness": {
-                    "type": "http",
-                    "path": "/healthz",
-                },
-            },
-            custom_domain="www.example.com")
-        ```
-
         ## Import
 
         The `pulumi import` command can be used, for example:
@@ -1142,48 +1100,6 @@ class Deployment(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         An application deployed to a Mengi Cloud cluster, from a container image or a Helm chart. Create and update wait until the deployment runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `cluster_id`, `deployment_type`, `helm_repo_url` or `helm_chart_name` replaces the deployment.
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumi_mengi as mengi
-
-        config = pulumi.Config()
-        db_password = config.require("dbPassword")
-        prod = mengi.get_cluster(name="prod-eu")
-        db_password_secret = mengi.Secret("db_password",
-            name="DB_PASSWORD",
-            organization_id=prod.organization_id,
-            value=db_password)
-        web = mengi.Deployment("web",
-            name="web",
-            cluster_id=prod.id,
-            docker_image="ghcr.io/example/web:1.4.2",
-            container_port=8080,
-            replicas=2,
-            environment_variables=[
-                {
-                    "name": "LOG_LEVEL",
-                    "value": "info",
-                },
-                {
-                    "name": "DB_PASSWORD",
-                    "secret_ref": db_password_secret.key,
-                },
-            ],
-            volumes=[{
-                "path": "/data",
-                "size_gb": 10,
-            }],
-            health_checks={
-                "readiness": {
-                    "type": "http",
-                    "path": "/healthz",
-                },
-            },
-            custom_domain="www.example.com")
-        ```
 
         ## Import
 
