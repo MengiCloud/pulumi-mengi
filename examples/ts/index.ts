@@ -41,7 +41,7 @@ const database = new mengi.Database("database", {
     name: config.require("databaseName"),
     clusterId: cluster.id,
     engine: "postgresql",
-    engineVersion: "17",
+    engineVersion: config.require("databaseEngineVersion"),
     storageSizeGb: config.requireNumber("databaseStorage"),
 });
 

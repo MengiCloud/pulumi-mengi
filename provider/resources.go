@@ -39,6 +39,13 @@ func clusterInfo() *tfbridge.ResourceInfo {
 	}
 }
 
+// databaseInfo replaces a database delete-first, like a cluster: the new
+// database keeps the name, which the API allows only once per organization,
+// and Pulumi replaces create-first by default.
+func databaseInfo() *tfbridge.ResourceInfo {
+	return &tfbridge.ResourceInfo{DeleteBeforeReplace: true}
+}
+
 // Provider maps the Terraform provider to the Pulumi package mengi: each
 // mengi_<name> resource becomes mengi:index:<Name>, each data source
 // mengi:index:get<Name>.
@@ -49,8 +56,9 @@ func Provider() tfbridge.ProviderInfo {
 		DisplayName:       "Mengi Cloud",
 		Publisher:         "Mengi Cloud",
 		Version:           Version,
-		Description:       "Manage Mengi Cloud deployments, secrets and more.",
-		Keywords:          []string{"mengi", "kubernetes", "category/cloud"},
+		Description:       "Manage Mengi Cloud clusters, deployments, databases and secrets.",
+		Keywords:          []string{"mengi", "kubernetes", "containers", "databases", "paas", "category/cloud"},
+		LogoURL:           "https://raw.githubusercontent.com/MengiCloud/pulumi-mengi/main/assets/logo.svg",
 		License:           "MPL-2.0",
 		Homepage:          "https://mengi.cloud",
 		Repository:        "https://github.com/MengiCloud/pulumi-mengi",
@@ -65,6 +73,7 @@ func Provider() tfbridge.ProviderInfo {
 		Resources: map[string]*tfbridge.ResourceInfo{
 			"mengi_deployment": {Fields: deploymentFields()},
 			"mengi_cluster":    clusterInfo(),
+			"mengi_database":   databaseInfo(),
 		},
 		DataSources: map[string]*tfbridge.DataSourceInfo{
 			"mengi_deployment": {Fields: deploymentFields()},

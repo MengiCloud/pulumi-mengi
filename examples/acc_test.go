@@ -186,15 +186,16 @@ func newProgram(t *testing.T, lang language, suffix string) *program {
 		token:          "token-" + randomID(t),
 	}
 	for key, value := range map[string]string{
-		"clusterId":       os.Getenv(envAccClusterID),
-		"organizationId":  os.Getenv(envAccOrganizationID),
-		"deploymentName":  p.deploymentName,
-		"databaseName":    p.databaseName,
-		"databaseStorage": "10",
-		"passwordName":    p.passwordName,
-		"tokenName":       p.tokenName,
-		"image":           "nginx:1.27",
-		"tokenVersion":    "1",
+		"clusterId":             os.Getenv(envAccClusterID),
+		"organizationId":        os.Getenv(envAccOrganizationID),
+		"deploymentName":        p.deploymentName,
+		"databaseName":          p.databaseName,
+		"databaseStorage":       "10",
+		"databaseEngineVersion": "17",
+		"passwordName":          p.passwordName,
+		"tokenName":             p.tokenName,
+		"image":                 "nginx:1.27",
+		"tokenVersion":          "1",
 	} {
 		p.SetConfig(t, key, value)
 	}
@@ -327,6 +328,7 @@ type apiDatabase struct {
 	ID            string `json:"id"`
 	Name          string `json:"name"`
 	Status        string `json:"status"`
+	EngineVersion string `json:"engine_version"`
 	StorageSizeGB int    `json:"storage_size_gb"`
 }
 
