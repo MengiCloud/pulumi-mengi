@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A Kubernetes cluster in Mengi Cloud. Create waits until the cluster runs; a create that fails deletes the cluster and reports the reason. The node settings, the maintenance window, the component bundle and the DNS credential change in place, and an update waits until Mengi Cloud has applied the change. A change that fails or does not finish in time leaves the settings from before it in the state, so it shows as a change again and the next update tries it again. Raising `kubernetesMinor` by one upgrades the cluster, after any other change. Changing `name`, `organizationId`, `cloudProvider`, `region`, `tier`, `cloudCredentialId` or `multiRegion` replaces the cluster. Shared clusters are not managed by this resource.
+// A Kubernetes cluster in Mengi Cloud. Create waits until the cluster runs; a create that fails deletes the cluster and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find the cluster in Mengi Cloud and import or delete it before running `pulumi up` again. The node settings, the maintenance window, the component bundle and the DNS credential change in place, and an update waits until Mengi Cloud has applied the change. A change that fails or does not finish in time leaves the settings from before it in the state, so it shows as a change again and the next update tries it again. Raising `kubernetesMinor` by one upgrades the cluster, after any other change. Changing `name`, `organizationId`, `cloudProvider`, `region`, `tier`, `cloudCredentialId` or `multiRegion` replaces the cluster. Shared clusters are not managed by this resource.
 //
 // ## Example Usage
 //
@@ -81,11 +81,11 @@ type Cluster struct {
 	// ID of a validated DNS credential whose domain the cluster manages DNS records in. Unset, none: removing it detaches the credential.
 	DnsCredentialId pulumi.StringPtrOutput `pulumi:"dnsCredentialId"`
 	// Fixed IP address the cluster's outbound traffic comes from, when it has one.
-	EgressIp pulumi.StringOutput `pulumi:"egressIp"`
+	EgressIp pulumi.StringPtrOutput `pulumi:"egressIp"`
 	// URL of the cluster's Kubernetes API server, from `kubeconfig`.
-	Endpoint pulumi.StringOutput `pulumi:"endpoint"`
+	Endpoint pulumi.StringPtrOutput `pulumi:"endpoint"`
 	// Kubeconfig with administrator access to the cluster; null until it has one, and when the API key's user is not an administrator of the cluster's organization.
-	Kubeconfig pulumi.StringOutput `pulumi:"kubeconfig"`
+	Kubeconfig pulumi.StringPtrOutput `pulumi:"kubeconfig"`
 	// Kubernetes minor version, such as `1.36`. Unset at create, the cloud provider's default. Setting it to the next minor version upgrades the cluster: one minor version at a time, never down. It changes once an upgrade completes.
 	KubernetesMinor pulumi.StringOutput `pulumi:"kubernetesMinor"`
 	// Kubernetes release the cluster was built with or last upgraded to, as its cloud provider names it.
@@ -461,18 +461,18 @@ func (o ClusterOutput) DnsCredentialId() pulumi.StringPtrOutput {
 }
 
 // Fixed IP address the cluster's outbound traffic comes from, when it has one.
-func (o ClusterOutput) EgressIp() pulumi.StringOutput {
-	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.EgressIp }).(pulumi.StringOutput)
+func (o ClusterOutput) EgressIp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.EgressIp }).(pulumi.StringPtrOutput)
 }
 
 // URL of the cluster's Kubernetes API server, from `kubeconfig`.
-func (o ClusterOutput) Endpoint() pulumi.StringOutput {
-	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.Endpoint }).(pulumi.StringOutput)
+func (o ClusterOutput) Endpoint() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.Endpoint }).(pulumi.StringPtrOutput)
 }
 
 // Kubeconfig with administrator access to the cluster; null until it has one, and when the API key's user is not an administrator of the cluster's organization.
-func (o ClusterOutput) Kubeconfig() pulumi.StringOutput {
-	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.Kubeconfig }).(pulumi.StringOutput)
+func (o ClusterOutput) Kubeconfig() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.Kubeconfig }).(pulumi.StringPtrOutput)
 }
 
 // Kubernetes minor version, such as `1.36`. Unset at create, the cloud provider's default. Setting it to the next minor version upgrades the cluster: one minor version at a time, never down. It changes once an upgrade completes.

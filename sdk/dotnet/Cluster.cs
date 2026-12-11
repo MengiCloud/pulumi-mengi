@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Mengi
 {
     /// <summary>
-    /// A Kubernetes cluster in Mengi Cloud. Create waits until the cluster runs; a create that fails deletes the cluster and reports the reason. The node settings, the maintenance window, the component bundle and the DNS credential change in place, and an update waits until Mengi Cloud has applied the change. A change that fails or does not finish in time leaves the settings from before it in the state, so it shows as a change again and the next update tries it again. Raising `KubernetesMinor` by one upgrades the cluster, after any other change. Changing `Name`, `OrganizationId`, `CloudProvider`, `Region`, `Tier`, `CloudCredentialId` or `MultiRegion` replaces the cluster. Shared clusters are not managed by this resource.
+    /// A Kubernetes cluster in Mengi Cloud. Create waits until the cluster runs; a create that fails deletes the cluster and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find the cluster in Mengi Cloud and import or delete it before running `pulumi up` again. The node settings, the maintenance window, the component bundle and the DNS credential change in place, and an update waits until Mengi Cloud has applied the change. A change that fails or does not finish in time leaves the settings from before it in the state, so it shows as a change again and the next update tries it again. Raising `KubernetesMinor` by one upgrades the cluster, after any other change. Changing `Name`, `OrganizationId`, `CloudProvider`, `Region`, `Tier`, `CloudCredentialId` or `MultiRegion` replaces the cluster. Shared clusters are not managed by this resource.
     /// 
     /// ## Example Usage
     /// 
@@ -97,19 +97,19 @@ namespace Pulumi.Mengi
         /// Fixed IP address the cluster's outbound traffic comes from, when it has one.
         /// </summary>
         [Output("egressIp")]
-        public Output<string> EgressIp { get; private set; } = null!;
+        public Output<string?> EgressIp { get; private set; } = null!;
 
         /// <summary>
         /// URL of the cluster's Kubernetes API server, from `Kubeconfig`.
         /// </summary>
         [Output("endpoint")]
-        public Output<string> Endpoint { get; private set; } = null!;
+        public Output<string?> Endpoint { get; private set; } = null!;
 
         /// <summary>
         /// Kubeconfig with administrator access to the cluster; null until it has one, and when the API key's user is not an administrator of the cluster's organization.
         /// </summary>
         [Output("kubeconfig")]
-        public Output<string> Kubeconfig { get; private set; } = null!;
+        public Output<string?> Kubeconfig { get; private set; } = null!;
 
         /// <summary>
         /// Kubernetes minor version, such as `1.36`. Unset at create, the cloud provider's default. Setting it to the next minor version upgrades the cluster: one minor version at a time, never down. It changes once an upgrade completes.
