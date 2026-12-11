@@ -17,8 +17,9 @@ const (
 )
 
 // TestAccLifecycle runs each SDK's program through create, a refresh that
-// finds nothing to change, an update, an import of what it created, and a
-// destroy, checking each step against the API.
+// finds nothing to change, an update, a replacement of the database, an
+// import of what it created, and a destroy, checking each step against the
+// API.
 func TestAccLifecycle(t *testing.T) {
 	for _, lang := range languages {
 		t.Run(lang.name, func(t *testing.T) {
@@ -60,6 +61,24 @@ func TestAccLifecycle(t *testing.T) {
 			p.wantDeployment(t, deploymentID, "nginx:1.28")
 			p.wantDatabase(t, databaseID, 20)
 			p.wantSecretValue(t, p.tokenName, newToken)
+			p.Preview(t, optpreview.Refresh(), optpreview.ExpectNoChanges())
+			// engineVersion replaces the database, which keeps its name: the
+			// API allows a name once per organization, so the old database
+			// must be gone before the new one is created.
+			p.SetConfig(t, "databaseEngineVersion", "16")
+			up = p.Up(t)
+			replacedID := outputString(t, up.Outputs, "databaseId")
+			if replacedID == databaseID {
+				t.Errorf("databaseId after changing engineVersion is still %s, want a new database", databaseID)
+			}
+			if _, status := databaseStatus(t, databaseID); status != http.StatusNotFound {
+				t.Errorf("replaced database %s: HTTP %d, want 404", databaseID, status)
+			}
+			databaseID = replacedID
+			p.wantDatabase(t, databaseID, 20)
+			if d, _ := databaseStatus(t, databaseID); d.Name != p.databaseName || d.EngineVersion != "16" {
+				t.Errorf("database %s is %q on version %q, want %q on 16", databaseID, d.Name, d.EngineVersion, p.databaseName)
+			}
 			p.Preview(t, optpreview.Refresh(), optpreview.ExpectNoChanges())
 			p.wantNoPlaintext(t, map[string]string{
 				"the password": p.password, "the first token": p.token, "the second token": newToken,

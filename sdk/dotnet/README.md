@@ -1,1 +1,1 @@
-Manage Mengi Cloud deployments, secrets and more.
+Manage Mengi Cloud clusters, deployments, databases and secrets.

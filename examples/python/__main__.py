@@ -33,7 +33,7 @@ database = mengi.Database(
     name=config.require("databaseName"),
     cluster_id=cluster.id,
     engine="postgresql",
-    engine_version="17",
+    engine_version=config.require("databaseEngineVersion"),
     storage_size_gb=config.require_int("databaseStorage"),
 )
 

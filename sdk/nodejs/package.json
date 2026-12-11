@@ -1,10 +1,13 @@
 {
     "name": "@mengicloud/pulumi",
     "version": "${VERSION}",
-    "description": "Manage Mengi Cloud deployments, secrets and more.",
+    "description": "Manage Mengi Cloud clusters, deployments, databases and secrets.",
     "keywords": [
         "mengi",
         "kubernetes",
+        "containers",
+        "databases",
+        "paas",
         "category/cloud"
     ],
     "homepage": "https://mengi.cloud",
