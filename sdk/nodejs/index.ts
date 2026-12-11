@@ -10,6 +10,11 @@ export type Cluster = import("./cluster").Cluster;
 export const Cluster: typeof import("./cluster").Cluster = null as any;
 utilities.lazyLoad(exports, ["Cluster"], () => require("./cluster"));
 
+export { DatabaseArgs, DatabaseState } from "./database";
+export type Database = import("./database").Database;
+export const Database: typeof import("./database").Database = null as any;
+utilities.lazyLoad(exports, ["Database"], () => require("./database"));
+
 export { DeploymentArgs, DeploymentState } from "./deployment";
 export type Deployment = import("./deployment").Deployment;
 export const Deployment: typeof import("./deployment").Deployment = null as any;
@@ -59,6 +64,8 @@ const _module = {
         switch (type) {
             case "mengi:index/cluster:Cluster":
                 return new Cluster(name, <any>undefined, { urn })
+            case "mengi:index/database:Database":
+                return new Database(name, <any>undefined, { urn })
             case "mengi:index/deployment:Deployment":
                 return new Deployment(name, <any>undefined, { urn })
             case "mengi:index/secret:Secret":
@@ -69,6 +76,7 @@ const _module = {
     },
 };
 pulumi.runtime.registerResourceModule("mengi", "index/cluster", _module)
+pulumi.runtime.registerResourceModule("mengi", "index/database", _module)
 pulumi.runtime.registerResourceModule("mengi", "index/deployment", _module)
 pulumi.runtime.registerResourceModule("mengi", "index/secret", _module)
 pulumi.runtime.registerResourcePackage("mengi", {

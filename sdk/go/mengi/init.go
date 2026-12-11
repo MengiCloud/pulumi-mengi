@@ -23,6 +23,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "mengi:index/cluster:Cluster":
 		r = &Cluster{}
+	case "mengi:index/database:Database":
+		r = &Database{}
 	case "mengi:index/deployment:Deployment":
 		r = &Deployment{}
 	case "mengi:index/secret:Secret":
@@ -61,6 +63,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"mengi",
 		"index/cluster",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"mengi",
+		"index/database",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

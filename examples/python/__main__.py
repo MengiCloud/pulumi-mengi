@@ -1,4 +1,5 @@
-"""A deployment that reads a password from a secret, on a cluster found by ID.
+"""A deployment that reads a password from a secret, and a database, on a
+cluster found by ID.
 
 The API key comes from MENGI_API_KEY, the API URL from MENGI_API_URL.
 """
@@ -41,9 +42,20 @@ web = mengi.Deployment(
 
 running = mengi.get_deployment_output(id=web.id)
 
+database = mengi.Database(
+    "database",
+    name=config.require("databaseName"),
+    cluster_id=cluster.id,
+    engine="postgresql",
+    engine_version="17",
+    storage_size_gb=config.require_int("databaseStorage"),
+)
+
 pulumi.export("clusterName", cluster.name)
 pulumi.export("organizationSlug", organization.slug)
 pulumi.export("deploymentId", web.id)
 pulumi.export("runningImage", running.docker_image)
 pulumi.export("passwordId", password.id)
 pulumi.export("tokenId", token.id)
+pulumi.export("databaseId", database.id)
+pulumi.export("databaseStatus", database.status)
