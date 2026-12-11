@@ -83,8 +83,14 @@ jobs:
       MENGICLOUD_READ_TOKEN: ${{ secrets.MENGICLOUD_READ_TOKEN }}
 
   acceptance:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && !github.event.pull_request.draft) }}
+    if: ${{ always() && (github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && !github.event.pull_request.draft)) }}
     needs: acceptance-run
     runs-on: ubuntu-latest
     steps:
-      - run: echo "acceptance passed"
+      - run: |
+          result=${{ needs.acceptance-run.result }}
+          if [ "$result" = failure ] || [ "$result" = cancelled ]; then
+            echo "::error::acceptance-run $result"
+            exit 1
+          fi
+          echo "acceptance $result"

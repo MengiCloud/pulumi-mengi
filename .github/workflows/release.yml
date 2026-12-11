@@ -156,7 +156,7 @@ jobs:
             <PropertyGroup>
               <OutputType>Exe</OutputType>
               <TargetFramework>net8.0</TargetFramework>
-              <RestoreAdditionalProjectSources>$PWD/dist</RestoreAdditionalProjectSources>
+              <RestoreSources>$PWD/dist</RestoreSources>
             </PropertyGroup>
             <ItemGroup>
               <PackageReference Include="Pulumi.Mengi" Version="[${TAG#v}]" />
