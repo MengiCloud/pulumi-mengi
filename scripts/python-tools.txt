@@ -1,0 +1,3 @@
+# The Python tools make build_python and the release workflow run.
+build==1.6.1
+twine==7.0.0

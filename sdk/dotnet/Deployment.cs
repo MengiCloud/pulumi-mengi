@@ -12,6 +12,72 @@ namespace Pulumi.Mengi
     /// <summary>
     /// An application deployed to a Mengi Cloud cluster, from a container image or a Helm chart. Create and update wait until the deployment runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `ClusterId`, `DeploymentType`, `HelmRepoUrl` or `HelmChartName` replaces the deployment.
     /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Mengi = Pulumi.Mengi;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var config = new Config();
+    ///     var dbPassword = config.Require("dbPassword");
+    ///     var prod = Mengi.GetCluster.Invoke(new()
+    ///     {
+    ///         Name = "prod-eu",
+    ///     });
+    /// 
+    ///     var dbPasswordSecret = new Mengi.Secret("db_password", new()
+    ///     {
+    ///         Name = "DB_PASSWORD",
+    ///         OrganizationId = prod.Apply(getClusterResult =&gt; getClusterResult.OrganizationId),
+    ///         Value = dbPassword,
+    ///     });
+    /// 
+    ///     var web = new Mengi.Deployment("web", new()
+    ///     {
+    ///         Name = "web",
+    ///         ClusterId = prod.Apply(getClusterResult =&gt; getClusterResult.Id),
+    ///         DockerImage = "ghcr.io/example/web:1.4.2",
+    ///         ContainerPort = 8080,
+    ///         Replicas = 2,
+    ///         EnvironmentVariables = new[]
+    ///         {
+    ///             new Mengi.Inputs.DeploymentEnvironmentVariableArgs
+    ///             {
+    ///                 Name = "LOG_LEVEL",
+    ///                 Value = "info",
+    ///             },
+    ///             new Mengi.Inputs.DeploymentEnvironmentVariableArgs
+    ///             {
+    ///                 Name = "DB_PASSWORD",
+    ///                 SecretRef = dbPasswordSecret.Key,
+    ///             },
+    ///         },
+    ///         Volumes = new[]
+    ///         {
+    ///             new Mengi.Inputs.DeploymentVolumeArgs
+    ///             {
+    ///                 Path = "/data",
+    ///                 SizeGb = 10,
+    ///             },
+    ///         },
+    ///         HealthChecks = new Mengi.Inputs.DeploymentHealthChecksArgs
+    ///         {
+    ///             Readiness = new Mengi.Inputs.DeploymentHealthChecksReadinessArgs
+    ///             {
+    ///                 Type = "http",
+    ///                 Path = "/healthz",
+    ///             },
+    ///         },
+    ///         CustomDomain = "www.example.com",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Import
     /// 
     /// The `pulumi import` command can be used, for example:

@@ -1,0 +1,369 @@
+name: Release
+
+# Releases the provider plugin and the SDK packages, versioned by
+# scripts/next-version.sh from what changed since the last release
+# (RELEASING.md).
+#
+# Every run builds the plugin archives and the packages of the version the
+# next release gets, checks them, and runs the lifecycle tests in examples/
+# against them (acceptance.yml). A pull request to main, or a run of this
+# workflow with dry_run (the default), stops there and publishes nothing.
+# GitHub runs a workflow_dispatch only of a workflow on main, so a pull
+# request, draft or not, is where a change to this workflow is proven.
+#
+# A run with dry_run unset, from main, or a pushed vX.Y.Z tag on main, is a
+# release. Once those checks pass it waits in the environment "release" for
+# approval, then tags vX.Y.Z, puts the plugin archives on the GitHub release
+# of the tag, publishes to npm, PyPI and NuGet through trusted publishing (no
+# publish token is stored), and last tags sdk/vX.Y.Z, the Go SDK's module in
+# sdk/, which also marks the release complete. A pushed tag must be the
+# version the changes call for, so that a breaking change cannot ship as a
+# patch. Tags this workflow pushes start no other run. A failed release is
+# finished by rerunning it: what was already released is left as it is.
+#
+# Never trigger on pull_request_target: it hands secrets to code from a fork.
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review]
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Build and check everything, publish nothing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+# A newer push to a pull request cancels its dry run; nothing else does.
+concurrency:
+  group: release-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  GORELEASER_VERSION: v2.20.5
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      version: ${{ steps.next.outputs.version }}
+      mode: ${{ steps.next.outputs.mode }}
+    steps:
+      # Every tag and main, to find the last release and check a new one.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+        with:
+          go-version-file: provider/go.mod
+          cache-dependency-path: '**/go.sum'
+      - id: next
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          version=$(scripts/next-version.sh 2> changes.txt) || { cat changes.txt >&2; exit 1; }
+          cat changes.txt
+          if [ "$GITHUB_EVENT_NAME" = push ] || { [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ "$DRY_RUN" = false ]; }; then
+            mode=release
+          else
+            mode=dry-run
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          {
+            echo "## $version ($mode)"
+            echo '```'
+            cat changes.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Check the version
+        env:
+          TAG: ${{ steps.next.outputs.version }}
+          MODE: ${{ steps.next.outputs.mode }}
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          # Go wants a module's major version from v2 on in its path.
+          major=${TAG#v}
+          major=${major%%.*}
+          if [ "$major" -ge 2 ] && ! grep -qx "module github.com/MengiCloud/pulumi-mengi/sdk/v$major" sdk/go.mod; then
+            fail "$TAG needs module path github.com/MengiCloud/pulumi-mengi/sdk/v$major in sdk/go.mod (RELEASING.md)."
+          fi
+          [ "$MODE" = release ] || exit 0
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ "$GITHUB_REF" != refs/heads/main ]; then
+            fail "A release runs from main, not $GITHUB_REF_NAME."
+          fi
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF_NAME" != "$TAG" ]; then
+            fail "The changes since the last release call for $TAG, not $GITHUB_REF_NAME: delete the tag and release with this workflow."
+          fi
+          git merge-base --is-ancestor HEAD origin/main || fail "$GITHUB_SHA is not on main."
+
+  # Builds the packages a dry run checks and a release publishes, without
+  # the release's permissions: building runs the packages' build tools.
+  packages:
+    needs: version
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Not VERSION: MSBuild reads the environment as properties, and the
+      # Makefile as its own VERSION.
+      TAG: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 8.0.x
+      - run: python -m pip install -r scripts/python-tools.txt
+      - name: Build the npm, Python and NuGet packages
+        run: make build_nodejs build_python build_dotnet VERSION="${TAG#v}" PYPI_VERSION="${TAG#v}"
+      - name: Check the Python packages
+        run: python -m twine check --strict dist/pulumi_mengi-*
+      # npm refuses even a dry run of a version it has, which a rerun of a
+      # release finds: the release leaves that version as it is.
+      - name: Check the npm package
+        run: |
+          if [ -n "$(npm view "@mengicloud/pulumi@${TAG#v}" version 2>/dev/null)" ]; then
+            echo "@mengicloud/pulumi@${TAG#v} is on npm already."
+          else
+            npm publish --dry-run --provenance --access public "./dist/mengicloud-pulumi-${TAG#v}.tgz"
+          fi
+      # A program that uses the package builds and runs against it, and the
+      # assembly carries the version.
+      - name: Check the NuGet package
+        run: |
+          check=$PWD/.nupkg-check
+          mkdir -p "$check"
+          cat > "$check/check.csproj" <<EOF
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <OutputType>Exe</OutputType>
+              <TargetFramework>net8.0</TargetFramework>
+              <RestoreSources>$PWD/dist</RestoreSources>
+            </PropertyGroup>
+            <ItemGroup>
+              <PackageReference Include="Pulumi.Mengi" Version="[${TAG#v}]" />
+            </ItemGroup>
+          </Project>
+          EOF
+          echo 'System.Console.WriteLine(typeof(Pulumi.Mengi.Deployment).Assembly.GetName().Version);' > "$check/Program.cs"
+          # A failed restore may leave its errors only in the assets file.
+          if ! dotnet restore "$check/check.csproj"; then
+            jq '.logs' "$check/obj/project.assets.json" || true
+            exit 1
+          fi
+          dotnet build --no-restore "$check/check.csproj"
+          got=$(dotnet run --no-build --project "$check/check.csproj")
+          echo "Pulumi.Mengi assembly version $got"
+          [ "$got" = "${TAG#v}.0" ] || { echo "::error::want assembly version ${TAG#v}.0"; exit 1; }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages
+          path: |
+            dist/mengicloud-pulumi-*.tgz
+            dist/pulumi_mengi-*
+            dist/Pulumi.Mengi.*.nupkg
+          if-no-files-found: error
+
+  # The plugin archives, built as the release builds them, and checked.
+  plugin:
+    needs: [version, packages]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TAG: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+        with:
+          go-version-file: provider/go.mod
+          cache-dependency-path: '**/go.sum'
+      - name: Build the plugin archives
+        uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
+        with:
+          distribution: goreleaser
+          version: ${{ env.GORELEASER_VERSION }}
+          args: release --snapshot --clean
+        env:
+          NEXT_VERSION: ${{ needs.version.outputs.version }}
+      - run: scripts/install-pulumi.sh
+      # What scripts/next-version.sh compared is what the plugin serves.
+      - name: Install the linux-amd64 plugin and check its schema
+        run: |
+          (cd dist/plugin && sha256sum -c "pulumi-resource-mengi-$TAG-checksums.txt")
+          pulumi plugin install resource mengi "$TAG" --file "dist/plugin/pulumi-resource-mengi-$TAG-linux-amd64.tar.gz"
+          pulumi package get-schema "mengi@$TAG" > "$RUNNER_TEMP/served.json"
+          served=$(jq -r .version "$RUNNER_TEMP/served.json")
+          [ "$served" = "${TAG#v}" ] || { echo "::error::The plugin says it is $served."; exit 1; }
+          diff <(jq -S 'del(.version)' provider/cmd/pulumi-resource-mengi/schema.json) \
+            <(jq -S 'del(.version)' "$RUNNER_TEMP/served.json")
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: plugin
+          path: |
+            dist/plugin/*.tar.gz
+            dist/plugin/*-checksums.txt
+          if-no-files-found: error
+
+  install-proof:
+    needs: [version, plugin]
+    uses: ./.github/workflows/acceptance.yml
+    with:
+      version: ${{ needs.version.outputs.version }}
+      required: ${{ needs.version.outputs.mode == 'release' }}
+    secrets:
+      MENGICLOUD_READ_TOKEN: ${{ secrets.MENGICLOUD_READ_TOKEN }}
+
+  release:
+    needs: [version, packages, plugin, install-proof]
+    if: ${{ needs.version.outputs.mode == 'release' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: release
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    permissions:
+      contents: write # the tags and the GitHub release
+      id-token: write # trusted publishing to npm, PyPI and NuGet
+    env:
+      TAG: ${{ needs.version.outputs.version }}
+    steps:
+      # Before anything is tagged or published: npm trusts this workflow
+      # only with a package that exists, so a placeholder is published by
+      # hand first (RELEASING.md).
+      - name: Check the settings
+        env:
+          NUGET_USER: ${{ vars.NUGET_USER }}
+        run: |
+          if [ -z "$NUGET_USER" ]; then
+            echo "::error::Set the repository variable NUGET_USER to the nuget.org user that owns the trusted publishing policy (RELEASING.md)."
+            exit 1
+          fi
+          if ! npm view @mengicloud/pulumi name > /dev/null; then
+            echo "::error::@mengicloud/pulumi is not on npm yet: publish the placeholder (RELEASING.md)."
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+        with:
+          go-version-file: provider/go.mod
+          cache-dependency-path: '**/go.sum'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 8.0.x
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+          path: dist
+      # The version was computed before this job held the release lock: a
+      # release that finished meanwhile may have changed it.
+      - name: Check that no release came first
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          # Released already means a completed release: both tags on this
+          # commit. A stray sdk/ tag on the commit is reconciled before the
+          # version tag is pushed; a lone version tag is a failed-release
+          # retry and stays allowed.
+          scripts/release/check-release-tags.sh "$TAG" || exit 1
+          # A completed later release (a vX.Y.Z tag with its sdk/ tag on the
+          # same commit) blocks this one; an unpaired sdk/v* ref does not.
+          scripts/release/check-later-releases.sh || exit 1
+          now=$(scripts/next-version.sh 2> /dev/null) || fail "scripts/next-version.sh failed."
+          [ "$now" = "$TAG" ] || fail "A release came first: the changes now call for $now, not $TAG. Release again."
+      # The checkout keeps no token; each push alone gets one, so no other
+      # step can read it from .git/config. Both tags must be free or name
+      # this commit before anything is published.
+      - name: Tag the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for tag in "$TAG" "sdk/$TAG"; do
+            if commit=$(git rev-parse -q --verify "refs/tags/$tag^{commit}"); then
+              if [ "$commit" != "$(git rev-parse HEAD)" ]; then
+                echo "::error::$tag already names $commit."
+                exit 1
+              fi
+            else
+              git tag "$tag" HEAD
+            fi
+          done
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
+            push origin "refs/tags/$TAG"
+      - name: Put the plugin archives on the GitHub release
+        uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
+        with:
+          distribution: goreleaser
+          version: ${{ env.GORELEASER_VERSION }}
+          args: release --clean
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GORELEASER_CURRENT_TAG: ${{ needs.version.outputs.version }}
+      # Trusted publishing needs npm 11.5.1 or later.
+      - name: Publish to npm
+        run: |
+          v=${TAG#v}
+          if [ "$(printf '%s\n' 11.5.1 "$(npm --version)" | sort -V | head -n 1)" != 11.5.1 ]; then
+            echo "::error::npm $(npm --version) cannot publish through trusted publishing."
+            exit 1
+          fi
+          if [ -n "$(npm view "@mengicloud/pulumi@$v" version 2>/dev/null)" ]; then
+            echo "@mengicloud/pulumi@$v is already published."
+          else
+            npm publish --provenance --access public "./dist/mengicloud-pulumi-$v.tgz"
+          fi
+      - run: |
+          mkdir pypi
+          cp dist/pulumi_mengi-* pypi/
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: pypi/
+          skip-existing: true
+      - id: nuget
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - name: Publish to NuGet
+        env:
+          NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
+        run: |
+          dotnet nuget push "dist/Pulumi.Mengi.${TAG#v}.nupkg" --api-key "$NUGET_API_KEY" \
+            --source https://api.nuget.org/v3/index.json --skip-duplicate
+      # Last: Go programs see the version, and scripts/next-version.sh counts
+      # it as released, only once everything else is published.
+      - name: Tag the Go SDK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
+            push origin "refs/tags/sdk/$TAG"

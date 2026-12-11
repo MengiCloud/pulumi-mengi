@@ -14,6 +14,76 @@ import (
 
 // An application deployed to a Mengi Cloud cluster, from a container image or a Helm chart. Create and update wait until the deployment runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `clusterId`, `deploymentType`, `helmRepoUrl` or `helmChartName` replaces the deployment.
 //
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/MengiCloud/pulumi-mengi/sdk/go/mengi"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			cfg := config.New(ctx, "")
+//			dbPassword := cfg.Require("dbPassword")
+//			prod, err := mengi.GetCluster(ctx, &mengi.LookupClusterArgs{
+//				Name: pulumi.StringRef("prod-eu"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			dbPasswordSecret, err := mengi.NewSecret(ctx, "db_password", &mengi.SecretArgs{
+//				Name:           pulumi.String("DB_PASSWORD"),
+//				OrganizationId: pulumi.String(prod.OrganizationId),
+//				Value:          pulumi.String(dbPassword),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = mengi.NewDeployment(ctx, "web", &mengi.DeploymentArgs{
+//				Name:          pulumi.String("web"),
+//				ClusterId:     pulumi.String(prod.Id),
+//				DockerImage:   pulumi.String("ghcr.io/example/web:1.4.2"),
+//				ContainerPort: pulumi.Int(8080),
+//				Replicas:      pulumi.Int(2),
+//				EnvironmentVariables: mengi.DeploymentEnvironmentVariableArray{
+//					&mengi.DeploymentEnvironmentVariableArgs{
+//						Name:  pulumi.String("LOG_LEVEL"),
+//						Value: pulumi.String("info"),
+//					},
+//					&mengi.DeploymentEnvironmentVariableArgs{
+//						Name:      pulumi.String("DB_PASSWORD"),
+//						SecretRef: dbPasswordSecret.Key,
+//					},
+//				},
+//				Volumes: mengi.DeploymentVolumeArray{
+//					&mengi.DeploymentVolumeArgs{
+//						Path:   pulumi.String("/data"),
+//						SizeGb: pulumi.Int(10),
+//					},
+//				},
+//				HealthChecks: &mengi.DeploymentHealthChecksArgs{
+//					Readiness: &mengi.DeploymentHealthChecksReadinessArgs{
+//						Type: pulumi.String("http"),
+//						Path: pulumi.String("/healthz"),
+//					},
+//				},
+//				CustomDomain: pulumi.String("www.example.com"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Import
 //
 // The `pulumi import` command can be used, for example:
