@@ -19,6 +19,7 @@ func TestNextVersion(t *testing.T) {
 	for _, file := range []string{
 		"scripts/next-version.sh",
 		"scripts/release/check-later-releases.sh",
+		"scripts/release/check-release-tags.sh",
 		"provider/go.mod",
 		"provider/go.sum",
 		"provider/cmd/pulumi-resource-mengi/schema.json",
@@ -127,6 +128,33 @@ func TestNextVersion(t *testing.T) {
 	laterRelease("v9.9.9", "rc.1")
 	git("tag", "-d", "v9.9.9")
 	laterRelease("", "")
+
+	// The release tags on HEAD for the version being released: a completed
+	// pair is refused, a stray sdk/ ref must be reconciled first, and a lone
+	// version tag is a failed-release retry and stays allowed.
+	releaseTags := func(tag, wantErr string) {
+		t.Helper()
+		cmd := exec.Command("scripts/release/check-release-tags.sh", tag)
+		cmd.Dir = repo
+		var out bytes.Buffer
+		cmd.Stdout, cmd.Stderr = &out, &out
+		err := cmd.Run()
+		if wantErr == "" && err != nil {
+			t.Errorf("check-release-tags.sh %s: %v\n%s", tag, err, out.String())
+		}
+		if wantErr != "" && (err == nil || !strings.Contains(out.String(), wantErr)) {
+			t.Errorf("check-release-tags.sh %s = %v\n%s, want an error containing %q", tag, err, out.String(), wantErr)
+		}
+	}
+	git("tag", "v8.8.8")
+	releaseTags("v8.8.8", "") // only the version tag: a retry stays allowed
+	git("tag", "sdk/v7.7.7")
+	releaseTags("v7.7.7", "reconcile") // stray SDK ref: refused before v7.7.7 is pushed
+	git("tag", "v7.7.7")
+	git("tag", "sdk/v6.6.6")
+	git("tag", "v6.6.6")
+	releaseTags("v6.6.6", "released already")
+	git("tag", "-d", "v8.8.8", "sdk/v7.7.7", "v7.7.7", "sdk/v6.6.6", "v6.6.6")
 
 	// A shallow clone has not the tags of earlier commits.
 	shallow := filepath.Join(t.TempDir(), "shallow")
