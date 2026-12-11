@@ -27,6 +27,12 @@ import (
 // provider's scripts/acc-stack.sh starts. Its fake worker drives every
 // deployment and database named tfacc-*: running after about 2 s, error
 // when the name contains -fail, and gone some seconds after a delete.
+//
+// With MENGI_ACC_INSTALLED_PLUGIN set, the programs leave the plugin to
+// Pulumi, as a user's do: it runs the one that pulumi plugin install put in
+// its plugin cache at the version the SDK packages ask for, and bin/ is not
+// used. The release workflow tests a release's packages and plugin archive
+// this way.
 
 // The stack's settings and fixtures, from its .acc/env.
 const (
@@ -36,6 +42,7 @@ const (
 	envAccOrganizationSlug = "MENGI_ACC_ORGANIZATION_SLUG"
 	envAccClusterID        = "MENGI_ACC_CLUSTER_ID"
 	envAccClusterName      = "MENGI_ACC_CLUSTER_NAME"
+	envInstalledPlugin     = "MENGI_ACC_INSTALLED_PLUGIN"
 )
 
 // language is an SDK under test: the program written in it and how to point
@@ -150,13 +157,15 @@ func newProgram(t *testing.T, lang language, suffix string) *program {
 	pt := pulumitest.NewPulumiTest(t, lang.dir,
 		opttest.SkipInstall(), opttest.SkipStackCreate(), opttest.RequireYarnLinks(false))
 	lang.link(t, pt.WorkingDir())
-	projectFile := filepath.Join(pt.WorkingDir(), "Pulumi.yaml")
-	project, err := os.ReadFile(projectFile)
-	if err != nil {
-		t.Fatal(err)
+	if os.Getenv(envInstalledPlugin) == "" {
+		projectFile := filepath.Join(pt.WorkingDir(), "Pulumi.yaml")
+		project, err := os.ReadFile(projectFile)
+		if err != nil {
+			t.Fatal(err)
+		}
+		writeFile(t, projectFile, string(project)+fmt.Sprintf(
+			"plugins:\n  providers:\n    - name: mengi\n      path: %s\n", repoPath(t, "bin")))
 	}
-	writeFile(t, projectFile, string(project)+fmt.Sprintf(
-		"plugins:\n  providers:\n    - name: mengi\n      path: %s\n", repoPath(t, "bin")))
 	// Dependencies only: pulumi install would also fetch the plugin from
 	// the release page, where no release is yet.
 	install := exec.Command("pulumi", "install", "--no-plugins")

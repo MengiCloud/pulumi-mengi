@@ -55,9 +55,9 @@ build_nodejs:
 build_python:
 	rm -rf sdk/python/bin
 	mkdir -p sdk/python/bin
-	cp -R sdk/python/pulumi_mengi sdk/python/pyproject.toml README.md sdk/python/bin/
+	cp -R sdk/python/pulumi_mengi sdk/python/pyproject.toml README.md LICENSE sdk/python/bin/
 	sed -i.bak -e 's/^  version = .*/  version = "$(PYPI_VERSION)"/' sdk/python/bin/pyproject.toml && rm sdk/python/bin/pyproject.toml.bak
-	$(PYTHON) -m pip wheel --no-deps --wheel-dir dist sdk/python/bin
+	$(PYTHON) -m build --outdir dist sdk/python/bin
 
 build_go:
 	cd sdk && go build ./... && go vet ./...

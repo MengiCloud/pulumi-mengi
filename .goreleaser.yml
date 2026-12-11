@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+# Builds the provider plugin for every platform Pulumi runs on and, on a
+# release, attaches the archives to the GitHub release of the tag. Pulumi
+# downloads pulumi-resource-mengi-v<version>-<os>-<arch>.tar.gz from there
+# (PluginDownloadURL github://api.github.com/MengiCloud/pulumi-mengi), with
+# the plugin at the archive's root.
+#
+# A snapshot (--snapshot) is versioned NEXT_VERSION, the version
+# scripts/next-version.sh chose, so its archives are named as the release's:
+#
+#   NEXT_VERSION=$(scripts/next-version.sh) goreleaser release --snapshot --clean
+version: 2
+
+project_name: pulumi-resource-mengi
+
+# dist/ holds the SDK packages that make build writes.
+dist: dist/plugin
+
+builds:
+  - id: plugin
+    dir: provider
+    main: ./cmd/pulumi-resource-mengi
+    binary: pulumi-resource-mengi
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X github.com/MengiCloud/pulumi-mengi/provider.Version={{ .Version }}
+    goos: [darwin, linux, windows]
+    goarch: [amd64, arm64]
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  # Pulumi downloads a tar.gz on Windows too.
+  - formats: [tar.gz]
+    name_template: pulumi-resource-mengi-v{{ .Version }}-{{ .Os }}-{{ .Arch }}
+    files:
+      - LICENSE
+      - README.md
+
+checksum:
+  name_template: pulumi-resource-mengi-v{{ .Version }}-checksums.txt
+
+snapshot:
+  version_template: '{{ trimprefix .Env.NEXT_VERSION "v" }}'
+
+release:
+  github:
+    owner: MengiCloud
+    name: pulumi-mengi
+  # A rerun of a release that failed half-way replaces what it uploaded.
+  mode: keep-existing
+  replace_existing_artifacts: true
+
+changelog:
+  use: git
+  sort: asc
