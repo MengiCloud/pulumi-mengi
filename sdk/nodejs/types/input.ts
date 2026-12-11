@@ -5,6 +5,36 @@ import * as pulumi from "@pulumi/pulumi";
 import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 
+export interface ClusterTimeouts {
+    /**
+     * How long a create waits for the cluster to run, such as `90m`. Defaults to `60m`.
+     */
+    create?: pulumi.Input<string | undefined>;
+    /**
+     * How long a delete waits for the cluster to be gone. Defaults to `30m`.
+     */
+    delete?: pulumi.Input<string | undefined>;
+    /**
+     * How long an update waits for Mengi Cloud to apply the change and an upgrade. Defaults to `60m`. Mengi Cloud goes on applying a change that takes longer, and the next update waits for it again.
+     */
+    update?: pulumi.Input<string | undefined>;
+}
+
+export interface DatabaseTimeouts {
+    /**
+     * How long a create waits for the database to run, such as `45m`. Defaults to `30m`.
+     */
+    create?: pulumi.Input<string | undefined>;
+    /**
+     * How long a delete waits for the database to be gone. Defaults to `20m`. A destroy reads it from the state, so a new value needs a `pulumi up` first.
+     */
+    delete?: pulumi.Input<string | undefined>;
+    /**
+     * How long an update waits for the database to run again. Defaults to `30m`.
+     */
+    update?: pulumi.Input<string | undefined>;
+}
+
 export interface DeploymentAdditionalPort {
     /**
      * Port name: 1 to 15 lower-case letters, digits or `-`, with at least one letter, not starting or ending with `-`, and not `http`. Unset means `port-<port>`.

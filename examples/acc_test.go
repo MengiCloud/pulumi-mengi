@@ -25,8 +25,8 @@ import (
 // the provider plugin and the SDK packages that make build leaves in bin/
 // and dist/, against the local Mengi Cloud stack that the Terraform
 // provider's scripts/acc-stack.sh starts. Its fake worker drives every
-// deployment named tfacc-*: running after about 2 s, error when the name
-// contains -fail, and gone some seconds after a delete.
+// deployment and database named tfacc-*: running after about 2 s, error
+// when the name contains -fail, and gone some seconds after a delete.
 //
 // With MENGI_ACC_INSTALLED_PLUGIN set, the programs leave the plugin to
 // Pulumi, as a user's do: it runs the one that pulumi plugin install put in
@@ -140,6 +140,7 @@ func testAccPreCheck(t *testing.T) {
 type program struct {
 	*pulumitest.PulumiTest
 	deploymentName string
+	databaseName   string
 	passwordName   string
 	tokenName      string
 	password       string
@@ -148,8 +149,8 @@ type program struct {
 
 // newProgram copies the program of lang to a temporary directory, installs
 // it against the local packages and plugin, and creates a stack, in a
-// temporary local backend, that the test's end destroys. The deployment's
-// name ends in suffix.
+// temporary local backend, that the test's end destroys. The names of the
+// deployment and the database end in suffix.
 func newProgram(t *testing.T, lang language, suffix string) *program {
 	t.Helper()
 	testAccPreCheck(t)
@@ -178,19 +179,22 @@ func newProgram(t *testing.T, lang language, suffix string) *program {
 	p := &program{
 		PulumiTest:     pt,
 		deploymentName: "tfacc-" + id + suffix,
+		databaseName:   "tfacc-" + id + "-db" + suffix,
 		passwordName:   "TFACC_" + strings.ToUpper(id) + "_PASSWORD",
 		tokenName:      "TFACC_" + strings.ToUpper(id) + "_TOKEN",
 		password:       "password-" + randomID(t),
 		token:          "token-" + randomID(t),
 	}
 	for key, value := range map[string]string{
-		"clusterId":      os.Getenv(envAccClusterID),
-		"organizationId": os.Getenv(envAccOrganizationID),
-		"deploymentName": p.deploymentName,
-		"passwordName":   p.passwordName,
-		"tokenName":      p.tokenName,
-		"image":          "nginx:1.27",
-		"tokenVersion":   "1",
+		"clusterId":       os.Getenv(envAccClusterID),
+		"organizationId":  os.Getenv(envAccOrganizationID),
+		"deploymentName":  p.deploymentName,
+		"databaseName":    p.databaseName,
+		"databaseStorage": "10",
+		"passwordName":    p.passwordName,
+		"tokenName":       p.tokenName,
+		"image":           "nginx:1.27",
+		"tokenVersion":    "1",
 	} {
 		p.SetConfig(t, key, value)
 	}
@@ -314,6 +318,45 @@ func deploymentsNamed(t *testing.T, name string) []apiDeployment {
 		}
 		skip += len(page.Deployments)
 		if len(page.Deployments) == 0 || skip >= page.Total {
+			return named
+		}
+	}
+}
+
+type apiDatabase struct {
+	ID            string `json:"id"`
+	Name          string `json:"name"`
+	Status        string `json:"status"`
+	StorageSizeGB int    `json:"storage_size_gb"`
+}
+
+func databaseStatus(t *testing.T, id string) (apiDatabase, int) {
+	t.Helper()
+	var d apiDatabase
+	status := api(t, "/databases/"+url.PathEscape(id), &d)
+	return d, status
+}
+
+// databasesNamed lists every database the API key's user can see with that
+// name.
+func databasesNamed(t *testing.T, name string) []apiDatabase {
+	t.Helper()
+	var named []apiDatabase
+	for skip := 0; ; {
+		var page struct {
+			Databases []apiDatabase `json:"databases"`
+			Total     int           `json:"total"`
+		}
+		if status := api(t, fmt.Sprintf("/databases?skip=%d&limit=100", skip), &page); status != http.StatusOK {
+			t.Fatalf("list databases: HTTP %d", status)
+		}
+		for _, d := range page.Databases {
+			if d.Name == name {
+				named = append(named, d)
+			}
+		}
+		skip += len(page.Databases)
+		if len(page.Databases) == 0 || skip >= page.Total {
 			return named
 		}
 	}

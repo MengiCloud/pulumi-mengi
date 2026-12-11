@@ -24,6 +24,21 @@ func deploymentFields() map[string]*tfbridge.SchemaInfo {
 	return map[string]*tfbridge.SchemaInfo{"command": {Name: "command"}}
 }
 
+// clusterInfo replaces a cluster delete-first, as Terraform does: the new
+// cluster keeps the name, which the API allows only once per organization.
+// Its kubeconfig and endpoint are null for a key without administrator
+// rights, its egress IP for a cluster without a fixed one.
+func clusterInfo() *tfbridge.ResourceInfo {
+	return &tfbridge.ResourceInfo{
+		DeleteBeforeReplace: true,
+		Fields: map[string]*tfbridge.SchemaInfo{
+			"kubeconfig": {MarkAsOptional: tfbridge.True()},
+			"endpoint":   {MarkAsOptional: tfbridge.True()},
+			"egress_ip":  {MarkAsOptional: tfbridge.True()},
+		},
+	}
+}
+
 // Provider maps the Terraform provider to the Pulumi package mengi: each
 // mengi_<name> resource becomes mengi:index:<Name>, each data source
 // mengi:index:get<Name>.
@@ -49,6 +64,7 @@ func Provider() tfbridge.ProviderInfo {
 		}},
 		Resources: map[string]*tfbridge.ResourceInfo{
 			"mengi_deployment": {Fields: deploymentFields()},
+			"mengi_cluster":    clusterInfo(),
 		},
 		DataSources: map[string]*tfbridge.DataSourceInfo{
 			"mengi_deployment": {Fields: deploymentFields()},
