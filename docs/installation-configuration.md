@@ -64,7 +64,7 @@ environment:
 
 ### Several API keys in one program
 
-The settings above configure the default provider, which every resource uses unless told otherwise. To manage resources with another API key as well, for example in an organization the first key's user does not belong to, create a provider of your own and pass it to those resources:
+The settings above configure the default provider, which every resource uses unless told otherwise. To manage resources with another API key as well, for example in an organization the first key's user does not belong to, create a provider of your own and pass it to those resources. The second key's user must belong to the organization the resources belong to, and each resource names that organization explicitly, so the write cannot land in the key holder's personal organization:
 
 {{< chooser language "typescript,python,go,csharp" >}}
 {{% choosable language typescript %}}
@@ -80,8 +80,12 @@ const partner = new mengi.Provider("partner", {
     apiKey: config.requireSecret("partnerApiKey"),
 });
 
+// The organization the second key manages, found by its slug.
+const partnerOrg = mengi.getOrganizationOutput({ slug: "partner-org" });
+
 new mengi.Secret("shared-token", {
     name: "SHARED_TOKEN",
+    organizationId: partnerOrg.id,
     value: config.requireSecret("sharedToken"),
 }, { provider: partner });
 ```
@@ -99,8 +103,12 @@ config = pulumi.Config()
 partner = mengi.Provider("partner",
     api_key=config.require_secret("partnerApiKey"))
 
+# The organization the second key manages, found by its slug.
+partner_org = mengi.get_organization_output(slug="partner-org")
+
 mengi.Secret("shared-token",
     name="SHARED_TOKEN",
+    organization_id=partner_org.id,
     value=config.require_secret("sharedToken"),
     opts=pulumi.ResourceOptions(provider=partner))
 ```
@@ -129,9 +137,15 @@ func main() {
 			return err
 		}
 
+		// The organization the second key manages, found by its slug.
+		partnerOrg := mengi.GetOrganizationOutput(ctx, mengi.GetOrganizationOutputArgs{
+			Slug: pulumi.String("partner-org"),
+		})
+
 		_, err = mengi.NewSecret(ctx, "shared-token", &mengi.SecretArgs{
-			Name:  pulumi.String("SHARED_TOKEN"),
-			Value: cfg.RequireSecret("sharedToken"),
+			Name:           pulumi.String("SHARED_TOKEN"),
+			OrganizationId: partnerOrg.Id(),
+			Value:          cfg.RequireSecret("sharedToken"),
 		}, pulumi.Provider(partner))
 		return err
 	})
@@ -155,9 +169,13 @@ return await Deployment.RunAsync(() =>
         ApiKey = config.RequireSecret("partnerApiKey"),
     });
 
+    // The organization the second key manages, found by its slug.
+    var partnerOrg = Mengi.GetOrganization.Invoke(new() { Slug = "partner-org" });
+
     new Mengi.Secret("shared-token", new()
     {
         Name = "SHARED_TOKEN",
+        OrganizationId = partnerOrg.Apply(o => o.Id),
         Value = config.RequireSecret("sharedToken"),
     }, new CustomResourceOptions { Provider = partner });
 });
