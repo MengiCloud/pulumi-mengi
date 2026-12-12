@@ -24,6 +24,14 @@ const token = new mengi.Secret("token", {
     valueWoVersion: config.requireNumber("tokenVersion"),
 });
 
+const database = new mengi.Database("database", {
+    name: config.require("databaseName"),
+    clusterId: cluster.id,
+    engine: "postgresql",
+    engineVersion: config.require("databaseEngineVersion"),
+    storageSizeGb: config.requireNumber("databaseStorage"),
+});
+
 const web = new mengi.Deployment("web", {
     name: config.require("deploymentName"),
     clusterId: cluster.id,
@@ -32,18 +40,12 @@ const web = new mengi.Deployment("web", {
         { name: "LOG_LEVEL", value: "info" },
         { name: "PASSWORD", secretRef: password.key },
         { name: "TOKEN", secretRef: token.key },
+        // The API names the database's credential secrets; no naming rule here.
+        { name: "DATABASE_URL", secretRef: database.credentialSecrets.url },
     ],
 });
 
 const running = mengi.getDeploymentOutput({ id: web.id });
-
-const database = new mengi.Database("database", {
-    name: config.require("databaseName"),
-    clusterId: cluster.id,
-    engine: "postgresql",
-    engineVersion: "17",
-    storageSizeGb: config.requireNumber("databaseStorage"),
-});
 
 export const clusterName = cluster.name;
 export const organizationSlug = organization.slug;
@@ -53,3 +55,4 @@ export const passwordId = password.id;
 export const tokenId = token.id;
 export const databaseId = database.id;
 export const databaseStatus = database.status;
+export const databaseCredentialUrlSecret = database.credentialSecrets.url;

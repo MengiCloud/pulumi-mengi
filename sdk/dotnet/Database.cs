@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Mengi
 {
     /// <summary>
-    /// A managed PostgreSQL or MySQL database on a Mengi Cloud cluster. Create and update wait until the database runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `Name`, `ClusterId`, `Engine`, `EngineVersion`, `Tier`, `DatabaseName` or `RestoreFromDatabaseId` replaces the database, which deletes its data: the `Protect` resource option guards against that. A database whose last change failed (status `Error`) gets the change again on the next `pulumi up --refresh`, which retries it. Destroying a member of a replication group fails and deletes nothing: the platform would delete the whole group. The password is not part of it: it is in the Kubernetes secret `ConnectionSecretName` in the cluster, and among the organization's secrets for deployments to reference.
+    /// A managed PostgreSQL or MySQL database on a Mengi Cloud cluster. Create and update wait until the database runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `Name`, `ClusterId`, `Engine`, `EngineVersion`, `Tier`, `DatabaseName` or `RestoreFromDatabaseId` replaces the database, which deletes its data: the `Protect` resource option guards against that. A database whose last change failed (status `Error`) gets the change again on the next `pulumi up --refresh`, which retries it. Destroying a member of a replication group fails and deletes nothing: the API refuses it (409), because a group goes only as a whole. The password is not part of it: it is in the Kubernetes secret `ConnectionSecretName` in the cluster, and among the organization's secrets named in `CredentialSecrets` for deployments to reference.
     /// 
     /// ## Example Usage
     /// 
@@ -58,6 +58,11 @@ namespace Pulumi.Mengi
     ///             {
     ///                 Name = "DB_NAME",
     ///                 Value = main.DatabaseName,
+    ///             },
+    ///             new Mengi.Inputs.DeploymentEnvironmentVariableArgs
+    ///             {
+    ///                 Name = "DATABASE_URL",
+    ///                 SecretRef = main.CredentialSecrets.Apply(credentialSecrets =&gt; credentialSecrets.Url),
     ///             },
     ///         },
     ///     });
@@ -125,6 +130,12 @@ namespace Pulumi.Mengi
         /// </summary>
         [Output("cpuRequest")]
         public Output<double> CpuRequest { get; private set; } = null!;
+
+        /// <summary>
+        /// Names of the secrets that hold the database's credentials, as the API names them. Reference one from a deployment's `environment_variables.secret_ref`, for example `credential_secrets.url` as `DATABASE_URL`. The names, never the values.
+        /// </summary>
+        [Output("credentialSecrets")]
+        public Output<Outputs.DatabaseCredentialSecrets> CredentialSecrets { get; private set; } = null!;
 
         /// <summary>
         /// Name of the database inside the instance. For MySQL: letters, digits and underscores, not starting with a digit, at most 64 characters, and not a word MySQL reserves. Defaults to `App`.
@@ -432,6 +443,12 @@ namespace Pulumi.Mengi
         /// </summary>
         [Input("cpuRequest")]
         public Input<double>? CpuRequest { get; set; }
+
+        /// <summary>
+        /// Names of the secrets that hold the database's credentials, as the API names them. Reference one from a deployment's `environment_variables.secret_ref`, for example `credential_secrets.url` as `DATABASE_URL`. The names, never the values.
+        /// </summary>
+        [Input("credentialSecrets")]
+        public Input<Inputs.DatabaseCredentialSecretsGetArgs>? CredentialSecrets { get; set; }
 
         /// <summary>
         /// Name of the database inside the instance. For MySQL: letters, digits and underscores, not starting with a digit, at most 64 characters, and not a word MySQL reserves. Defaults to `App`.

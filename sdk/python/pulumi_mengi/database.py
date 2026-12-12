@@ -307,6 +307,7 @@ class _DatabaseState:
                  connection_port: pulumi.Input[Optional[_builtins.int]] = None,
                  connection_secret_name: pulumi.Input[Optional[_builtins.str]] = None,
                  cpu_request: pulumi.Input[Optional[_builtins.float]] = None,
+                 credential_secrets: pulumi.Input[Optional['DatabaseCredentialSecretsArgs']] = None,
                  database_name: pulumi.Input[Optional[_builtins.str]] = None,
                  engine: pulumi.Input[Optional[_builtins.str]] = None,
                  engine_version: pulumi.Input[Optional[_builtins.str]] = None,
@@ -334,6 +335,7 @@ class _DatabaseState:
         :param pulumi.Input[_builtins.int] connection_port: Port to connect to.
         :param pulumi.Input[_builtins.str] connection_secret_name: Name of the Kubernetes secret in the cluster that holds the connection credentials.
         :param pulumi.Input[_builtins.float] cpu_request: CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.
+        :param pulumi.Input['DatabaseCredentialSecretsArgs'] credential_secrets: Names of the secrets that hold the database's credentials, as the API names them. Reference one from a deployment's `environment_variables.secret_ref`, for example `credential_secrets.url` as `DATABASE_URL`. The names, never the values.
         :param pulumi.Input[_builtins.str] database_name: Name of the database inside the instance. For MySQL: letters, digits and underscores, not starting with a digit, at most 64 characters, and not a word MySQL reserves. Defaults to `app`.
         :param pulumi.Input[_builtins.str] engine: `postgresql` or `mysql`.
         :param pulumi.Input[_builtins.str] engine_version: Version of the database engine: a PostgreSQL version such as `17`, or MySQL `8.0` or `8.4`. Unset picks the platform's default version.
@@ -367,6 +369,8 @@ class _DatabaseState:
             pulumi.set(__self__, "connection_secret_name", connection_secret_name)
         if cpu_request is not None:
             pulumi.set(__self__, "cpu_request", cpu_request)
+        if credential_secrets is not None:
+            pulumi.set(__self__, "credential_secrets", credential_secrets)
         if database_name is not None:
             pulumi.set(__self__, "database_name", database_name)
         if engine is not None:
@@ -495,6 +499,18 @@ class _DatabaseState:
     @cpu_request.setter
     def cpu_request(self, value: pulumi.Input[Optional[_builtins.float]]):
         pulumi.set(self, "cpu_request", value)
+
+    @_builtins.property
+    @pulumi.getter(name="credentialSecrets")
+    def credential_secrets(self) -> pulumi.Input[Optional['DatabaseCredentialSecretsArgs']]:
+        """
+        Names of the secrets that hold the database's credentials, as the API names them. Reference one from a deployment's `environment_variables.secret_ref`, for example `credential_secrets.url` as `DATABASE_URL`. The names, never the values.
+        """
+        return pulumi.get(self, "credential_secrets")
+
+    @credential_secrets.setter
+    def credential_secrets(self, value: pulumi.Input[Optional['DatabaseCredentialSecretsArgs']]):
+        pulumi.set(self, "credential_secrets", value)
 
     @_builtins.property
     @pulumi.getter(name="databaseName")
@@ -714,7 +730,7 @@ class Database(pulumi.CustomResource):
                  timeouts: pulumi.Input[Optional[Union['DatabaseTimeoutsArgs', 'DatabaseTimeoutsArgsDict', 'outputs.DatabaseTimeouts']]] = None,
                  __props__=None):
         """
-        A managed PostgreSQL or MySQL database on a Mengi Cloud cluster. Create and update wait until the database runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `name`, `cluster_id`, `engine`, `engine_version`, `tier`, `database_name` or `restore_from_database_id` replaces the database, which deletes its data: the `protect` resource option guards against that. A database whose last change failed (status `error`) gets the change again on the next `pulumi up --refresh`, which retries it. Destroying a member of a replication group fails and deletes nothing: the platform would delete the whole group. The password is not part of it: it is in the Kubernetes secret `connection_secret_name` in the cluster, and among the organization's secrets for deployments to reference.
+        A managed PostgreSQL or MySQL database on a Mengi Cloud cluster. Create and update wait until the database runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `name`, `cluster_id`, `engine`, `engine_version`, `tier`, `database_name` or `restore_from_database_id` replaces the database, which deletes its data: the `protect` resource option guards against that. A database whose last change failed (status `error`) gets the change again on the next `pulumi up --refresh`, which retries it. Destroying a member of a replication group fails and deletes nothing: the API refuses it (409), because a group goes only as a whole. The password is not part of it: it is in the Kubernetes secret `connection_secret_name` in the cluster, and among the organization's secrets named in `credential_secrets` for deployments to reference.
 
         ## Example Usage
 
@@ -744,6 +760,10 @@ class Database(pulumi.CustomResource):
                 {
                     "name": "DB_NAME",
                     "value": main.database_name,
+                },
+                {
+                    "name": "DATABASE_URL",
+                    "secret_ref": main.credential_secrets.url,
                 },
             ])
         ```
@@ -786,7 +806,7 @@ class Database(pulumi.CustomResource):
                  args: DatabaseArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        A managed PostgreSQL or MySQL database on a Mengi Cloud cluster. Create and update wait until the database runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `name`, `cluster_id`, `engine`, `engine_version`, `tier`, `database_name` or `restore_from_database_id` replaces the database, which deletes its data: the `protect` resource option guards against that. A database whose last change failed (status `error`) gets the change again on the next `pulumi up --refresh`, which retries it. Destroying a member of a replication group fails and deletes nothing: the platform would delete the whole group. The password is not part of it: it is in the Kubernetes secret `connection_secret_name` in the cluster, and among the organization's secrets for deployments to reference.
+        A managed PostgreSQL or MySQL database on a Mengi Cloud cluster. Create and update wait until the database runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `name`, `cluster_id`, `engine`, `engine_version`, `tier`, `database_name` or `restore_from_database_id` replaces the database, which deletes its data: the `protect` resource option guards against that. A database whose last change failed (status `error`) gets the change again on the next `pulumi up --refresh`, which retries it. Destroying a member of a replication group fails and deletes nothing: the API refuses it (409), because a group goes only as a whole. The password is not part of it: it is in the Kubernetes secret `connection_secret_name` in the cluster, and among the organization's secrets named in `credential_secrets` for deployments to reference.
 
         ## Example Usage
 
@@ -816,6 +836,10 @@ class Database(pulumi.CustomResource):
                 {
                     "name": "DB_NAME",
                     "value": main.database_name,
+                },
+                {
+                    "name": "DATABASE_URL",
+                    "secret_ref": main.credential_secrets.url,
                 },
             ])
         ```
@@ -898,6 +922,7 @@ class Database(pulumi.CustomResource):
             __props__.__dict__["connection_host"] = None
             __props__.__dict__["connection_port"] = None
             __props__.__dict__["connection_secret_name"] = None
+            __props__.__dict__["credential_secrets"] = None
             __props__.__dict__["external_host"] = None
             __props__.__dict__["organization_id"] = None
             __props__.__dict__["replicas"] = None
@@ -920,6 +945,7 @@ class Database(pulumi.CustomResource):
             connection_port: pulumi.Input[Optional[_builtins.int]] = None,
             connection_secret_name: pulumi.Input[Optional[_builtins.str]] = None,
             cpu_request: pulumi.Input[Optional[_builtins.float]] = None,
+            credential_secrets: pulumi.Input[Optional[Union['DatabaseCredentialSecretsArgs', 'DatabaseCredentialSecretsArgsDict', 'outputs.DatabaseCredentialSecrets']]] = None,
             database_name: pulumi.Input[Optional[_builtins.str]] = None,
             engine: pulumi.Input[Optional[_builtins.str]] = None,
             engine_version: pulumi.Input[Optional[_builtins.str]] = None,
@@ -951,6 +977,7 @@ class Database(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] connection_port: Port to connect to.
         :param pulumi.Input[_builtins.str] connection_secret_name: Name of the Kubernetes secret in the cluster that holds the connection credentials.
         :param pulumi.Input[_builtins.float] cpu_request: CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.
+        :param pulumi.Input[Union['DatabaseCredentialSecretsArgs', 'DatabaseCredentialSecretsArgsDict', 'outputs.DatabaseCredentialSecrets']] credential_secrets: Names of the secrets that hold the database's credentials, as the API names them. Reference one from a deployment's `environment_variables.secret_ref`, for example `credential_secrets.url` as `DATABASE_URL`. The names, never the values.
         :param pulumi.Input[_builtins.str] database_name: Name of the database inside the instance. For MySQL: letters, digits and underscores, not starting with a digit, at most 64 characters, and not a word MySQL reserves. Defaults to `app`.
         :param pulumi.Input[_builtins.str] engine: `postgresql` or `mysql`.
         :param pulumi.Input[_builtins.str] engine_version: Version of the database engine: a PostgreSQL version such as `17`, or MySQL `8.0` or `8.4`. Unset picks the platform's default version.
@@ -980,6 +1007,7 @@ class Database(pulumi.CustomResource):
         __props__.__dict__["connection_port"] = connection_port
         __props__.__dict__["connection_secret_name"] = connection_secret_name
         __props__.__dict__["cpu_request"] = cpu_request
+        __props__.__dict__["credential_secrets"] = credential_secrets
         __props__.__dict__["database_name"] = database_name
         __props__.__dict__["engine"] = engine
         __props__.__dict__["engine_version"] = engine_version
@@ -1009,6 +1037,7 @@ class Database(pulumi.CustomResource):
             connection_port: pulumi.Input[Optional[_builtins.int]] = None,
             connection_secret_name: pulumi.Input[Optional[_builtins.str]] = None,
             cpu_request: pulumi.Input[Optional[_builtins.float]] = None,
+            credential_secrets: pulumi.Input[Optional[Union['DatabaseCredentialSecretsArgs', 'DatabaseCredentialSecretsArgsDict', 'outputs.DatabaseCredentialSecrets']]] = None,
             database_name: pulumi.Input[Optional[_builtins.str]] = None,
             engine: pulumi.Input[Optional[_builtins.str]] = None,
             engine_version: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1034,6 +1063,7 @@ class Database(pulumi.CustomResource):
         __props__["connectionPort"] = connection_port
         __props__["connectionSecretName"] = connection_secret_name
         __props__["cpuRequest"] = cpu_request
+        __props__["credentialSecrets"] = credential_secrets
         __props__["databaseName"] = database_name
         __props__["engine"] = engine
         __props__["engineVersion"] = engine_version
@@ -1115,6 +1145,14 @@ class Database(pulumi.CustomResource):
         CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.
         """
         return pulumi.get(self, "cpu_request")
+
+    @_builtins.property
+    @pulumi.getter(name="credentialSecrets")
+    def credential_secrets(self) -> pulumi.Output['outputs.DatabaseCredentialSecrets']:
+        """
+        Names of the secrets that hold the database's credentials, as the API names them. Reference one from a deployment's `environment_variables.secret_ref`, for example `credential_secrets.url` as `DATABASE_URL`. The names, never the values.
+        """
+        return pulumi.get(self, "credential_secrets")
 
     @_builtins.property
     @pulumi.getter(name="databaseName")

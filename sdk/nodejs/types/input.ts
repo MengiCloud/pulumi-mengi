@@ -20,6 +20,41 @@ export interface ClusterTimeouts {
     update?: pulumi.Input<string | undefined>;
 }
 
+export interface DatabaseCredentialSecrets {
+    /**
+     * Secret holding the database name.
+     */
+    database?: pulumi.Input<string | undefined>;
+    /**
+     * Secret holding the public host name, while `externalAccess` is on.
+     */
+    externalHost?: pulumi.Input<string | undefined>;
+    /**
+     * Secret holding the public connection URL, while `externalAccess` is on.
+     */
+    externalUrl?: pulumi.Input<string | undefined>;
+    /**
+     * Secret holding the host name inside the cluster.
+     */
+    host?: pulumi.Input<string | undefined>;
+    /**
+     * Secret holding the password.
+     */
+    password?: pulumi.Input<string | undefined>;
+    /**
+     * Secret holding the port.
+     */
+    port?: pulumi.Input<string | undefined>;
+    /**
+     * Secret holding the full connection URL, with user and password, for use inside the cluster.
+     */
+    url?: pulumi.Input<string | undefined>;
+    /**
+     * Secret holding the user name.
+     */
+    user?: pulumi.Input<string | undefined>;
+}
+
 export interface DatabaseTimeouts {
     /**
      * How long a create waits for the database to run, such as `45m`. Defaults to `30m`.

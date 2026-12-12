@@ -20,6 +20,41 @@ export interface ClusterTimeouts {
     update?: string;
 }
 
+export interface DatabaseCredentialSecrets {
+    /**
+     * Secret holding the database name.
+     */
+    database: string;
+    /**
+     * Secret holding the public host name, while `externalAccess` is on.
+     */
+    externalHost: string;
+    /**
+     * Secret holding the public connection URL, while `externalAccess` is on.
+     */
+    externalUrl: string;
+    /**
+     * Secret holding the host name inside the cluster.
+     */
+    host: string;
+    /**
+     * Secret holding the password.
+     */
+    password: string;
+    /**
+     * Secret holding the port.
+     */
+    port: string;
+    /**
+     * Secret holding the full connection URL, with user and password, for use inside the cluster.
+     */
+    url: string;
+    /**
+     * Secret holding the user name.
+     */
+    user: string;
+}
+
 export interface DatabaseTimeouts {
     /**
      * How long a create waits for the database to run, such as `45m`. Defaults to `30m`.
@@ -201,6 +236,41 @@ export interface DeploymentVolume {
      * Size in GB. Defaults to 10. Clusters on Hetzner and GCP need at least 10, which the API checks when it is applied.
      */
     sizeGb: number;
+}
+
+export interface GetDatabaseCredentialSecrets {
+    /**
+     * Secret holding the database name.
+     */
+    database?: string;
+    /**
+     * Secret holding the public host name, while `externalAccess` is on.
+     */
+    externalHost?: string;
+    /**
+     * Secret holding the public connection URL, while `externalAccess` is on.
+     */
+    externalUrl?: string;
+    /**
+     * Secret holding the host name inside the cluster.
+     */
+    host?: string;
+    /**
+     * Secret holding the password.
+     */
+    password?: string;
+    /**
+     * Secret holding the port.
+     */
+    port?: string;
+    /**
+     * Secret holding the full connection URL, with user and password, for use inside the cluster.
+     */
+    url?: string;
+    /**
+     * Secret holding the user name.
+     */
+    user?: string;
 }
 
 export interface GetDeploymentAdditionalPort {

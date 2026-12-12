@@ -156,7 +156,7 @@ jobs:
             <PropertyGroup>
               <OutputType>Exe</OutputType>
               <TargetFramework>net8.0</TargetFramework>
-              <RestoreAdditionalProjectSources>$PWD/dist</RestoreAdditionalProjectSources>
+              <RestoreSources>$PWD/dist</RestoreSources>
             </PropertyGroup>
             <ItemGroup>
               <PackageReference Include="Pulumi.Mengi" Version="[${TAG#v}]" />
@@ -288,11 +288,14 @@ jobs:
       - name: Check that no release came first
         run: |
           fail() { echo "::error::$1"; exit 1; }
-          if [ "$(git rev-parse -q --verify "refs/tags/sdk/$TAG^{commit}" || true)" = "$(git rev-parse HEAD)" ]; then
-            fail "$TAG is released already."
-          fi
-          later=$(git tag --list 'sdk/v*' --no-merged HEAD | tr '\n' ' ')
-          [ -z "$later" ] || fail "${later}released from a later commit: release main again."
+          # Released already means a completed release: both tags on this
+          # commit. A stray sdk/ tag on the commit is reconciled before the
+          # version tag is pushed; a lone version tag is a failed-release
+          # retry and stays allowed.
+          scripts/release/check-release-tags.sh "$TAG" || exit 1
+          # A completed later release (a vX.Y.Z tag with its sdk/ tag on the
+          # same commit) blocks this one; an unpaired sdk/v* ref does not.
+          scripts/release/check-later-releases.sh || exit 1
           now=$(scripts/next-version.sh 2> /dev/null) || fail "scripts/next-version.sh failed."
           [ "$now" = "$TAG" ] || fail "A release came first: the changes now call for $now, not $TAG. Release again."
       # The checkout keeps no token; each push alone gets one, so no other

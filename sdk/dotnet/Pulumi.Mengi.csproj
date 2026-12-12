@@ -4,7 +4,7 @@
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <Authors>Mengi Cloud</Authors>
     <Company>Mengi Cloud</Company>
-    <Description>Manage Mengi Cloud deployments, secrets and more.</Description>
+    <Description>Manage Mengi Cloud clusters, deployments, databases and secrets.</Description>
     <PackageLicenseExpression>MPL-2.0</PackageLicenseExpression>
     <PackageProjectUrl>https://mengi.cloud</PackageProjectUrl>
     <RepositoryUrl>https://github.com/MengiCloud/pulumi-mengi</RepositoryUrl>

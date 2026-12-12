@@ -29,12 +29,16 @@ schema: tfgen
 # Each SDK directory is rewritten whole, so nothing a resource no longer
 # needs stays behind. sdk/go.mod sits outside them. The SDKs are generated
 # from the schema on disk, so it comes first, also under make -j.
+# The .NET generator saves whatever the schema's logoUrl serves as the NuGet
+# icon logo.png; NuGet takes only PNG or JPEG, and the logo is an SVG for the
+# Pulumi Registry, so the icon is the PNG rendering of it in assets/.
 sdks: schema
 	rm -rf sdk/nodejs sdk/python sdk/go sdk/dotnet
 	bin/$(TFGEN) nodejs --out sdk/nodejs/
 	bin/$(TFGEN) python --out sdk/python/
 	bin/$(TFGEN) go --out sdk/go/
 	bin/$(TFGEN) dotnet --out sdk/dotnet/
+	cp assets/logo.png sdk/dotnet/logo.png
 	cd sdk && go mod tidy
 
 provider:

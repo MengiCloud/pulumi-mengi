@@ -151,7 +151,10 @@ type program struct {
 // it against the local packages and plugin, and creates a stack, in a
 // temporary local backend, that the test's end destroys. The names of the
 // deployment and the database end in suffix.
-func newProgram(t *testing.T, lang language, suffix string) *program {
+// newProgram builds a program whose deployment and database names end in
+// deploymentSuffix and databaseSuffix: the fake worker fails every resource
+// whose name contains "-fail".
+func newProgram(t *testing.T, lang language, deploymentSuffix, databaseSuffix string) *program {
 	t.Helper()
 	testAccPreCheck(t)
 	pt := pulumitest.NewPulumiTest(t, lang.dir,
@@ -178,23 +181,24 @@ func newProgram(t *testing.T, lang language, suffix string) *program {
 	id := randomID(t)
 	p := &program{
 		PulumiTest:     pt,
-		deploymentName: "tfacc-" + id + suffix,
-		databaseName:   "tfacc-" + id + "-db" + suffix,
+		deploymentName: "tfacc-" + id + deploymentSuffix,
+		databaseName:   "tfacc-" + id + "-db" + databaseSuffix,
 		passwordName:   "TFACC_" + strings.ToUpper(id) + "_PASSWORD",
 		tokenName:      "TFACC_" + strings.ToUpper(id) + "_TOKEN",
 		password:       "password-" + randomID(t),
 		token:          "token-" + randomID(t),
 	}
 	for key, value := range map[string]string{
-		"clusterId":       os.Getenv(envAccClusterID),
-		"organizationId":  os.Getenv(envAccOrganizationID),
-		"deploymentName":  p.deploymentName,
-		"databaseName":    p.databaseName,
-		"databaseStorage": "10",
-		"passwordName":    p.passwordName,
-		"tokenName":       p.tokenName,
-		"image":           "nginx:1.27",
-		"tokenVersion":    "1",
+		"clusterId":             os.Getenv(envAccClusterID),
+		"organizationId":        os.Getenv(envAccOrganizationID),
+		"deploymentName":        p.deploymentName,
+		"databaseName":          p.databaseName,
+		"databaseStorage":       "10",
+		"databaseEngineVersion": "17",
+		"passwordName":          p.passwordName,
+		"tokenName":             p.tokenName,
+		"image":                 "nginx:1.27",
+		"tokenVersion":          "1",
 	} {
 		p.SetConfig(t, key, value)
 	}
@@ -324,10 +328,16 @@ func deploymentsNamed(t *testing.T, name string) []apiDeployment {
 }
 
 type apiDatabase struct {
-	ID            string `json:"id"`
-	Name          string `json:"name"`
-	Status        string `json:"status"`
-	StorageSizeGB int    `json:"storage_size_gb"`
+	ID                string                `json:"id"`
+	Name              string                `json:"name"`
+	Status            string                `json:"status"`
+	EngineVersion     string                `json:"engine_version"`
+	StorageSizeGB     int                   `json:"storage_size_gb"`
+	CredentialSecrets *apiCredentialSecrets `json:"credential_secrets"`
+}
+
+type apiCredentialSecrets struct {
+	URL string `json:"url"`
 }
 
 func databaseStatus(t *testing.T, id string) (apiDatabase, int) {

@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/pulumi/pulumi/sdk/v3/go/auto"
 	"github.com/pulumi/pulumi/sdk/v3/go/auto/optpreview"
 )
 
@@ -16,13 +17,14 @@ const (
 )
 
 // TestAccLifecycle runs each SDK's program through create, a refresh that
-// finds nothing to change, an update, an import of what it created, and a
-// destroy, checking each step against the API.
+// finds nothing to change, an update, a replacement of the database, an
+// import of what it created, and a destroy, checking each step against the
+// API.
 func TestAccLifecycle(t *testing.T) {
 	for _, lang := range languages {
 		t.Run(lang.name, func(t *testing.T) {
 			t.Parallel()
-			p := newProgram(t, lang, "")
+			p := newProgram(t, lang, "", "")
 
 			up := p.Up(t)
 			deploymentID := outputString(t, up.Outputs, "deploymentId")
@@ -40,6 +42,7 @@ func TestAccLifecycle(t *testing.T) {
 			}
 			p.wantDeployment(t, deploymentID, "nginx:1.27")
 			p.wantDatabase(t, databaseID, 10)
+			p.wantDatabaseCredentialUrlSecret(t, up.Outputs, databaseID)
 			p.wantSecretValue(t, p.passwordName, p.password)
 			p.wantSecretValue(t, p.tokenName, p.token)
 			p.Preview(t, optpreview.Refresh(), optpreview.ExpectNoChanges())
@@ -58,6 +61,24 @@ func TestAccLifecycle(t *testing.T) {
 			p.wantDeployment(t, deploymentID, "nginx:1.28")
 			p.wantDatabase(t, databaseID, 20)
 			p.wantSecretValue(t, p.tokenName, newToken)
+			p.Preview(t, optpreview.Refresh(), optpreview.ExpectNoChanges())
+			// engineVersion replaces the database, which keeps its name: the
+			// API allows a name once per organization, so the old database
+			// must be gone before the new one is created.
+			p.SetConfig(t, "databaseEngineVersion", "16")
+			up = p.Up(t)
+			replacedID := outputString(t, up.Outputs, "databaseId")
+			if replacedID == databaseID {
+				t.Errorf("databaseId after changing engineVersion is still %s, want a new database", databaseID)
+			}
+			if _, status := databaseStatus(t, databaseID); status != http.StatusNotFound {
+				t.Errorf("replaced database %s: HTTP %d, want 404", databaseID, status)
+			}
+			databaseID = replacedID
+			p.wantDatabase(t, databaseID, 20)
+			if d, _ := databaseStatus(t, databaseID); d.Name != p.databaseName || d.EngineVersion != "16" {
+				t.Errorf("database %s is %q on version %q, want %q on 16", databaseID, d.Name, d.EngineVersion, p.databaseName)
+			}
 			p.Preview(t, optpreview.Refresh(), optpreview.ExpectNoChanges())
 			p.wantNoPlaintext(t, map[string]string{
 				"the password": p.password, "the first token": p.token, "the second token": newToken,
@@ -109,40 +130,66 @@ func TestAccLifecycle(t *testing.T) {
 	}
 }
 
-// TestAccFailedCreateLeavesNothing has the fake worker fail the deployment
-// and the database while their creates wait: the up must fail, and neither
-// the state nor the API may keep either.
+// TestAccFailedCreateLeavesNothing has the fake worker fail one resource
+// while its create waits: the up must fail with that resource's error, and
+// neither the state nor the API may keep it. The deployment depends on the
+// database through DATABASE_URL, so the two failures are separate scenarios:
+// in the database-failure one the deployment never starts.
 func TestAccFailedCreateLeavesNothing(t *testing.T) {
 	for _, lang := range languages {
-		t.Run(lang.name, func(t *testing.T) {
-			t.Parallel()
-			p := newProgram(t, lang, "-fail")
+		for _, scenario := range []struct {
+			name               string
+			deploymentSuffix   string
+			databaseSuffix     string
+			reason             string
+			failedResourceType string
+			failedResourceName string
+			leftInAPI          func(t *testing.T, name string) bool
+		}{
+			{
+				name:               "deployment",
+				deploymentSuffix:   "-fail",
+				reason:             "fake worker: the image could not be pulled",
+				failedResourceType: deploymentType,
+				failedResourceName: "web",
+				leftInAPI: func(t *testing.T, name string) bool {
+					return len(deploymentsNamed(t, name)) > 0
+				},
+			},
+			{
+				name:               "database",
+				databaseSuffix:     "-fail",
+				reason:             "fake worker: the database did not start",
+				failedResourceType: databaseType,
+				failedResourceName: "database",
+				leftInAPI: func(t *testing.T, name string) bool {
+					return len(databasesNamed(t, name)) > 0
+				},
+			},
+		} {
+			t.Run(lang.name+"/"+scenario.name, func(t *testing.T) {
+				t.Parallel()
+				p := newProgram(t, lang, scenario.deploymentSuffix, scenario.databaseSuffix)
 
-			_, err := p.UpErr(t)
-			if err == nil {
-				t.Fatal("up succeeded; the fake worker fails every deployment whose name contains -fail")
-			}
-			for what, reason := range map[string]string{
-				"deployment": "fake worker: the image could not be pulled",
-				"database":   "fake worker: the database did not start",
-			} {
-				if !strings.Contains(err.Error(), reason) {
-					t.Errorf("up failed without the %s's error: %v", what, err)
+				_, err := p.UpErr(t)
+				if err == nil {
+					t.Fatal("up succeeded; the fake worker fails every resource whose name contains -fail")
 				}
-			}
-			if r := p.resource(t, deploymentType, "web"); r != nil {
-				t.Errorf("the failed deployment is in the state as %s", r.ID)
-			}
-			if left := deploymentsNamed(t, p.deploymentName); len(left) > 0 {
-				t.Errorf("the failed deployment is left in the API: %+v", left)
-			}
-			if r := p.resource(t, databaseType, "database"); r != nil {
-				t.Errorf("the failed database is in the state as %s", r.ID)
-			}
-			if left := databasesNamed(t, p.databaseName); len(left) > 0 {
-				t.Errorf("the failed database is left in the API: %+v", left)
-			}
-		})
+				if !strings.Contains(err.Error(), scenario.reason) {
+					t.Errorf("up failed without the error %q: %v", scenario.reason, err)
+				}
+				if r := p.resource(t, scenario.failedResourceType, scenario.failedResourceName); r != nil {
+					t.Errorf("the failed resource is in the state as %s", r.ID)
+				}
+				name := p.deploymentName
+				if scenario.failedResourceType == databaseType {
+					name = p.databaseName
+				}
+				if scenario.leftInAPI(t, name) {
+					t.Errorf("the failed resource is left in the API under %s", name)
+				}
+			})
+		}
 	}
 }
 
@@ -161,6 +208,20 @@ func (p *program) wantDatabase(t *testing.T, id string, storageGB int) {
 	if status != http.StatusOK || d.Status != "running" || d.StorageSizeGB != storageGB {
 		t.Errorf("database %s: HTTP %d, status %q, storage %d GB; want 200, running, %d GB",
 			id, status, d.Status, d.StorageSizeGB, storageGB)
+	}
+}
+
+// wantDatabaseCredentialUrlSecret checks the program's exported credential
+// secret name against what the API returns for the database: the provider
+// carries the API's value, it does not compute a naming rule itself.
+func (p *program) wantDatabaseCredentialUrlSecret(t *testing.T, outputs auto.OutputMap, id string) {
+	t.Helper()
+	d, status := databaseStatus(t, id)
+	if status != http.StatusOK || d.CredentialSecrets == nil || d.CredentialSecrets.URL == "" {
+		t.Fatalf("database %s: HTTP %d, credential_secrets %+v; want the names the API returned", id, status, d.CredentialSecrets)
+	}
+	if got := outputString(t, outputs, "databaseCredentialUrlSecret"); got != d.CredentialSecrets.URL {
+		t.Errorf("databaseCredentialUrlSecret = %q; want the API's %q", got, d.CredentialSecrets.URL)
 	}
 }
 

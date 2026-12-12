@@ -28,6 +28,18 @@ token = mengi.Secret(
     value_wo_version=config.require_int("tokenVersion"),
 )
 
+database = mengi.Database(
+    "database",
+    name=config.require("databaseName"),
+    cluster_id=cluster.id,
+    engine="postgresql",
+    engine_version=config.require("databaseEngineVersion"),
+    storage_size_gb=config.require_int("databaseStorage"),
+)
+
+# The API names the database's credential secrets; no naming rule here.
+database_url_secret = database.credential_secrets.apply(lambda secrets: secrets.url)
+
 web = mengi.Deployment(
     "web",
     name=config.require("deploymentName"),
@@ -37,19 +49,11 @@ web = mengi.Deployment(
         mengi.DeploymentEnvironmentVariableArgs(name="LOG_LEVEL", value="info"),
         mengi.DeploymentEnvironmentVariableArgs(name="PASSWORD", secret_ref=password.key),
         mengi.DeploymentEnvironmentVariableArgs(name="TOKEN", secret_ref=token.key),
+        mengi.DeploymentEnvironmentVariableArgs(name="DATABASE_URL", secret_ref=database_url_secret),
     ],
 )
 
 running = mengi.get_deployment_output(id=web.id)
-
-database = mengi.Database(
-    "database",
-    name=config.require("databaseName"),
-    cluster_id=cluster.id,
-    engine="postgresql",
-    engine_version="17",
-    storage_size_gb=config.require_int("databaseStorage"),
-)
 
 pulumi.export("clusterName", cluster.name)
 pulumi.export("organizationSlug", organization.slug)
@@ -59,3 +63,4 @@ pulumi.export("passwordId", password.id)
 pulumi.export("tokenId", token.id)
 pulumi.export("databaseId", database.id)
 pulumi.export("databaseStatus", database.status)
+pulumi.export("databaseCredentialUrlSecret", database_url_secret)
