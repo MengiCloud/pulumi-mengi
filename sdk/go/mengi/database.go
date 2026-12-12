@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A managed PostgreSQL or MySQL database on a Mengi Cloud cluster. Create and update wait until the database runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `name`, `clusterId`, `engine`, `engineVersion`, `tier`, `databaseName` or `restoreFromDatabaseId` replaces the database, which deletes its data: the `protect` resource option guards against that. A database whose last change failed (status `error`) gets the change again on the next `pulumi up --refresh`, which retries it. Destroying a member of a replication group fails and deletes nothing: the platform would delete the whole group. The password is not part of it: it is in the Kubernetes secret `connectionSecretName` in the cluster, and among the organization's secrets for deployments to reference.
+// A managed PostgreSQL or MySQL database on a Mengi Cloud cluster. Create and update wait until the database runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `name`, `clusterId`, `engine`, `engineVersion`, `tier`, `databaseName` or `restoreFromDatabaseId` replaces the database, which deletes its data: the `protect` resource option guards against that. A database whose last change failed (status `error`) gets the change again on the next `pulumi up --refresh`, which retries it. Destroying a member of a replication group fails and deletes nothing: the API refuses it (409), because a group goes only as a whole. The password is not part of it: it is in the Kubernetes secret `connectionSecretName` in the cluster, and among the organization's secrets named in `credentialSecrets` for deployments to reference.
 //
 // ## Example Usage
 //
@@ -62,6 +62,10 @@ import (
 //						Name:  pulumi.String("DB_NAME"),
 //						Value: main.DatabaseName,
 //					},
+//					&mengi.DeploymentEnvironmentVariableArgs{
+//						Name:      pulumi.String("DATABASE_URL"),
+//						SecretRef: main.CredentialSecrets.Url(),
+//					},
 //				},
 //			})
 //			if err != nil {
@@ -101,6 +105,8 @@ type Database struct {
 	ConnectionSecretName pulumi.StringOutput `pulumi:"connectionSecretName"`
 	// CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.
 	CpuRequest pulumi.Float64Output `pulumi:"cpuRequest"`
+	// Names of the secrets that hold the database's credentials, as the API names them. Reference one from a deployment's `environment_variables.secret_ref`, for example `credential_secrets.url` as `DATABASE_URL`. The names, never the values.
+	CredentialSecrets DatabaseCredentialSecretsOutput `pulumi:"credentialSecrets"`
 	// Name of the database inside the instance. For MySQL: letters, digits and underscores, not starting with a digit, at most 64 characters, and not a word MySQL reserves. Defaults to `app`.
 	DatabaseName pulumi.StringOutput `pulumi:"databaseName"`
 	// `postgresql` or `mysql`.
@@ -190,6 +196,8 @@ type databaseState struct {
 	ConnectionSecretName *string `pulumi:"connectionSecretName"`
 	// CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.
 	CpuRequest *float64 `pulumi:"cpuRequest"`
+	// Names of the secrets that hold the database's credentials, as the API names them. Reference one from a deployment's `environment_variables.secret_ref`, for example `credential_secrets.url` as `DATABASE_URL`. The names, never the values.
+	CredentialSecrets *DatabaseCredentialSecrets `pulumi:"credentialSecrets"`
 	// Name of the database inside the instance. For MySQL: letters, digits and underscores, not starting with a digit, at most 64 characters, and not a word MySQL reserves. Defaults to `app`.
 	DatabaseName *string `pulumi:"databaseName"`
 	// `postgresql` or `mysql`.
@@ -241,6 +249,8 @@ type DatabaseState struct {
 	ConnectionSecretName pulumi.StringPtrInput
 	// CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.
 	CpuRequest pulumi.Float64PtrInput
+	// Names of the secrets that hold the database's credentials, as the API names them. Reference one from a deployment's `environment_variables.secret_ref`, for example `credential_secrets.url` as `DATABASE_URL`. The names, never the values.
+	CredentialSecrets DatabaseCredentialSecretsPtrInput
 	// Name of the database inside the instance. For MySQL: letters, digits and underscores, not starting with a digit, at most 64 characters, and not a word MySQL reserves. Defaults to `app`.
 	DatabaseName pulumi.StringPtrInput
 	// `postgresql` or `mysql`.
@@ -485,6 +495,11 @@ func (o DatabaseOutput) ConnectionSecretName() pulumi.StringOutput {
 // CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.
 func (o DatabaseOutput) CpuRequest() pulumi.Float64Output {
 	return o.ApplyT(func(v *Database) pulumi.Float64Output { return v.CpuRequest }).(pulumi.Float64Output)
+}
+
+// Names of the secrets that hold the database's credentials, as the API names them. Reference one from a deployment's `environment_variables.secret_ref`, for example `credential_secrets.url` as `DATABASE_URL`. The names, never the values.
+func (o DatabaseOutput) CredentialSecrets() DatabaseCredentialSecretsOutput {
+	return o.ApplyT(func(v *Database) DatabaseCredentialSecretsOutput { return v.CredentialSecrets }).(DatabaseCredentialSecretsOutput)
 }
 
 // Name of the database inside the instance. For MySQL: letters, digits and underscores, not starting with a digit, at most 64 characters, and not a word MySQL reserves. Defaults to `app`.

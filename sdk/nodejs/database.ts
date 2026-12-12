@@ -7,7 +7,7 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * A managed PostgreSQL or MySQL database on a Mengi Cloud cluster. Create and update wait until the database runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `name`, `clusterId`, `engine`, `engineVersion`, `tier`, `databaseName` or `restoreFromDatabaseId` replaces the database, which deletes its data: the `protect` resource option guards against that. A database whose last change failed (status `error`) gets the change again on the next `pulumi up --refresh`, which retries it. Destroying a member of a replication group fails and deletes nothing: the platform would delete the whole group. The password is not part of it: it is in the Kubernetes secret `connectionSecretName` in the cluster, and among the organization's secrets for deployments to reference.
+ * A managed PostgreSQL or MySQL database on a Mengi Cloud cluster. Create and update wait until the database runs. A create that fails deletes what it created and reports the reason. If that delete fails too, the error says so and the stack keeps nothing of it: find it in Mengi Cloud and import or delete it before running `pulumi up` again. Changing `name`, `clusterId`, `engine`, `engineVersion`, `tier`, `databaseName` or `restoreFromDatabaseId` replaces the database, which deletes its data: the `protect` resource option guards against that. A database whose last change failed (status `error`) gets the change again on the next `pulumi up --refresh`, which retries it. Destroying a member of a replication group fails and deletes nothing: the API refuses it (409), because a group goes only as a whole. The password is not part of it: it is in the Kubernetes secret `connectionSecretName` in the cluster, and among the organization's secrets named in `credentialSecrets` for deployments to reference.
  *
  * ## Example Usage
  *
@@ -40,6 +40,10 @@ import * as utilities from "./utilities";
  *         {
  *             name: "DB_NAME",
  *             value: main.databaseName,
+ *         },
+ *         {
+ *             name: "DATABASE_URL",
+ *             secretRef: main.credentialSecrets.url,
  *         },
  *     ],
  * });
@@ -127,6 +131,10 @@ export class Database extends pulumi.CustomResource {
      */
     declare public readonly cpuRequest: pulumi.Output<number>;
     /**
+     * Names of the secrets that hold the database's credentials, as the API names them. Reference one from a deployment's `environment_variables.secret_ref`, for example `credential_secrets.url` as `DATABASE_URL`. The names, never the values.
+     */
+    declare public /*out*/ readonly credentialSecrets: pulumi.Output<outputs.DatabaseCredentialSecrets>;
+    /**
      * Name of the database inside the instance. For MySQL: letters, digits and underscores, not starting with a digit, at most 64 characters, and not a word MySQL reserves. Defaults to `app`.
      */
     declare public readonly databaseName: pulumi.Output<string>;
@@ -212,6 +220,7 @@ export class Database extends pulumi.CustomResource {
             resourceInputs["connectionPort"] = state?.connectionPort;
             resourceInputs["connectionSecretName"] = state?.connectionSecretName;
             resourceInputs["cpuRequest"] = state?.cpuRequest;
+            resourceInputs["credentialSecrets"] = state?.credentialSecrets;
             resourceInputs["databaseName"] = state?.databaseName;
             resourceInputs["engine"] = state?.engine;
             resourceInputs["engineVersion"] = state?.engineVersion;
@@ -259,6 +268,7 @@ export class Database extends pulumi.CustomResource {
             resourceInputs["connectionHost"] = undefined /*out*/;
             resourceInputs["connectionPort"] = undefined /*out*/;
             resourceInputs["connectionSecretName"] = undefined /*out*/;
+            resourceInputs["credentialSecrets"] = undefined /*out*/;
             resourceInputs["externalHost"] = undefined /*out*/;
             resourceInputs["organizationId"] = undefined /*out*/;
             resourceInputs["replicas"] = undefined /*out*/;
@@ -305,6 +315,10 @@ export interface DatabaseState {
      * CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.
      */
     cpuRequest?: pulumi.Input<number | undefined>;
+    /**
+     * Names of the secrets that hold the database's credentials, as the API names them. Reference one from a deployment's `environment_variables.secret_ref`, for example `credential_secrets.url` as `DATABASE_URL`. The names, never the values.
+     */
+    credentialSecrets?: pulumi.Input<inputs.DatabaseCredentialSecrets | undefined>;
     /**
      * Name of the database inside the instance. For MySQL: letters, digits and underscores, not starting with a digit, at most 64 characters, and not a word MySQL reserves. Defaults to `app`.
      */

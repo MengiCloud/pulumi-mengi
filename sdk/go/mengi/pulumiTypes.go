@@ -188,6 +188,276 @@ func (o ClusterTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type DatabaseCredentialSecrets struct {
+	// Secret holding the database name.
+	Database *string `pulumi:"database"`
+	// Secret holding the public host name, while `externalAccess` is on.
+	ExternalHost *string `pulumi:"externalHost"`
+	// Secret holding the public connection URL, while `externalAccess` is on.
+	ExternalUrl *string `pulumi:"externalUrl"`
+	// Secret holding the host name inside the cluster.
+	Host *string `pulumi:"host"`
+	// Secret holding the password.
+	Password *string `pulumi:"password"`
+	// Secret holding the port.
+	Port *string `pulumi:"port"`
+	// Secret holding the full connection URL, with user and password, for use inside the cluster.
+	Url *string `pulumi:"url"`
+	// Secret holding the user name.
+	User *string `pulumi:"user"`
+}
+
+// DatabaseCredentialSecretsInput is an input type that accepts DatabaseCredentialSecretsArgs and DatabaseCredentialSecretsOutput values.
+// You can construct a concrete instance of `DatabaseCredentialSecretsInput` via:
+//
+//	DatabaseCredentialSecretsArgs{...}
+type DatabaseCredentialSecretsInput interface {
+	pulumi.Input
+
+	ToDatabaseCredentialSecretsOutput() DatabaseCredentialSecretsOutput
+	ToDatabaseCredentialSecretsOutputWithContext(context.Context) DatabaseCredentialSecretsOutput
+}
+
+type DatabaseCredentialSecretsArgs struct {
+	// Secret holding the database name.
+	Database pulumi.StringPtrInput `pulumi:"database"`
+	// Secret holding the public host name, while `externalAccess` is on.
+	ExternalHost pulumi.StringPtrInput `pulumi:"externalHost"`
+	// Secret holding the public connection URL, while `externalAccess` is on.
+	ExternalUrl pulumi.StringPtrInput `pulumi:"externalUrl"`
+	// Secret holding the host name inside the cluster.
+	Host pulumi.StringPtrInput `pulumi:"host"`
+	// Secret holding the password.
+	Password pulumi.StringPtrInput `pulumi:"password"`
+	// Secret holding the port.
+	Port pulumi.StringPtrInput `pulumi:"port"`
+	// Secret holding the full connection URL, with user and password, for use inside the cluster.
+	Url pulumi.StringPtrInput `pulumi:"url"`
+	// Secret holding the user name.
+	User pulumi.StringPtrInput `pulumi:"user"`
+}
+
+func (DatabaseCredentialSecretsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabaseCredentialSecrets)(nil)).Elem()
+}
+
+func (i DatabaseCredentialSecretsArgs) ToDatabaseCredentialSecretsOutput() DatabaseCredentialSecretsOutput {
+	return i.ToDatabaseCredentialSecretsOutputWithContext(context.Background())
+}
+
+func (i DatabaseCredentialSecretsArgs) ToDatabaseCredentialSecretsOutputWithContext(ctx context.Context) DatabaseCredentialSecretsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabaseCredentialSecretsOutput)
+}
+
+func (i DatabaseCredentialSecretsArgs) ToDatabaseCredentialSecretsPtrOutput() DatabaseCredentialSecretsPtrOutput {
+	return i.ToDatabaseCredentialSecretsPtrOutputWithContext(context.Background())
+}
+
+func (i DatabaseCredentialSecretsArgs) ToDatabaseCredentialSecretsPtrOutputWithContext(ctx context.Context) DatabaseCredentialSecretsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabaseCredentialSecretsOutput).ToDatabaseCredentialSecretsPtrOutputWithContext(ctx)
+}
+
+// DatabaseCredentialSecretsPtrInput is an input type that accepts DatabaseCredentialSecretsArgs, DatabaseCredentialSecretsPtr and DatabaseCredentialSecretsPtrOutput values.
+// You can construct a concrete instance of `DatabaseCredentialSecretsPtrInput` via:
+//
+//	        DatabaseCredentialSecretsArgs{...}
+//
+//	or:
+//
+//	        nil
+type DatabaseCredentialSecretsPtrInput interface {
+	pulumi.Input
+
+	ToDatabaseCredentialSecretsPtrOutput() DatabaseCredentialSecretsPtrOutput
+	ToDatabaseCredentialSecretsPtrOutputWithContext(context.Context) DatabaseCredentialSecretsPtrOutput
+}
+
+type databaseCredentialSecretsPtrType DatabaseCredentialSecretsArgs
+
+func DatabaseCredentialSecretsPtr(v *DatabaseCredentialSecretsArgs) DatabaseCredentialSecretsPtrInput {
+	return (*databaseCredentialSecretsPtrType)(v)
+}
+
+func (*databaseCredentialSecretsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DatabaseCredentialSecrets)(nil)).Elem()
+}
+
+func (i *databaseCredentialSecretsPtrType) ToDatabaseCredentialSecretsPtrOutput() DatabaseCredentialSecretsPtrOutput {
+	return i.ToDatabaseCredentialSecretsPtrOutputWithContext(context.Background())
+}
+
+func (i *databaseCredentialSecretsPtrType) ToDatabaseCredentialSecretsPtrOutputWithContext(ctx context.Context) DatabaseCredentialSecretsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabaseCredentialSecretsPtrOutput)
+}
+
+type DatabaseCredentialSecretsOutput struct{ *pulumi.OutputState }
+
+func (DatabaseCredentialSecretsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabaseCredentialSecrets)(nil)).Elem()
+}
+
+func (o DatabaseCredentialSecretsOutput) ToDatabaseCredentialSecretsOutput() DatabaseCredentialSecretsOutput {
+	return o
+}
+
+func (o DatabaseCredentialSecretsOutput) ToDatabaseCredentialSecretsOutputWithContext(ctx context.Context) DatabaseCredentialSecretsOutput {
+	return o
+}
+
+func (o DatabaseCredentialSecretsOutput) ToDatabaseCredentialSecretsPtrOutput() DatabaseCredentialSecretsPtrOutput {
+	return o.ToDatabaseCredentialSecretsPtrOutputWithContext(context.Background())
+}
+
+func (o DatabaseCredentialSecretsOutput) ToDatabaseCredentialSecretsPtrOutputWithContext(ctx context.Context) DatabaseCredentialSecretsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DatabaseCredentialSecrets) *DatabaseCredentialSecrets {
+		return &v
+	}).(DatabaseCredentialSecretsPtrOutput)
+}
+
+// Secret holding the database name.
+func (o DatabaseCredentialSecretsOutput) Database() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DatabaseCredentialSecrets) *string { return v.Database }).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the public host name, while `externalAccess` is on.
+func (o DatabaseCredentialSecretsOutput) ExternalHost() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DatabaseCredentialSecrets) *string { return v.ExternalHost }).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the public connection URL, while `externalAccess` is on.
+func (o DatabaseCredentialSecretsOutput) ExternalUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DatabaseCredentialSecrets) *string { return v.ExternalUrl }).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the host name inside the cluster.
+func (o DatabaseCredentialSecretsOutput) Host() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DatabaseCredentialSecrets) *string { return v.Host }).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the password.
+func (o DatabaseCredentialSecretsOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DatabaseCredentialSecrets) *string { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the port.
+func (o DatabaseCredentialSecretsOutput) Port() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DatabaseCredentialSecrets) *string { return v.Port }).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the full connection URL, with user and password, for use inside the cluster.
+func (o DatabaseCredentialSecretsOutput) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DatabaseCredentialSecrets) *string { return v.Url }).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the user name.
+func (o DatabaseCredentialSecretsOutput) User() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DatabaseCredentialSecrets) *string { return v.User }).(pulumi.StringPtrOutput)
+}
+
+type DatabaseCredentialSecretsPtrOutput struct{ *pulumi.OutputState }
+
+func (DatabaseCredentialSecretsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DatabaseCredentialSecrets)(nil)).Elem()
+}
+
+func (o DatabaseCredentialSecretsPtrOutput) ToDatabaseCredentialSecretsPtrOutput() DatabaseCredentialSecretsPtrOutput {
+	return o
+}
+
+func (o DatabaseCredentialSecretsPtrOutput) ToDatabaseCredentialSecretsPtrOutputWithContext(ctx context.Context) DatabaseCredentialSecretsPtrOutput {
+	return o
+}
+
+func (o DatabaseCredentialSecretsPtrOutput) Elem() DatabaseCredentialSecretsOutput {
+	return o.ApplyT(func(v *DatabaseCredentialSecrets) DatabaseCredentialSecrets {
+		if v != nil {
+			return *v
+		}
+		var ret DatabaseCredentialSecrets
+		return ret
+	}).(DatabaseCredentialSecretsOutput)
+}
+
+// Secret holding the database name.
+func (o DatabaseCredentialSecretsPtrOutput) Database() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DatabaseCredentialSecrets) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Database
+	}).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the public host name, while `externalAccess` is on.
+func (o DatabaseCredentialSecretsPtrOutput) ExternalHost() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DatabaseCredentialSecrets) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ExternalHost
+	}).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the public connection URL, while `externalAccess` is on.
+func (o DatabaseCredentialSecretsPtrOutput) ExternalUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DatabaseCredentialSecrets) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ExternalUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the host name inside the cluster.
+func (o DatabaseCredentialSecretsPtrOutput) Host() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DatabaseCredentialSecrets) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Host
+	}).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the password.
+func (o DatabaseCredentialSecretsPtrOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DatabaseCredentialSecrets) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Password
+	}).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the port.
+func (o DatabaseCredentialSecretsPtrOutput) Port() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DatabaseCredentialSecrets) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Port
+	}).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the full connection URL, with user and password, for use inside the cluster.
+func (o DatabaseCredentialSecretsPtrOutput) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DatabaseCredentialSecrets) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Url
+	}).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the user name.
+func (o DatabaseCredentialSecretsPtrOutput) User() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DatabaseCredentialSecrets) *string {
+		if v == nil {
+			return nil
+		}
+		return v.User
+	}).(pulumi.StringPtrOutput)
+}
+
 type DatabaseTimeouts struct {
 	// How long a create waits for the database to run, such as `45m`. Defaults to `30m`.
 	Create *string `pulumi:"create"`
@@ -1811,6 +2081,276 @@ func (o DeploymentVolumeArrayOutput) Index(i pulumi.IntInput) DeploymentVolumeOu
 	}).(DeploymentVolumeOutput)
 }
 
+type GetDatabaseCredentialSecrets struct {
+	// Secret holding the database name.
+	Database *string `pulumi:"database"`
+	// Secret holding the public host name, while `externalAccess` is on.
+	ExternalHost *string `pulumi:"externalHost"`
+	// Secret holding the public connection URL, while `externalAccess` is on.
+	ExternalUrl *string `pulumi:"externalUrl"`
+	// Secret holding the host name inside the cluster.
+	Host *string `pulumi:"host"`
+	// Secret holding the password.
+	Password *string `pulumi:"password"`
+	// Secret holding the port.
+	Port *string `pulumi:"port"`
+	// Secret holding the full connection URL, with user and password, for use inside the cluster.
+	Url *string `pulumi:"url"`
+	// Secret holding the user name.
+	User *string `pulumi:"user"`
+}
+
+// GetDatabaseCredentialSecretsInput is an input type that accepts GetDatabaseCredentialSecretsArgs and GetDatabaseCredentialSecretsOutput values.
+// You can construct a concrete instance of `GetDatabaseCredentialSecretsInput` via:
+//
+//	GetDatabaseCredentialSecretsArgs{...}
+type GetDatabaseCredentialSecretsInput interface {
+	pulumi.Input
+
+	ToGetDatabaseCredentialSecretsOutput() GetDatabaseCredentialSecretsOutput
+	ToGetDatabaseCredentialSecretsOutputWithContext(context.Context) GetDatabaseCredentialSecretsOutput
+}
+
+type GetDatabaseCredentialSecretsArgs struct {
+	// Secret holding the database name.
+	Database pulumi.StringPtrInput `pulumi:"database"`
+	// Secret holding the public host name, while `externalAccess` is on.
+	ExternalHost pulumi.StringPtrInput `pulumi:"externalHost"`
+	// Secret holding the public connection URL, while `externalAccess` is on.
+	ExternalUrl pulumi.StringPtrInput `pulumi:"externalUrl"`
+	// Secret holding the host name inside the cluster.
+	Host pulumi.StringPtrInput `pulumi:"host"`
+	// Secret holding the password.
+	Password pulumi.StringPtrInput `pulumi:"password"`
+	// Secret holding the port.
+	Port pulumi.StringPtrInput `pulumi:"port"`
+	// Secret holding the full connection URL, with user and password, for use inside the cluster.
+	Url pulumi.StringPtrInput `pulumi:"url"`
+	// Secret holding the user name.
+	User pulumi.StringPtrInput `pulumi:"user"`
+}
+
+func (GetDatabaseCredentialSecretsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDatabaseCredentialSecrets)(nil)).Elem()
+}
+
+func (i GetDatabaseCredentialSecretsArgs) ToGetDatabaseCredentialSecretsOutput() GetDatabaseCredentialSecretsOutput {
+	return i.ToGetDatabaseCredentialSecretsOutputWithContext(context.Background())
+}
+
+func (i GetDatabaseCredentialSecretsArgs) ToGetDatabaseCredentialSecretsOutputWithContext(ctx context.Context) GetDatabaseCredentialSecretsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDatabaseCredentialSecretsOutput)
+}
+
+func (i GetDatabaseCredentialSecretsArgs) ToGetDatabaseCredentialSecretsPtrOutput() GetDatabaseCredentialSecretsPtrOutput {
+	return i.ToGetDatabaseCredentialSecretsPtrOutputWithContext(context.Background())
+}
+
+func (i GetDatabaseCredentialSecretsArgs) ToGetDatabaseCredentialSecretsPtrOutputWithContext(ctx context.Context) GetDatabaseCredentialSecretsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDatabaseCredentialSecretsOutput).ToGetDatabaseCredentialSecretsPtrOutputWithContext(ctx)
+}
+
+// GetDatabaseCredentialSecretsPtrInput is an input type that accepts GetDatabaseCredentialSecretsArgs, GetDatabaseCredentialSecretsPtr and GetDatabaseCredentialSecretsPtrOutput values.
+// You can construct a concrete instance of `GetDatabaseCredentialSecretsPtrInput` via:
+//
+//	        GetDatabaseCredentialSecretsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetDatabaseCredentialSecretsPtrInput interface {
+	pulumi.Input
+
+	ToGetDatabaseCredentialSecretsPtrOutput() GetDatabaseCredentialSecretsPtrOutput
+	ToGetDatabaseCredentialSecretsPtrOutputWithContext(context.Context) GetDatabaseCredentialSecretsPtrOutput
+}
+
+type getDatabaseCredentialSecretsPtrType GetDatabaseCredentialSecretsArgs
+
+func GetDatabaseCredentialSecretsPtr(v *GetDatabaseCredentialSecretsArgs) GetDatabaseCredentialSecretsPtrInput {
+	return (*getDatabaseCredentialSecretsPtrType)(v)
+}
+
+func (*getDatabaseCredentialSecretsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDatabaseCredentialSecrets)(nil)).Elem()
+}
+
+func (i *getDatabaseCredentialSecretsPtrType) ToGetDatabaseCredentialSecretsPtrOutput() GetDatabaseCredentialSecretsPtrOutput {
+	return i.ToGetDatabaseCredentialSecretsPtrOutputWithContext(context.Background())
+}
+
+func (i *getDatabaseCredentialSecretsPtrType) ToGetDatabaseCredentialSecretsPtrOutputWithContext(ctx context.Context) GetDatabaseCredentialSecretsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDatabaseCredentialSecretsPtrOutput)
+}
+
+type GetDatabaseCredentialSecretsOutput struct{ *pulumi.OutputState }
+
+func (GetDatabaseCredentialSecretsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDatabaseCredentialSecrets)(nil)).Elem()
+}
+
+func (o GetDatabaseCredentialSecretsOutput) ToGetDatabaseCredentialSecretsOutput() GetDatabaseCredentialSecretsOutput {
+	return o
+}
+
+func (o GetDatabaseCredentialSecretsOutput) ToGetDatabaseCredentialSecretsOutputWithContext(ctx context.Context) GetDatabaseCredentialSecretsOutput {
+	return o
+}
+
+func (o GetDatabaseCredentialSecretsOutput) ToGetDatabaseCredentialSecretsPtrOutput() GetDatabaseCredentialSecretsPtrOutput {
+	return o.ToGetDatabaseCredentialSecretsPtrOutputWithContext(context.Background())
+}
+
+func (o GetDatabaseCredentialSecretsOutput) ToGetDatabaseCredentialSecretsPtrOutputWithContext(ctx context.Context) GetDatabaseCredentialSecretsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetDatabaseCredentialSecrets) *GetDatabaseCredentialSecrets {
+		return &v
+	}).(GetDatabaseCredentialSecretsPtrOutput)
+}
+
+// Secret holding the database name.
+func (o GetDatabaseCredentialSecretsOutput) Database() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetDatabaseCredentialSecrets) *string { return v.Database }).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the public host name, while `externalAccess` is on.
+func (o GetDatabaseCredentialSecretsOutput) ExternalHost() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetDatabaseCredentialSecrets) *string { return v.ExternalHost }).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the public connection URL, while `externalAccess` is on.
+func (o GetDatabaseCredentialSecretsOutput) ExternalUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetDatabaseCredentialSecrets) *string { return v.ExternalUrl }).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the host name inside the cluster.
+func (o GetDatabaseCredentialSecretsOutput) Host() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetDatabaseCredentialSecrets) *string { return v.Host }).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the password.
+func (o GetDatabaseCredentialSecretsOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetDatabaseCredentialSecrets) *string { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the port.
+func (o GetDatabaseCredentialSecretsOutput) Port() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetDatabaseCredentialSecrets) *string { return v.Port }).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the full connection URL, with user and password, for use inside the cluster.
+func (o GetDatabaseCredentialSecretsOutput) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetDatabaseCredentialSecrets) *string { return v.Url }).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the user name.
+func (o GetDatabaseCredentialSecretsOutput) User() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetDatabaseCredentialSecrets) *string { return v.User }).(pulumi.StringPtrOutput)
+}
+
+type GetDatabaseCredentialSecretsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetDatabaseCredentialSecretsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetDatabaseCredentialSecrets)(nil)).Elem()
+}
+
+func (o GetDatabaseCredentialSecretsPtrOutput) ToGetDatabaseCredentialSecretsPtrOutput() GetDatabaseCredentialSecretsPtrOutput {
+	return o
+}
+
+func (o GetDatabaseCredentialSecretsPtrOutput) ToGetDatabaseCredentialSecretsPtrOutputWithContext(ctx context.Context) GetDatabaseCredentialSecretsPtrOutput {
+	return o
+}
+
+func (o GetDatabaseCredentialSecretsPtrOutput) Elem() GetDatabaseCredentialSecretsOutput {
+	return o.ApplyT(func(v *GetDatabaseCredentialSecrets) GetDatabaseCredentialSecrets {
+		if v != nil {
+			return *v
+		}
+		var ret GetDatabaseCredentialSecrets
+		return ret
+	}).(GetDatabaseCredentialSecretsOutput)
+}
+
+// Secret holding the database name.
+func (o GetDatabaseCredentialSecretsPtrOutput) Database() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDatabaseCredentialSecrets) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Database
+	}).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the public host name, while `externalAccess` is on.
+func (o GetDatabaseCredentialSecretsPtrOutput) ExternalHost() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDatabaseCredentialSecrets) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ExternalHost
+	}).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the public connection URL, while `externalAccess` is on.
+func (o GetDatabaseCredentialSecretsPtrOutput) ExternalUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDatabaseCredentialSecrets) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ExternalUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the host name inside the cluster.
+func (o GetDatabaseCredentialSecretsPtrOutput) Host() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDatabaseCredentialSecrets) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Host
+	}).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the password.
+func (o GetDatabaseCredentialSecretsPtrOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDatabaseCredentialSecrets) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Password
+	}).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the port.
+func (o GetDatabaseCredentialSecretsPtrOutput) Port() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDatabaseCredentialSecrets) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Port
+	}).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the full connection URL, with user and password, for use inside the cluster.
+func (o GetDatabaseCredentialSecretsPtrOutput) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDatabaseCredentialSecrets) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Url
+	}).(pulumi.StringPtrOutput)
+}
+
+// Secret holding the user name.
+func (o GetDatabaseCredentialSecretsPtrOutput) User() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetDatabaseCredentialSecrets) *string {
+		if v == nil {
+			return nil
+		}
+		return v.User
+	}).(pulumi.StringPtrOutput)
+}
+
 type GetDeploymentAdditionalPort struct {
 	// Port name: 1 to 15 lower-case letters, digits or `-`, with at least one letter, not starting or ending with `-`, and not `http`. Unset means `port-<port>`.
 	Name *string `pulumi:"name"`
@@ -3262,6 +3802,8 @@ func (o GetDeploymentVolumeArrayOutput) Index(i pulumi.IntInput) GetDeploymentVo
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterTimeoutsInput)(nil)).Elem(), ClusterTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterTimeoutsPtrInput)(nil)).Elem(), ClusterTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseCredentialSecretsInput)(nil)).Elem(), DatabaseCredentialSecretsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseCredentialSecretsPtrInput)(nil)).Elem(), DatabaseCredentialSecretsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseTimeoutsInput)(nil)).Elem(), DatabaseTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseTimeoutsPtrInput)(nil)).Elem(), DatabaseTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentAdditionalPortInput)(nil)).Elem(), DeploymentAdditionalPortArgs{})
@@ -3280,6 +3822,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentHealthChecksStartupPtrInput)(nil)).Elem(), DeploymentHealthChecksStartupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentVolumeInput)(nil)).Elem(), DeploymentVolumeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentVolumeArrayInput)(nil)).Elem(), DeploymentVolumeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDatabaseCredentialSecretsInput)(nil)).Elem(), GetDatabaseCredentialSecretsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDatabaseCredentialSecretsPtrInput)(nil)).Elem(), GetDatabaseCredentialSecretsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentAdditionalPortInput)(nil)).Elem(), GetDeploymentAdditionalPortArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentAdditionalPortArrayInput)(nil)).Elem(), GetDeploymentAdditionalPortArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentBackupsInput)(nil)).Elem(), GetDeploymentBackupsArgs{})
@@ -3298,6 +3842,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDeploymentVolumeArrayInput)(nil)).Elem(), GetDeploymentVolumeArray{})
 	pulumi.RegisterOutputType(ClusterTimeoutsOutput{})
 	pulumi.RegisterOutputType(ClusterTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(DatabaseCredentialSecretsOutput{})
+	pulumi.RegisterOutputType(DatabaseCredentialSecretsPtrOutput{})
 	pulumi.RegisterOutputType(DatabaseTimeoutsOutput{})
 	pulumi.RegisterOutputType(DatabaseTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(DeploymentAdditionalPortOutput{})
@@ -3316,6 +3862,8 @@ func init() {
 	pulumi.RegisterOutputType(DeploymentHealthChecksStartupPtrOutput{})
 	pulumi.RegisterOutputType(DeploymentVolumeOutput{})
 	pulumi.RegisterOutputType(DeploymentVolumeArrayOutput{})
+	pulumi.RegisterOutputType(GetDatabaseCredentialSecretsOutput{})
+	pulumi.RegisterOutputType(GetDatabaseCredentialSecretsPtrOutput{})
 	pulumi.RegisterOutputType(GetDeploymentAdditionalPortOutput{})
 	pulumi.RegisterOutputType(GetDeploymentAdditionalPortArrayOutput{})
 	pulumi.RegisterOutputType(GetDeploymentBackupsOutput{})

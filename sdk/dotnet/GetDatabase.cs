@@ -12,7 +12,7 @@ namespace Pulumi.Mengi
     public static class GetDatabase
     {
         /// <summary>
-        /// Reads a managed database by its ID, for example to connect a deployment to it. The credentials are not part of it.
+        /// Reads a managed database by its ID, for example to connect a deployment to it. The credentials are not part of it; `CredentialSecrets` names the secrets that hold them.
         /// 
         /// ## Example Usage
         /// 
@@ -56,7 +56,7 @@ namespace Pulumi.Mengi
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetDatabaseResult>("mengi:index/getDatabase:getDatabase", args ?? new GetDatabaseArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Reads a managed database by its ID, for example to connect a deployment to it. The credentials are not part of it.
+        /// Reads a managed database by its ID, for example to connect a deployment to it. The credentials are not part of it; `CredentialSecrets` names the secrets that hold them.
         /// 
         /// ## Example Usage
         /// 
@@ -100,7 +100,7 @@ namespace Pulumi.Mengi
             => global::Pulumi.Deployment.Instance.Invoke<GetDatabaseResult>("mengi:index/getDatabase:getDatabase", args ?? new GetDatabaseInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Reads a managed database by its ID, for example to connect a deployment to it. The credentials are not part of it.
+        /// Reads a managed database by its ID, for example to connect a deployment to it. The credentials are not part of it; `CredentialSecrets` names the secrets that hold them.
         /// 
         /// ## Example Usage
         /// 
@@ -210,6 +210,10 @@ namespace Pulumi.Mengi
         /// </summary>
         public readonly double CpuRequest;
         /// <summary>
+        /// Names of the secrets that hold the database's credentials, as the API names them. Reference one from a deployment's `environment_variables.secret_ref`, for example `credential_secrets.url` as `DATABASE_URL`. The names, never the values.
+        /// </summary>
+        public readonly Outputs.GetDatabaseCredentialSecretsResult? CredentialSecrets;
+        /// <summary>
         /// Name of the database inside the instance. For MySQL: letters, digits and underscores, not starting with a digit, at most 64 characters, and not a word MySQL reserves. Defaults to `App`.
         /// </summary>
         public readonly string DatabaseName;
@@ -288,6 +292,8 @@ namespace Pulumi.Mengi
 
             double cpuRequest,
 
+            Outputs.GetDatabaseCredentialSecretsResult? credentialSecrets,
+
             string databaseName,
 
             string engine,
@@ -326,6 +332,7 @@ namespace Pulumi.Mengi
             ConnectionPort = connectionPort;
             ConnectionSecretName = connectionSecretName;
             CpuRequest = cpuRequest;
+            CredentialSecrets = credentialSecrets;
             DatabaseName = databaseName;
             Engine = engine;
             EngineVersion = engineVersion;
