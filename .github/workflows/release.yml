@@ -14,7 +14,8 @@ name: Release
 # A run with dry_run unset, from main, or a pushed vX.Y.Z tag on main, is a
 # release. Once those checks pass it waits in the environment "release" for
 # approval, then tags vX.Y.Z, puts the plugin archives on the GitHub release
-# of the tag, publishes to npm, PyPI and NuGet through trusted publishing (no
+# of the tag, stages the npm package (a maintainer promotes it by hand, see
+# RELEASING.md), publishes to PyPI and NuGet through trusted publishing (no
 # publish token is stored), and last tags sdk/vX.Y.Z, the Go SDK's module in
 # sdk/, which also marks the release complete. A pushed tag must be the
 # version the changes call for, so that a breaking change cannot ship as a
@@ -328,7 +329,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           GORELEASER_CURRENT_TAG: ${{ needs.version.outputs.version }}
       # Trusted publishing needs npm 11.5.1 or later.
-      - name: Publish to npm
+      - name: Stage the npm package
         run: |
           v=${TAG#v}
           if [ "$(printf '%s\n' 11.5.1 "$(npm --version)" | sort -V | head -n 1)" != 11.5.1 ]; then
@@ -336,9 +337,10 @@ jobs:
             exit 1
           fi
           if [ -n "$(npm view "@mengicloud/pulumi@$v" version 2>/dev/null)" ]; then
-            echo "@mengicloud/pulumi@$v is already published."
+            echo "@mengicloud/pulumi@$v is already live on npm."
           else
-            npm publish --provenance --access public "./dist/mengicloud-pulumi-$v.tgz"
+            npm stage publish --provenance --access public "./dist/mengicloud-pulumi-$v.tgz"
+            echo "::notice::Staged @mengicloud/pulumi@$v. A maintainer with 2FA must promote it: npm stage list, then npm stage approve <stage-id> (RELEASING.md)."
           fi
       - run: |
           mkdir pypi
