@@ -11,7 +11,7 @@ The Mengi Cloud provider is available as a package in these Pulumi languages:
 - JavaScript/TypeScript: [`@mengicloud/pulumi`](https://www.npmjs.com/package/@mengicloud/pulumi)
 - Python: [`pulumi-mengi`](https://pypi.org/project/pulumi-mengi/)
 - Go: [`github.com/MengiCloud/pulumi-mengi/sdk/go/mengi`](https://pkg.go.dev/github.com/MengiCloud/pulumi-mengi/sdk/go/mengi)
-- .NET: [`Pulumi.Mengi`](https://www.nuget.org/packages/Pulumi.Mengi)
+- .NET: [`MengiCloud.Pulumi.Mengi`](https://www.nuget.org/packages/MengiCloud.Pulumi.Mengi)
 
 Each package names the provider plugin of its own version, and Pulumi downloads that plugin from the [pulumi-mengi releases](https://github.com/MengiCloud/pulumi-mengi/releases) on the first `pulumi preview` or `pulumi up`. To install it ahead of time, for example on a machine that runs without network access later, give the version:
 
@@ -162,7 +162,7 @@ func main() {
 
 ```csharp
 using Pulumi;
-using Mengi = Pulumi.Mengi;
+using Mengi = MengiCloud.Pulumi.Mengi;
 
 return await Deployment.RunAsync(() =>
 {

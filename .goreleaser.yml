@@ -56,3 +56,10 @@ release:
 changelog:
   use: git
   sort: asc
+
+git:
+  # sdk/vX.Y.Z tags the Go SDK module, not a release. git describe picks the
+  # newest tag on an ancestor, which can be sdk/vX.Y.Z, and goreleaser then
+  # fails with `version "sdk/v0.1.0" has invalid characters`.
+  ignore_tags:
+    - "sdk/*"

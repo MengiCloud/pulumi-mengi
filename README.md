@@ -18,7 +18,7 @@ Mozilla Public License 2.0.
 | TypeScript, JavaScript | `@mengicloud/pulumi` | `npm install @mengicloud/pulumi` |
 | Python | `pulumi-mengi` | `pip install pulumi-mengi` |
 | Go | `github.com/MengiCloud/pulumi-mengi/sdk/go/mengi` | `go get github.com/MengiCloud/pulumi-mengi/sdk/go/mengi` |
-| C#, .NET | `Pulumi.Mengi` | `dotnet add package Pulumi.Mengi` |
+| C#, .NET | `MengiCloud.Pulumi.Mengi` | `dotnet add package MengiCloud.Pulumi.Mengi` |
 
 Pulumi downloads the matching provider plugin from this repository's releases
 on the first `pulumi preview` or `pulumi up`.

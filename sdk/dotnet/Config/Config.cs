@@ -4,7 +4,7 @@
 using System;
 using System.Collections.Immutable;
 
-namespace Pulumi.Mengi
+namespace MengiCloud.Pulumi.Mengi
 {
     public static class Config
     {

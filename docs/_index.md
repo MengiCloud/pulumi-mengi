@@ -69,7 +69,7 @@ go get github.com/MengiCloud/pulumi-mengi/sdk/go/mengi
 {{% choosable language csharp %}}
 
 ```bash
-dotnet add package Pulumi.Mengi
+dotnet add package MengiCloud.Pulumi.Mengi
 ```
 
 {{% /choosable %}}
@@ -272,7 +272,7 @@ func main() {
 ```csharp
 using System.Collections.Generic;
 using Pulumi;
-using Mengi = Pulumi.Mengi;
+using Mengi = MengiCloud.Pulumi.Mengi;
 
 return await Deployment.RunAsync(() =>
 {
@@ -406,7 +406,7 @@ func main() {
 ```csharp
 using System.Collections.Generic;
 using Pulumi;
-using Mengi = Pulumi.Mengi;
+using Mengi = MengiCloud.Pulumi.Mengi;
 
 return await Deployment.RunAsync(() =>
 {

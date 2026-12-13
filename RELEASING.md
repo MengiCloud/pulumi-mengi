@@ -18,7 +18,7 @@ last release. Nobody picks the number.
 3. It tags `vX.Y.Z`, creates the GitHub release with the plugin archives
    (`pulumi-resource-mengi-vX.Y.Z-<os>-<arch>.tar.gz`, which Pulumi
    downloads) and their checksums, stages `@mengicloud/pulumi` on npm,
-   publishes `pulumi-mengi` to PyPI and `Pulumi.Mengi` to NuGet, and last
+   publishes `pulumi-mengi` to PyPI and `MengiCloud.Pulumi.Mengi` to NuGet, and last
    tags `sdk/vX.Y.Z`, from which Go programs get
    `github.com/MengiCloud/pulumi-mengi/sdk@vX.Y.Z`. The staged npm package
    is not live yet: promote it by hand (step 4 below).
@@ -100,9 +100,13 @@ repository's `release.yml` running in the environment `release`.
   Publishing): repository owner `MengiCloud`, repository `pulumi-mengi`,
   workflow file `release.yml`, environment `release`. Then set the repository
   variable `NUGET_USER` (Settings, Secrets and variables, Actions, Variables)
-  to the nuget.org user name, not the email, of the policy's owner. A package
-  ID prefix reservation is optional: `Pulumi.*` is Pulumi's prefix, open to
-  everyone, so `Pulumi.Mengi` shows without the verified mark.
+  to the nuget.org user name, not the email, of the policy's owner, and the
+  policy's package glob must be `MengiCloud.Pulumi.Mengi*`. The package ID
+  cannot be `Pulumi.Mengi`: nuget.org reserves the `Pulumi.*` prefix to
+  Pulumi, and a push under it is refused with 409 "already exists at feed"
+  while every read endpoint 404s. The .NET package is therefore
+  `MengiCloud.Pulumi.Mengi` (schema `language.csharp.rootNamespace` is
+  `MengiCloud.Pulumi`), the pattern other community providers use.
 - Pulumi Registry, after the first release: a pull request to
   [pulumi/registry](https://github.com/pulumi/registry) that adds
   `{"repoSlug": "MengiCloud/pulumi-mengi", "schemaFile": "provider/cmd/pulumi-resource-mengi/schema.json"}`
