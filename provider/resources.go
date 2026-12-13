@@ -51,7 +51,7 @@ func databaseInfo() *tfbridge.ResourceInfo {
 // mengi:index:get<Name>.
 func Provider() tfbridge.ProviderInfo {
 	p := tfbridge.ProviderInfo{
-		P:                 pfbridge.ShimProvider(tfprovider.New(Version)()),
+		P:                 pfbridge.ShimProvider(tfprovider.New(Version, tfprovider.WithUserAgent("pulumi-mengi/"+Version))()),
 		Name:              "mengi",
 		DisplayName:       "Mengi Cloud",
 		Publisher:         "Mengi Cloud",
