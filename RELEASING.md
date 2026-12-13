@@ -17,10 +17,16 @@ last release. Nobody picks the number.
    it there.
 3. It tags `vX.Y.Z`, creates the GitHub release with the plugin archives
    (`pulumi-resource-mengi-vX.Y.Z-<os>-<arch>.tar.gz`, which Pulumi
-   downloads) and their checksums, publishes `@mengicloud/pulumi` to npm,
-   `pulumi-mengi` to PyPI and `Pulumi.Mengi` to NuGet, and last tags
-   `sdk/vX.Y.Z`, from which Go programs get
-   `github.com/MengiCloud/pulumi-mengi/sdk@vX.Y.Z`.
+   downloads) and their checksums, stages `@mengicloud/pulumi` on npm,
+   publishes `pulumi-mengi` to PyPI and `Pulumi.Mengi` to NuGet, and last
+   tags `sdk/vX.Y.Z`, from which Go programs get
+   `github.com/MengiCloud/pulumi-mengi/sdk@vX.Y.Z`. The staged npm package
+   is not live yet: promote it by hand (step 4 below).
+
+4. Promote the staged npm package by hand (2FA): `npm stage list` to find the
+   stage id of the version, then `npm stage approve <stage-id> --otp <code>`.
+   Until then `@mengicloud/pulumi@<version>` is not installable; PyPI, NuGet,
+   the Go module tag and the GitHub release are already live.
 
 A failed release is finished by rerunning its failed jobs, before any other
 release: the tags and the npm, PyPI and NuGet packages already published stay
@@ -83,8 +89,10 @@ repository's `release.yml` running in the environment `release`.
   and `npm deprecate @mengicloud/pulumi@0.0.0 "Placeholder: use 0.1.0 or later."`.
   Then, in the package's settings, add a trusted publisher: GitHub Actions,
   organization `MengiCloud`, repository `pulumi-mengi`, workflow
-  `release.yml`, environment `release`, allowed to `npm publish`. npm drops
-  one that publishes nothing within two days, so release within two days.
+  `release.yml`, environment `release`, allowed to `npm stage publish` only
+  (leave "Allow npm publish" unticked: staged publishing needs just stage,
+  and a direct publish stays impossible). npm drops one that publishes
+  nothing within two days, so release within two days.
 - PyPI: add a pending trusted publisher (pypi.org, Your account,
   Publishing): project `pulumi-mengi`, owner `MengiCloud`, repository
   `pulumi-mengi`, workflow `release.yml`, environment `release`.
