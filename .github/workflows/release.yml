@@ -338,6 +338,8 @@ jobs:
           fi
           if [ -n "$(npm view "@mengicloud/pulumi@$v" version 2>/dev/null)" ]; then
             echo "@mengicloud/pulumi@$v is already live on npm."
+          elif npm stage list 2>/dev/null | grep -q "$v"; then
+            echo "@mengicloud/pulumi@$v is already staged (npm view cannot see staged versions; staging it again fails with E409). Promote it: npm stage approve (RELEASING.md)."
           else
             npm stage publish --provenance --access public "./dist/mengicloud-pulumi-$v.tgz"
             echo "::notice::Staged @mengicloud/pulumi@$v. A maintainer with 2FA must promote it: npm stage list, then npm stage approve <stage-id> (RELEASING.md)."
