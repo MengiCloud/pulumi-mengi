@@ -21,9 +21,12 @@ const (
 // import of what it created, and a destroy, checking each step against the
 // API.
 func TestAccLifecycle(t *testing.T) {
+	// Both SDKs write to the same test organization's secret store. Run the
+	// programs one at a time and serialize writes within each Pulumi update
+	// to avoid intermittent 502s when secrets are created concurrently.
+	t.Setenv("PULUMI_PARALLEL", "1")
 	for _, lang := range languages {
 		t.Run(lang.name, func(t *testing.T) {
-			t.Parallel()
 			p := newProgram(t, lang, "", "")
 
 			up := p.Up(t)
@@ -136,6 +139,9 @@ func TestAccLifecycle(t *testing.T) {
 // database through DATABASE_URL, so the two failures are separate scenarios:
 // in the database-failure one the deployment never starts.
 func TestAccFailedCreateLeavesNothing(t *testing.T) {
+	// These programs also create secrets in the shared test organization
+	// before the database or deployment failure is checked.
+	t.Setenv("PULUMI_PARALLEL", "1")
 	for _, lang := range languages {
 		for _, scenario := range []struct {
 			name               string
@@ -168,7 +174,6 @@ func TestAccFailedCreateLeavesNothing(t *testing.T) {
 			},
 		} {
 			t.Run(lang.name+"/"+scenario.name, func(t *testing.T) {
-				t.Parallel()
 				p := newProgram(t, lang, scenario.deploymentSuffix, scenario.databaseSuffix)
 
 				_, err := p.UpErr(t)
