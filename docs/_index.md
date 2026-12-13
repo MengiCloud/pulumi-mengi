@@ -96,7 +96,7 @@ pulumi package add mengi
 Install the provider plugin from its GitHub releases, declare the provider in your program, then run `pulumi install`:
 
 ```bash
-pulumi plugin install resource mengi 1.0.0 --server github://api.github.com/MengiCloud/pulumi-mengi
+pulumi plugin install resource mengi 0.1.0 --server github://api.github.com/MengiCloud/pulumi-mengi
 ```
 
 ```hcl
@@ -104,7 +104,7 @@ terraform {
   required_providers {
     mengi = {
       source  = "pulumi/mengi"
-      version = "1.0.0"
+      version = "0.1.0"
     }
   }
 }
