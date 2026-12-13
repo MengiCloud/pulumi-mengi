@@ -160,11 +160,11 @@ jobs:
               <RestoreSources>$PWD/dist</RestoreSources>
             </PropertyGroup>
             <ItemGroup>
-              <PackageReference Include="Pulumi.Mengi" Version="[${TAG#v}]" />
+              <PackageReference Include="MengiCloud.Pulumi.Mengi" Version="[${TAG#v}]" />
             </ItemGroup>
           </Project>
           EOF
-          echo 'System.Console.WriteLine(typeof(Pulumi.Mengi.Deployment).Assembly.GetName().Version);' > "$check/Program.cs"
+          echo 'System.Console.WriteLine(typeof(MengiCloud.Pulumi.Mengi.Deployment).Assembly.GetName().Version);' > "$check/Program.cs"
           # A failed restore may leave its errors only in the assets file.
           if ! dotnet restore "$check/check.csproj"; then
             jq '.logs' "$check/obj/project.assets.json" || true
@@ -172,7 +172,7 @@ jobs:
           fi
           dotnet build --no-restore "$check/check.csproj"
           got=$(dotnet run --no-build --project "$check/check.csproj")
-          echo "Pulumi.Mengi assembly version $got"
+          echo "MengiCloud.Pulumi.Mengi assembly version $got"
           [ "$got" = "${TAG#v}.0" ] || { echo "::error::want assembly version ${TAG#v}.0"; exit 1; }
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -180,7 +180,7 @@ jobs:
           path: |
             dist/mengicloud-pulumi-*.tgz
             dist/pulumi_mengi-*
-            dist/Pulumi.Mengi.*.nupkg
+            dist/MengiCloud.Pulumi.Mengi.*.nupkg
           if-no-files-found: error
 
   # The plugin archives, built as the release builds them, and checked.
@@ -360,7 +360,7 @@ jobs:
         env:
           NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
         run: |
-          dotnet nuget push "dist/Pulumi.Mengi.${TAG#v}.nupkg" --api-key "$NUGET_API_KEY" \
+          dotnet nuget push "dist/MengiCloud.Pulumi.Mengi.${TAG#v}.nupkg" --api-key "$NUGET_API_KEY" \
             --source https://api.nuget.org/v3/index.json --skip-duplicate
       # Last: Go programs see the version, and scripts/next-version.sh counts
       # it as released, only once everything else is published.

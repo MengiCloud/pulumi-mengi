@@ -92,7 +92,9 @@ func Provider() tfbridge.ProviderInfo {
 			GenerateResourceContainerTypes: true,
 		},
 		CSharp: &tfbridge.CSharpInfo{
-			RootNamespace:     "Pulumi",
+			// nuget.org reserves the Pulumi.* prefix to Pulumi, so the .NET
+			// package cannot be Pulumi.Mengi: it is MengiCloud.Pulumi.Mengi.
+			RootNamespace:     "MengiCloud.Pulumi",
 			PackageReferences: map[string]string{"Pulumi": "3.*"},
 		},
 	}
