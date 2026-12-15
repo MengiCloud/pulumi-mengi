@@ -30,6 +30,7 @@ class DeploymentArgs:
                  container_port: pulumi.Input[Optional[_builtins.int]] = None,
                  cpu_request: pulumi.Input[Optional[_builtins.float]] = None,
                  custom_domain: pulumi.Input[Optional[_builtins.str]] = None,
+                 custom_domain_target: pulumi.Input[Optional[_builtins.str]] = None,
                  custom_values_yaml: pulumi.Input[Optional[_builtins.str]] = None,
                  deployment_type: pulumi.Input[Optional[_builtins.str]] = None,
                  docker_image: pulumi.Input[Optional[_builtins.str]] = None,
@@ -62,6 +63,7 @@ class DeploymentArgs:
         :param pulumi.Input[_builtins.int] container_port: Port the container listens on. Defaults to 8080.
         :param pulumi.Input[_builtins.float] cpu_request: CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.
         :param pulumi.Input[_builtins.str] custom_domain: Host name in your own domain to serve the deployment at, such as `app.example.com`.
+        :param pulumi.Input[_builtins.str] custom_domain_target: IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs `custom_domain`.
         :param pulumi.Input[_builtins.str] custom_values_yaml: Values for the Helm chart, as a YAML mapping.
         :param pulumi.Input[_builtins.str] deployment_type: `docker` runs the container image `docker_image`; `helm` installs the Helm chart `helm_chart_name` from `helm_repo_url`. Defaults to `docker`.
         :param pulumi.Input[_builtins.str] docker_image: Container image to run, such as `nginx:1.27` or `ghcr.io/org/app@sha256:...`. Required when `deployment_type` is `docker`.
@@ -99,6 +101,8 @@ class DeploymentArgs:
             pulumi.set(__self__, "cpu_request", cpu_request)
         if custom_domain is not None:
             pulumi.set(__self__, "custom_domain", custom_domain)
+        if custom_domain_target is not None:
+            pulumi.set(__self__, "custom_domain_target", custom_domain_target)
         if custom_values_yaml is not None:
             pulumi.set(__self__, "custom_values_yaml", custom_values_yaml)
         if deployment_type is not None:
@@ -247,6 +251,18 @@ class DeploymentArgs:
     @custom_domain.setter
     def custom_domain(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "custom_domain", value)
+
+    @_builtins.property
+    @pulumi.getter(name="customDomainTarget")
+    def custom_domain_target(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs `custom_domain`.
+        """
+        return pulumi.get(self, "custom_domain_target")
+
+    @custom_domain_target.setter
+    def custom_domain_target(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "custom_domain_target", value)
 
     @_builtins.property
     @pulumi.getter(name="customValuesYaml")
@@ -500,6 +516,7 @@ class _DeploymentState:
                  container_port: pulumi.Input[Optional[_builtins.int]] = None,
                  cpu_request: pulumi.Input[Optional[_builtins.float]] = None,
                  custom_domain: pulumi.Input[Optional[_builtins.str]] = None,
+                 custom_domain_target: pulumi.Input[Optional[_builtins.str]] = None,
                  custom_values_yaml: pulumi.Input[Optional[_builtins.str]] = None,
                  deployment_type: pulumi.Input[Optional[_builtins.str]] = None,
                  docker_image: pulumi.Input[Optional[_builtins.str]] = None,
@@ -535,6 +552,7 @@ class _DeploymentState:
         :param pulumi.Input[_builtins.int] container_port: Port the container listens on. Defaults to 8080.
         :param pulumi.Input[_builtins.float] cpu_request: CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.
         :param pulumi.Input[_builtins.str] custom_domain: Host name in your own domain to serve the deployment at, such as `app.example.com`.
+        :param pulumi.Input[_builtins.str] custom_domain_target: IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs `custom_domain`.
         :param pulumi.Input[_builtins.str] custom_values_yaml: Values for the Helm chart, as a YAML mapping.
         :param pulumi.Input[_builtins.str] deployment_type: `docker` runs the container image `docker_image`; `helm` installs the Helm chart `helm_chart_name` from `helm_repo_url`. Defaults to `docker`.
         :param pulumi.Input[_builtins.str] docker_image: Container image to run, such as `nginx:1.27` or `ghcr.io/org/app@sha256:...`. Required when `deployment_type` is `docker`.
@@ -576,6 +594,8 @@ class _DeploymentState:
             pulumi.set(__self__, "cpu_request", cpu_request)
         if custom_domain is not None:
             pulumi.set(__self__, "custom_domain", custom_domain)
+        if custom_domain_target is not None:
+            pulumi.set(__self__, "custom_domain_target", custom_domain_target)
         if custom_values_yaml is not None:
             pulumi.set(__self__, "custom_values_yaml", custom_values_yaml)
         if deployment_type is not None:
@@ -720,6 +740,18 @@ class _DeploymentState:
     @custom_domain.setter
     def custom_domain(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "custom_domain", value)
+
+    @_builtins.property
+    @pulumi.getter(name="customDomainTarget")
+    def custom_domain_target(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs `custom_domain`.
+        """
+        return pulumi.get(self, "custom_domain_target")
+
+    @custom_domain_target.setter
+    def custom_domain_target(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "custom_domain_target", value)
 
     @_builtins.property
     @pulumi.getter(name="customValuesYaml")
@@ -1024,6 +1056,7 @@ class Deployment(pulumi.CustomResource):
                  container_port: pulumi.Input[Optional[_builtins.int]] = None,
                  cpu_request: pulumi.Input[Optional[_builtins.float]] = None,
                  custom_domain: pulumi.Input[Optional[_builtins.str]] = None,
+                 custom_domain_target: pulumi.Input[Optional[_builtins.str]] = None,
                  custom_values_yaml: pulumi.Input[Optional[_builtins.str]] = None,
                  deployment_type: pulumi.Input[Optional[_builtins.str]] = None,
                  docker_image: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1112,6 +1145,7 @@ class Deployment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] container_port: Port the container listens on. Defaults to 8080.
         :param pulumi.Input[_builtins.float] cpu_request: CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.
         :param pulumi.Input[_builtins.str] custom_domain: Host name in your own domain to serve the deployment at, such as `app.example.com`.
+        :param pulumi.Input[_builtins.str] custom_domain_target: IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs `custom_domain`.
         :param pulumi.Input[_builtins.str] custom_values_yaml: Values for the Helm chart, as a YAML mapping.
         :param pulumi.Input[_builtins.str] deployment_type: `docker` runs the container image `docker_image`; `helm` installs the Helm chart `helm_chart_name` from `helm_repo_url`. Defaults to `docker`.
         :param pulumi.Input[_builtins.str] docker_image: Container image to run, such as `nginx:1.27` or `ghcr.io/org/app@sha256:...`. Required when `deployment_type` is `docker`.
@@ -1219,6 +1253,7 @@ class Deployment(pulumi.CustomResource):
                  container_port: pulumi.Input[Optional[_builtins.int]] = None,
                  cpu_request: pulumi.Input[Optional[_builtins.float]] = None,
                  custom_domain: pulumi.Input[Optional[_builtins.str]] = None,
+                 custom_domain_target: pulumi.Input[Optional[_builtins.str]] = None,
                  custom_values_yaml: pulumi.Input[Optional[_builtins.str]] = None,
                  deployment_type: pulumi.Input[Optional[_builtins.str]] = None,
                  docker_image: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1259,6 +1294,7 @@ class Deployment(pulumi.CustomResource):
             __props__.__dict__["container_port"] = container_port
             __props__.__dict__["cpu_request"] = cpu_request
             __props__.__dict__["custom_domain"] = custom_domain
+            __props__.__dict__["custom_domain_target"] = custom_domain_target
             __props__.__dict__["custom_values_yaml"] = custom_values_yaml
             __props__.__dict__["deployment_type"] = deployment_type
             __props__.__dict__["docker_image"] = docker_image
@@ -1303,6 +1339,7 @@ class Deployment(pulumi.CustomResource):
             container_port: pulumi.Input[Optional[_builtins.int]] = None,
             cpu_request: pulumi.Input[Optional[_builtins.float]] = None,
             custom_domain: pulumi.Input[Optional[_builtins.str]] = None,
+            custom_domain_target: pulumi.Input[Optional[_builtins.str]] = None,
             custom_values_yaml: pulumi.Input[Optional[_builtins.str]] = None,
             deployment_type: pulumi.Input[Optional[_builtins.str]] = None,
             docker_image: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1342,6 +1379,7 @@ class Deployment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] container_port: Port the container listens on. Defaults to 8080.
         :param pulumi.Input[_builtins.float] cpu_request: CPU reserved for each instance, in vCPUs, with at most 4 decimals. Defaults to 0.5.
         :param pulumi.Input[_builtins.str] custom_domain: Host name in your own domain to serve the deployment at, such as `app.example.com`.
+        :param pulumi.Input[_builtins.str] custom_domain_target: IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs `custom_domain`.
         :param pulumi.Input[_builtins.str] custom_values_yaml: Values for the Helm chart, as a YAML mapping.
         :param pulumi.Input[_builtins.str] deployment_type: `docker` runs the container image `docker_image`; `helm` installs the Helm chart `helm_chart_name` from `helm_repo_url`. Defaults to `docker`.
         :param pulumi.Input[_builtins.str] docker_image: Container image to run, such as `nginx:1.27` or `ghcr.io/org/app@sha256:...`. Required when `deployment_type` is `docker`.
@@ -1379,6 +1417,7 @@ class Deployment(pulumi.CustomResource):
         __props__.__dict__["container_port"] = container_port
         __props__.__dict__["cpu_request"] = cpu_request
         __props__.__dict__["custom_domain"] = custom_domain
+        __props__.__dict__["custom_domain_target"] = custom_domain_target
         __props__.__dict__["custom_values_yaml"] = custom_values_yaml
         __props__.__dict__["deployment_type"] = deployment_type
         __props__.__dict__["docker_image"] = docker_image
@@ -1416,6 +1455,7 @@ class Deployment(pulumi.CustomResource):
             container_port: pulumi.Input[Optional[_builtins.int]] = None,
             cpu_request: pulumi.Input[Optional[_builtins.float]] = None,
             custom_domain: pulumi.Input[Optional[_builtins.str]] = None,
+            custom_domain_target: pulumi.Input[Optional[_builtins.str]] = None,
             custom_values_yaml: pulumi.Input[Optional[_builtins.str]] = None,
             deployment_type: pulumi.Input[Optional[_builtins.str]] = None,
             docker_image: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1449,6 +1489,7 @@ class Deployment(pulumi.CustomResource):
         __props__["containerPort"] = container_port
         __props__["cpuRequest"] = cpu_request
         __props__["customDomain"] = custom_domain
+        __props__["customDomainTarget"] = custom_domain_target
         __props__["customValuesYaml"] = custom_values_yaml
         __props__["deploymentType"] = deployment_type
         __props__["dockerImage"] = docker_image
@@ -1538,6 +1579,14 @@ class Deployment(pulumi.CustomResource):
         Host name in your own domain to serve the deployment at, such as `app.example.com`.
         """
         return pulumi.get(self, "custom_domain")
+
+    @_builtins.property
+    @pulumi.getter(name="customDomainTarget")
+    def custom_domain_target(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs `custom_domain`.
+        """
+        return pulumi.get(self, "custom_domain_target")
 
     @_builtins.property
     @pulumi.getter(name="customValuesYaml")

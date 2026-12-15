@@ -141,6 +141,12 @@ namespace MengiCloud.Pulumi.Mengi
         public Output<string?> CustomDomain { get; private set; } = null!;
 
         /// <summary>
+        /// IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs `CustomDomain`.
+        /// </summary>
+        [Output("customDomainTarget")]
+        public Output<string?> CustomDomainTarget { get; private set; } = null!;
+
+        /// <summary>
         /// Values for the Helm chart, as a YAML mapping.
         /// </summary>
         [Output("customValuesYaml")]
@@ -398,6 +404,12 @@ namespace MengiCloud.Pulumi.Mengi
         public Input<string>? CustomDomain { get; set; }
 
         /// <summary>
+        /// IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs `CustomDomain`.
+        /// </summary>
+        [Input("customDomainTarget")]
+        public Input<string>? CustomDomainTarget { get; set; }
+
+        /// <summary>
         /// Values for the Helm chart, as a YAML mapping.
         /// </summary>
         [Input("customValuesYaml")]
@@ -608,6 +620,12 @@ namespace MengiCloud.Pulumi.Mengi
         /// </summary>
         [Input("customDomain")]
         public Input<string>? CustomDomain { get; set; }
+
+        /// <summary>
+        /// IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs `CustomDomain`.
+        /// </summary>
+        [Input("customDomainTarget")]
+        public Input<string>? CustomDomainTarget { get; set; }
 
         /// <summary>
         /// Values for the Helm chart, as a YAML mapping.
