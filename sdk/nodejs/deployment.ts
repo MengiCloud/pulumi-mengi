@@ -137,6 +137,10 @@ export class Deployment extends pulumi.CustomResource {
      */
     declare public readonly customDomain: pulumi.Output<string | undefined>;
     /**
+     * IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs `customDomain`.
+     */
+    declare public readonly customDomainTarget: pulumi.Output<string | undefined>;
+    /**
      * Values for the Helm chart, as a YAML mapping.
      */
     declare public readonly customValuesYaml: pulumi.Output<string | undefined>;
@@ -254,6 +258,7 @@ export class Deployment extends pulumi.CustomResource {
             resourceInputs["containerPort"] = state?.containerPort;
             resourceInputs["cpuRequest"] = state?.cpuRequest;
             resourceInputs["customDomain"] = state?.customDomain;
+            resourceInputs["customDomainTarget"] = state?.customDomainTarget;
             resourceInputs["customValuesYaml"] = state?.customValuesYaml;
             resourceInputs["deploymentType"] = state?.deploymentType;
             resourceInputs["dockerImage"] = state?.dockerImage;
@@ -294,6 +299,7 @@ export class Deployment extends pulumi.CustomResource {
             resourceInputs["containerPort"] = args?.containerPort;
             resourceInputs["cpuRequest"] = args?.cpuRequest;
             resourceInputs["customDomain"] = args?.customDomain;
+            resourceInputs["customDomainTarget"] = args?.customDomainTarget;
             resourceInputs["customValuesYaml"] = args?.customValuesYaml;
             resourceInputs["deploymentType"] = args?.deploymentType;
             resourceInputs["dockerImage"] = args?.dockerImage;
@@ -360,6 +366,10 @@ export interface DeploymentState {
      * Host name in your own domain to serve the deployment at, such as `app.example.com`.
      */
     customDomain?: pulumi.Input<string | undefined>;
+    /**
+     * IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs `customDomain`.
+     */
+    customDomainTarget?: pulumi.Input<string | undefined>;
     /**
      * Values for the Helm chart, as a YAML mapping.
      */
@@ -494,6 +504,10 @@ export interface DeploymentArgs {
      * Host name in your own domain to serve the deployment at, such as `app.example.com`.
      */
     customDomain?: pulumi.Input<string | undefined>;
+    /**
+     * IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs `customDomain`.
+     */
+    customDomainTarget?: pulumi.Input<string | undefined>;
     /**
      * Values for the Helm chart, as a YAML mapping.
      */

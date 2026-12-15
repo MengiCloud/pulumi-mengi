@@ -1358,6 +1358,10 @@
                     "type": "string",
                     "description": "Host name in your own domain to serve the deployment at, such as `app.example.com`.\n"
                 },
+                "customDomainTarget": {
+                    "type": "string",
+                    "description": "IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs \u003cspan pulumi-lang-nodejs=\"`customDomain`\" pulumi-lang-dotnet=\"`CustomDomain`\" pulumi-lang-go=\"`customDomain`\" pulumi-lang-python=\"`custom_domain`\" pulumi-lang-yaml=\"`customDomain`\" pulumi-lang-java=\"`customDomain`\" pulumi-lang-hcl=\"`custom_domain`\"\u003e`customDomain`\u003c/span\u003e.\n"
+                },
                 "customValuesYaml": {
                     "type": "string",
                     "description": "Values for the Helm chart, as a YAML mapping.\n"
@@ -1516,6 +1520,10 @@
                     "type": "string",
                     "description": "Host name in your own domain to serve the deployment at, such as `app.example.com`.\n"
                 },
+                "customDomainTarget": {
+                    "type": "string",
+                    "description": "IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs \u003cspan pulumi-lang-nodejs=\"`customDomain`\" pulumi-lang-dotnet=\"`CustomDomain`\" pulumi-lang-go=\"`customDomain`\" pulumi-lang-python=\"`custom_domain`\" pulumi-lang-yaml=\"`customDomain`\" pulumi-lang-java=\"`customDomain`\" pulumi-lang-hcl=\"`custom_domain`\"\u003e`customDomain`\u003c/span\u003e.\n"
+                },
                 "customValuesYaml": {
                     "type": "string",
                     "description": "Values for the Helm chart, as a YAML mapping.\n"
@@ -1654,6 +1662,10 @@
                     "customDomain": {
                         "type": "string",
                         "description": "Host name in your own domain to serve the deployment at, such as `app.example.com`.\n"
+                    },
+                    "customDomainTarget": {
+                        "type": "string",
+                        "description": "IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs \u003cspan pulumi-lang-nodejs=\"`customDomain`\" pulumi-lang-dotnet=\"`CustomDomain`\" pulumi-lang-go=\"`customDomain`\" pulumi-lang-python=\"`custom_domain`\" pulumi-lang-yaml=\"`customDomain`\" pulumi-lang-java=\"`customDomain`\" pulumi-lang-hcl=\"`custom_domain`\"\u003e`customDomain`\u003c/span\u003e.\n"
                     },
                     "customValuesYaml": {
                         "type": "string",
@@ -2157,6 +2169,10 @@
                         "description": "Host name in your own domain to serve the deployment at, such as `app.example.com`.\n",
                         "type": "string"
                     },
+                    "customDomainTarget": {
+                        "description": "IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs \u003cspan pulumi-lang-nodejs=\"`customDomain`\" pulumi-lang-dotnet=\"`CustomDomain`\" pulumi-lang-go=\"`customDomain`\" pulumi-lang-python=\"`custom_domain`\" pulumi-lang-yaml=\"`customDomain`\" pulumi-lang-java=\"`customDomain`\" pulumi-lang-hcl=\"`custom_domain`\"\u003e`customDomain`\u003c/span\u003e.\n",
+                        "type": "string"
+                    },
                     "customValuesYaml": {
                         "description": "Values for the Helm chart, as a YAML mapping.\n",
                         "type": "string"
@@ -2269,6 +2285,7 @@
                     "containerPort",
                     "cpuRequest",
                     "customDomain",
+                    "customDomainTarget",
                     "customValuesYaml",
                     "deploymentType",
                     "dockerImage",

@@ -112,6 +112,8 @@ type Deployment struct {
 	CpuRequest pulumi.Float64Output `pulumi:"cpuRequest"`
 	// Host name in your own domain to serve the deployment at, such as `app.example.com`.
 	CustomDomain pulumi.StringPtrOutput `pulumi:"customDomain"`
+	// IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs `customDomain`.
+	CustomDomainTarget pulumi.StringPtrOutput `pulumi:"customDomainTarget"`
 	// Values for the Helm chart, as a YAML mapping.
 	CustomValuesYaml pulumi.StringPtrOutput `pulumi:"customValuesYaml"`
 	// `docker` runs the container image `dockerImage`; `helm` installs the Helm chart `helmChartName` from `helmRepoUrl`. Defaults to `docker`.
@@ -214,6 +216,8 @@ type deploymentState struct {
 	CpuRequest *float64 `pulumi:"cpuRequest"`
 	// Host name in your own domain to serve the deployment at, such as `app.example.com`.
 	CustomDomain *string `pulumi:"customDomain"`
+	// IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs `customDomain`.
+	CustomDomainTarget *string `pulumi:"customDomainTarget"`
 	// Values for the Helm chart, as a YAML mapping.
 	CustomValuesYaml *string `pulumi:"customValuesYaml"`
 	// `docker` runs the container image `dockerImage`; `helm` installs the Helm chart `helmChartName` from `helmRepoUrl`. Defaults to `docker`.
@@ -281,6 +285,8 @@ type DeploymentState struct {
 	CpuRequest pulumi.Float64PtrInput
 	// Host name in your own domain to serve the deployment at, such as `app.example.com`.
 	CustomDomain pulumi.StringPtrInput
+	// IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs `customDomain`.
+	CustomDomainTarget pulumi.StringPtrInput
 	// Values for the Helm chart, as a YAML mapping.
 	CustomValuesYaml pulumi.StringPtrInput
 	// `docker` runs the container image `dockerImage`; `helm` installs the Helm chart `helmChartName` from `helmRepoUrl`. Defaults to `docker`.
@@ -358,6 +364,8 @@ type deploymentArgs struct {
 	CpuRequest *float64 `pulumi:"cpuRequest"`
 	// Host name in your own domain to serve the deployment at, such as `app.example.com`.
 	CustomDomain *string `pulumi:"customDomain"`
+	// IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs `customDomain`.
+	CustomDomainTarget *string `pulumi:"customDomainTarget"`
 	// Values for the Helm chart, as a YAML mapping.
 	CustomValuesYaml *string `pulumi:"customValuesYaml"`
 	// `docker` runs the container image `dockerImage`; `helm` installs the Helm chart `helmChartName` from `helmRepoUrl`. Defaults to `docker`.
@@ -420,6 +428,8 @@ type DeploymentArgs struct {
 	CpuRequest pulumi.Float64PtrInput
 	// Host name in your own domain to serve the deployment at, such as `app.example.com`.
 	CustomDomain pulumi.StringPtrInput
+	// IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs `customDomain`.
+	CustomDomainTarget pulumi.StringPtrInput
 	// Values for the Helm chart, as a YAML mapping.
 	CustomValuesYaml pulumi.StringPtrInput
 	// `docker` runs the container image `dockerImage`; `helm` installs the Helm chart `helmChartName` from `helmRepoUrl`. Defaults to `docker`.
@@ -589,6 +599,11 @@ func (o DeploymentOutput) CpuRequest() pulumi.Float64Output {
 // Host name in your own domain to serve the deployment at, such as `app.example.com`.
 func (o DeploymentOutput) CustomDomain() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Deployment) pulumi.StringPtrOutput { return v.CustomDomain }).(pulumi.StringPtrOutput)
+}
+
+// IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs `customDomain`.
+func (o DeploymentOutput) CustomDomainTarget() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Deployment) pulumi.StringPtrOutput { return v.CustomDomainTarget }).(pulumi.StringPtrOutput)
 }
 
 // Values for the Helm chart, as a YAML mapping.

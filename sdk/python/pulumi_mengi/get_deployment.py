@@ -27,7 +27,7 @@ class GetDeploymentResult:
     """
     A collection of values returned by getDeployment.
     """
-    def __init__(__self__, additional_ports=None, args=None, backups=None, cluster_id=None, command=None, container_port=None, cpu_request=None, custom_domain=None, custom_values_yaml=None, deployment_type=None, docker_image=None, endpoint_url=None, environment_variables=None, failover_health_route=None, health_checks=None, helm_chart_name=None, helm_chart_version=None, helm_ingress_values=None, helm_repo_url=None, https_redirect=None, id=None, image_allow_tags=None, image_ignore_tags=None, image_update_constraint=None, image_update_strategy=None, memory_request_mb=None, name=None, organization_id=None, replicas=None, run_as_uid=None, status=None, storage_size_gb=None, volumes=None):
+    def __init__(__self__, additional_ports=None, args=None, backups=None, cluster_id=None, command=None, container_port=None, cpu_request=None, custom_domain=None, custom_domain_target=None, custom_values_yaml=None, deployment_type=None, docker_image=None, endpoint_url=None, environment_variables=None, failover_health_route=None, health_checks=None, helm_chart_name=None, helm_chart_version=None, helm_ingress_values=None, helm_repo_url=None, https_redirect=None, id=None, image_allow_tags=None, image_ignore_tags=None, image_update_constraint=None, image_update_strategy=None, memory_request_mb=None, name=None, organization_id=None, replicas=None, run_as_uid=None, status=None, storage_size_gb=None, volumes=None):
         if additional_ports and not isinstance(additional_ports, list):
             raise TypeError("Expected argument 'additional_ports' to be a list")
         pulumi.set(__self__, "additional_ports", additional_ports)
@@ -52,6 +52,9 @@ class GetDeploymentResult:
         if custom_domain and not isinstance(custom_domain, str):
             raise TypeError("Expected argument 'custom_domain' to be a str")
         pulumi.set(__self__, "custom_domain", custom_domain)
+        if custom_domain_target and not isinstance(custom_domain_target, str):
+            raise TypeError("Expected argument 'custom_domain_target' to be a str")
+        pulumi.set(__self__, "custom_domain_target", custom_domain_target)
         if custom_values_yaml and not isinstance(custom_values_yaml, str):
             raise TypeError("Expected argument 'custom_values_yaml' to be a str")
         pulumi.set(__self__, "custom_values_yaml", custom_values_yaml)
@@ -191,6 +194,14 @@ class GetDeploymentResult:
         Host name in your own domain to serve the deployment at, such as `app.example.com`.
         """
         return pulumi.get(self, "custom_domain")
+
+    @_builtins.property
+    @pulumi.getter(name="customDomainTarget")
+    def custom_domain_target(self) -> _builtins.str:
+        """
+        IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs `custom_domain`.
+        """
+        return pulumi.get(self, "custom_domain_target")
 
     @_builtins.property
     @pulumi.getter(name="customValuesYaml")
@@ -407,6 +418,7 @@ class AwaitableGetDeploymentResult(GetDeploymentResult):
             container_port=self.container_port,
             cpu_request=self.cpu_request,
             custom_domain=self.custom_domain,
+            custom_domain_target=self.custom_domain_target,
             custom_values_yaml=self.custom_values_yaml,
             deployment_type=self.deployment_type,
             docker_image=self.docker_image,
@@ -466,6 +478,7 @@ def get_deployment(id: Optional[_builtins.str] = None,
         container_port=pulumi.get(__ret__, 'container_port'),
         cpu_request=pulumi.get(__ret__, 'cpu_request'),
         custom_domain=pulumi.get(__ret__, 'custom_domain'),
+        custom_domain_target=pulumi.get(__ret__, 'custom_domain_target'),
         custom_values_yaml=pulumi.get(__ret__, 'custom_values_yaml'),
         deployment_type=pulumi.get(__ret__, 'deployment_type'),
         docker_image=pulumi.get(__ret__, 'docker_image'),
@@ -522,6 +535,7 @@ def get_deployment_output(id: pulumi.Input[Optional[_builtins.str]] = None,
         container_port=pulumi.get(__response__, 'container_port'),
         cpu_request=pulumi.get(__response__, 'cpu_request'),
         custom_domain=pulumi.get(__response__, 'custom_domain'),
+        custom_domain_target=pulumi.get(__response__, 'custom_domain_target'),
         custom_values_yaml=pulumi.get(__response__, 'custom_values_yaml'),
         deployment_type=pulumi.get(__response__, 'deployment_type'),
         docker_image=pulumi.get(__response__, 'docker_image'),

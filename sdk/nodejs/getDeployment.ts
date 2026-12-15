@@ -75,6 +75,10 @@ export interface GetDeploymentResult {
      */
     readonly customDomain: string;
     /**
+     * IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs `customDomain`.
+     */
+    readonly customDomainTarget: string;
+    /**
      * Values for the Helm chart, as a YAML mapping.
      */
     readonly customValuesYaml: string;

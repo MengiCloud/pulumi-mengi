@@ -34,7 +34,7 @@ func TestLookupResultsTypeWhatMayBeMissingOptional(t *testing.T) {
 	}{
 		{[]string{"functions", fn, "outputs"}, []string{
 			// Top-level scalars keep the bridge's typing.
-			"clusterId", "containerPort", "cpuRequest", "customDomain", "customValuesYaml", "deploymentType",
+			"clusterId", "containerPort", "cpuRequest", "customDomain", "customDomainTarget", "customValuesYaml", "deploymentType",
 			"dockerImage", "endpointUrl", "failoverHealthRoute", "helmChartName", "helmChartVersion",
 			"helmIngressValues", "helmRepoUrl", "httpsRedirect", "id", "imageAllowTags", "imageIgnoreTags",
 			"imageUpdateConstraint", "imageUpdateStrategy", "memoryRequestMb", "name", "organizationId",

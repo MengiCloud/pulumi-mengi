@@ -163,6 +163,10 @@ namespace MengiCloud.Pulumi.Mengi
         /// </summary>
         public readonly string CustomDomain;
         /// <summary>
+        /// IP address the custom domain's DNS record points at, when that is not the cluster's ingress address: a public address a firewall forwards to a cluster on a private network, for example. Only a public address gets DNS failover and its health check. Needs `CustomDomain`.
+        /// </summary>
+        public readonly string CustomDomainTarget;
+        /// <summary>
         /// Values for the Helm chart, as a YAML mapping.
         /// </summary>
         public readonly string CustomValuesYaml;
@@ -281,6 +285,8 @@ namespace MengiCloud.Pulumi.Mengi
 
             string customDomain,
 
+            string customDomainTarget,
+
             string customValuesYaml,
 
             string deploymentType,
@@ -339,6 +345,7 @@ namespace MengiCloud.Pulumi.Mengi
             ContainerPort = containerPort;
             CpuRequest = cpuRequest;
             CustomDomain = customDomain;
+            CustomDomainTarget = customDomainTarget;
             CustomValuesYaml = customValuesYaml;
             DeploymentType = deploymentType;
             DockerImage = dockerImage;
