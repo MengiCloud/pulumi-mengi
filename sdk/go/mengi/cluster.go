@@ -70,7 +70,7 @@ import (
 type Cluster struct {
 	pulumi.CustomResourceState
 
-	// Whether the number of worker nodes follows the load. Defaults to false.
+	// Whether the number of worker nodes follows the load. Unset at create, the platform's default applies.
 	AutoscalingEnabled pulumi.BoolOutput `pulumi:"autoscalingEnabled"`
 	// ID of a validated cloud credential of `cloudProvider`: the cluster then runs in your own cloud account. Unset, it runs in Mengi Cloud's. Changing it replaces the cluster.
 	CloudCredentialId pulumi.StringPtrOutput `pulumi:"cloudCredentialId"`
@@ -162,7 +162,7 @@ func GetCluster(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Cluster resources.
 type clusterState struct {
-	// Whether the number of worker nodes follows the load. Defaults to false.
+	// Whether the number of worker nodes follows the load. Unset at create, the platform's default applies.
 	AutoscalingEnabled *bool `pulumi:"autoscalingEnabled"`
 	// ID of a validated cloud credential of `cloudProvider`: the cluster then runs in your own cloud account. Unset, it runs in Mengi Cloud's. Changing it replaces the cluster.
 	CloudCredentialId *string `pulumi:"cloudCredentialId"`
@@ -211,7 +211,7 @@ type clusterState struct {
 }
 
 type ClusterState struct {
-	// Whether the number of worker nodes follows the load. Defaults to false.
+	// Whether the number of worker nodes follows the load. Unset at create, the platform's default applies.
 	AutoscalingEnabled pulumi.BoolPtrInput
 	// ID of a validated cloud credential of `cloudProvider`: the cluster then runs in your own cloud account. Unset, it runs in Mengi Cloud's. Changing it replaces the cluster.
 	CloudCredentialId pulumi.StringPtrInput
@@ -270,7 +270,7 @@ func ClusterExists(ctx *pulumi.Context,
 }
 
 type clusterArgs struct {
-	// Whether the number of worker nodes follows the load. Defaults to false.
+	// Whether the number of worker nodes follows the load. Unset at create, the platform's default applies.
 	AutoscalingEnabled *bool `pulumi:"autoscalingEnabled"`
 	// ID of a validated cloud credential of `cloudProvider`: the cluster then runs in your own cloud account. Unset, it runs in Mengi Cloud's. Changing it replaces the cluster.
 	CloudCredentialId *string `pulumi:"cloudCredentialId"`
@@ -310,7 +310,7 @@ type clusterArgs struct {
 
 // The set of arguments for constructing a Cluster resource.
 type ClusterArgs struct {
-	// Whether the number of worker nodes follows the load. Defaults to false.
+	// Whether the number of worker nodes follows the load. Unset at create, the platform's default applies.
 	AutoscalingEnabled pulumi.BoolPtrInput
 	// ID of a validated cloud credential of `cloudProvider`: the cluster then runs in your own cloud account. Unset, it runs in Mengi Cloud's. Changing it replaces the cluster.
 	CloudCredentialId pulumi.StringPtrInput
@@ -435,7 +435,7 @@ func (o ClusterOutput) ToClusterOutputWithContext(ctx context.Context) ClusterOu
 	return o
 }
 
-// Whether the number of worker nodes follows the load. Defaults to false.
+// Whether the number of worker nodes follows the load. Unset at create, the platform's default applies.
 func (o ClusterOutput) AutoscalingEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.BoolOutput { return v.AutoscalingEnabled }).(pulumi.BoolOutput)
 }

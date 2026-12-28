@@ -695,7 +695,7 @@
             "properties": {
                 "autoscalingEnabled": {
                     "type": "boolean",
-                    "description": "Whether the number of worker nodes follows the load. Defaults to false.\n"
+                    "description": "Whether the number of worker nodes follows the load. Unset at create, the platform's default applies.\n"
                 },
                 "cloudCredentialId": {
                     "type": "string",
@@ -812,7 +812,7 @@
             "inputProperties": {
                 "autoscalingEnabled": {
                     "type": "boolean",
-                    "description": "Whether the number of worker nodes follows the load. Defaults to false.\n"
+                    "description": "Whether the number of worker nodes follows the load. Unset at create, the platform's default applies.\n"
                 },
                 "cloudCredentialId": {
                     "type": "string",
@@ -896,7 +896,7 @@
                 "properties": {
                     "autoscalingEnabled": {
                         "type": "boolean",
-                        "description": "Whether the number of worker nodes follows the load. Defaults to false.\n"
+                        "description": "Whether the number of worker nodes follows the load. Unset at create, the platform's default applies.\n"
                     },
                     "cloudCredentialId": {
                         "type": "string",
