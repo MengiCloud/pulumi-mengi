@@ -85,7 +85,7 @@ export class Cluster extends pulumi.CustomResource {
     }
 
     /**
-     * Whether the number of worker nodes follows the load. Defaults to false.
+     * Whether the number of worker nodes follows the load. Unset at create, the platform's default applies.
      */
     declare public readonly autoscalingEnabled: pulumi.Output<boolean>;
     /**
@@ -260,7 +260,7 @@ export class Cluster extends pulumi.CustomResource {
  */
 export interface ClusterState {
     /**
-     * Whether the number of worker nodes follows the load. Defaults to false.
+     * Whether the number of worker nodes follows the load. Unset at create, the platform's default applies.
      */
     autoscalingEnabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -358,7 +358,7 @@ export interface ClusterState {
  */
 export interface ClusterArgs {
     /**
-     * Whether the number of worker nodes follows the load. Defaults to false.
+     * Whether the number of worker nodes follows the load. Unset at create, the platform's default applies.
      */
     autoscalingEnabled?: pulumi.Input<boolean | undefined>;
     /**

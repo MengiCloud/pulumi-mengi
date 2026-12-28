@@ -65,7 +65,7 @@ namespace MengiCloud.Pulumi.Mengi
     public partial class Cluster : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Whether the number of worker nodes follows the load. Defaults to false.
+        /// Whether the number of worker nodes follows the load. Unset at create, the platform's default applies.
         /// </summary>
         [Output("autoscalingEnabled")]
         public Output<bool> AutoscalingEnabled { get; private set; } = null!;
@@ -255,7 +255,7 @@ namespace MengiCloud.Pulumi.Mengi
     public sealed class ClusterArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether the number of worker nodes follows the load. Defaults to false.
+        /// Whether the number of worker nodes follows the load. Unset at create, the platform's default applies.
         /// </summary>
         [Input("autoscalingEnabled")]
         public Input<bool>? AutoscalingEnabled { get; set; }
@@ -377,7 +377,7 @@ namespace MengiCloud.Pulumi.Mengi
     public sealed class ClusterState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether the number of worker nodes follows the load. Defaults to false.
+        /// Whether the number of worker nodes follows the load. Unset at create, the platform's default applies.
         /// </summary>
         [Input("autoscalingEnabled")]
         public Input<bool>? AutoscalingEnabled { get; set; }
