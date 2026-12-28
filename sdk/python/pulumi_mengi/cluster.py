@@ -45,7 +45,7 @@ class ClusterArgs:
         :param pulumi.Input[_builtins.str] cloud_provider: Cloud provider the cluster runs at: `aws`, `azure`, `gcp`, `hetzner`, `scaleway`, `digitalocean` or `thalassa`. Changing it replaces the cluster.
         :param pulumi.Input[_builtins.str] name: Name of the cluster, unique in its organization: 3 to 63 lower-case letters, digits and `-`, starting with a letter, ending with a letter or digit, without `--`. Changing it replaces the cluster.
         :param pulumi.Input[_builtins.str] region: Region or zone of the cloud provider the cluster runs in, such as `nbg1` or `europe-west4`. A multi-region cluster's region is the first of its `region_locations`. Changing it replaces the cluster.
-        :param pulumi.Input[_builtins.bool] autoscaling_enabled: Whether the number of worker nodes follows the load. Defaults to false.
+        :param pulumi.Input[_builtins.bool] autoscaling_enabled: Whether the number of worker nodes follows the load. Unset at create, the platform's default applies.
         :param pulumi.Input[_builtins.str] cloud_credential_id: ID of a validated cloud credential of `cloud_provider`: the cluster then runs in your own cloud account. Unset, it runs in Mengi Cloud's. Changing it replaces the cluster.
         :param pulumi.Input[_builtins.str] component_bundle_version: Release channel of the components Mengi Cloud runs in the cluster, such as its ingress and certificates: `stable` or `latest`. Defaults to `stable`.
         :param pulumi.Input[_builtins.str] dns_credential_id: ID of a validated DNS credential whose domain the cluster manages DNS records in. Unset, none: removing it detaches the credential.
@@ -135,7 +135,7 @@ class ClusterArgs:
     @pulumi.getter(name="autoscalingEnabled")
     def autoscaling_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the number of worker nodes follows the load. Defaults to false.
+        Whether the number of worker nodes follows the load. Unset at create, the platform's default applies.
         """
         return pulumi.get(self, "autoscaling_enabled")
 
@@ -341,7 +341,7 @@ class _ClusterState:
         """
         Input properties used for looking up and filtering Cluster resources.
 
-        :param pulumi.Input[_builtins.bool] autoscaling_enabled: Whether the number of worker nodes follows the load. Defaults to false.
+        :param pulumi.Input[_builtins.bool] autoscaling_enabled: Whether the number of worker nodes follows the load. Unset at create, the platform's default applies.
         :param pulumi.Input[_builtins.str] cloud_credential_id: ID of a validated cloud credential of `cloud_provider`: the cluster then runs in your own cloud account. Unset, it runs in Mengi Cloud's. Changing it replaces the cluster.
         :param pulumi.Input[_builtins.str] cloud_provider: Cloud provider the cluster runs at: `aws`, `azure`, `gcp`, `hetzner`, `scaleway`, `digitalocean` or `thalassa`. Changing it replaces the cluster.
         :param pulumi.Input[_builtins.str] component_bundle_version: Release channel of the components Mengi Cloud runs in the cluster, such as its ingress and certificates: `stable` or `latest`. Defaults to `stable`.
@@ -416,7 +416,7 @@ class _ClusterState:
     @pulumi.getter(name="autoscalingEnabled")
     def autoscaling_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the number of worker nodes follows the load. Defaults to false.
+        Whether the number of worker nodes follows the load. Unset at create, the platform's default applies.
         """
         return pulumi.get(self, "autoscaling_enabled")
 
@@ -753,7 +753,7 @@ class Cluster(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] autoscaling_enabled: Whether the number of worker nodes follows the load. Defaults to false.
+        :param pulumi.Input[_builtins.bool] autoscaling_enabled: Whether the number of worker nodes follows the load. Unset at create, the platform's default applies.
         :param pulumi.Input[_builtins.str] cloud_credential_id: ID of a validated cloud credential of `cloud_provider`: the cluster then runs in your own cloud account. Unset, it runs in Mengi Cloud's. Changing it replaces the cluster.
         :param pulumi.Input[_builtins.str] cloud_provider: Cloud provider the cluster runs at: `aws`, `azure`, `gcp`, `hetzner`, `scaleway`, `digitalocean` or `thalassa`. Changing it replaces the cluster.
         :param pulumi.Input[_builtins.str] component_bundle_version: Release channel of the components Mengi Cloud runs in the cluster, such as its ingress and certificates: `stable` or `latest`. Defaults to `stable`.
@@ -928,7 +928,7 @@ class Cluster(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] autoscaling_enabled: Whether the number of worker nodes follows the load. Defaults to false.
+        :param pulumi.Input[_builtins.bool] autoscaling_enabled: Whether the number of worker nodes follows the load. Unset at create, the platform's default applies.
         :param pulumi.Input[_builtins.str] cloud_credential_id: ID of a validated cloud credential of `cloud_provider`: the cluster then runs in your own cloud account. Unset, it runs in Mengi Cloud's. Changing it replaces the cluster.
         :param pulumi.Input[_builtins.str] cloud_provider: Cloud provider the cluster runs at: `aws`, `azure`, `gcp`, `hetzner`, `scaleway`, `digitalocean` or `thalassa`. Changing it replaces the cluster.
         :param pulumi.Input[_builtins.str] component_bundle_version: Release channel of the components Mengi Cloud runs in the cluster, such as its ingress and certificates: `stable` or `latest`. Defaults to `stable`.
@@ -1037,7 +1037,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="autoscalingEnabled")
     def autoscaling_enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the number of worker nodes follows the load. Defaults to false.
+        Whether the number of worker nodes follows the load. Unset at create, the platform's default applies.
         """
         return pulumi.get(self, "autoscaling_enabled")
 
