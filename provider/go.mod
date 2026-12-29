@@ -3,7 +3,7 @@ module github.com/MengiCloud/pulumi-mengi/provider
 go 1.26.10
 
 require (
-	github.com/MengiCloud/terraform-provider-mengi v0.1.1-0.20261228181031-f87b3a50fb8f
+	github.com/MengiCloud/terraform-provider-mengi v0.1.1-0.20261229142535-343e7e0cc028
 	github.com/pulumi/pulumi-terraform-bridge/v3 v3.144.0
 	gopkg.in/yaml.v3 v3.0.1
 )

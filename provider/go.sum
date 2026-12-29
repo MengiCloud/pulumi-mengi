@@ -46,6 +46,8 @@ github.com/MengiCloud/terraform-provider-mengi v0.1.1-0.20261228163934-b7618316b
 github.com/MengiCloud/terraform-provider-mengi v0.1.1-0.20261228163934-b7618316b3c0/go.mod h1:kv/4P/aei3VC4N1xyemwbaZDX99dAIJJYXQgFb1IGto=
 github.com/MengiCloud/terraform-provider-mengi v0.1.1-0.20261228181031-f87b3a50fb8f h1:XTb94quYDQelUorIvgXX7QlZEXVCUk/lKl/JZT1V0yo=
 github.com/MengiCloud/terraform-provider-mengi v0.1.1-0.20261228181031-f87b3a50fb8f/go.mod h1:kv/4P/aei3VC4N1xyemwbaZDX99dAIJJYXQgFb1IGto=
+github.com/MengiCloud/terraform-provider-mengi v0.1.1-0.20261229142535-343e7e0cc028 h1:wczqnsAbEnvp3psaiTdSBpz7MtVirshxjJFHmVtvdAc=
+github.com/MengiCloud/terraform-provider-mengi v0.1.1-0.20261229142535-343e7e0cc028/go.mod h1:kv/4P/aei3VC4N1xyemwbaZDX99dAIJJYXQgFb1IGto=
 github.com/Microsoft/go-winio v0.6.2 h1:F2VQgta7ecxGYO8k3ZZz3RS8fVIXVxONVUPlNERoyfY=
 github.com/Microsoft/go-winio v0.6.2/go.mod h1:yd8OoFMLzJbo9gZq8j5qaps8bJ9aShtEA8Ipt1oGCvU=
 github.com/ProtonMail/go-crypto v1.5.2 h1:cucYnvqcY7UOXVD//mSyjeaPY0SSN3v5cDkYPxumINk=
