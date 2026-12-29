@@ -2,5 +2,24 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "packageRules": [
+    {
+      "description": "make generate writes these SDKs, so CI rejects an edit",
+      "matchFileNames": [
+        "sdk/dotnet/**",
+        "sdk/go/**",
+        "sdk/nodejs/**",
+        "sdk/python/**"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "make bump-tf-provider pins it and regenerates the SDKs (REGEN.md)",
+      "matchPackageNames": [
+        "github.com/MengiCloud/terraform-provider-mengi"
+      ],
+      "enabled": false
+    }
   ]
 }
