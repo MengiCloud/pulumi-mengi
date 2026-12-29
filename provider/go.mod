@@ -3,7 +3,7 @@ module github.com/MengiCloud/pulumi-mengi/provider
 go 1.26.10
 
 require (
-	github.com/MengiCloud/terraform-provider-mengi v0.1.1-0.20261228181031-f87b3a50fb8f
+	github.com/MengiCloud/terraform-provider-mengi v0.1.1-0.20261229174638-b2ef776bf8a7
 	github.com/pulumi/pulumi-terraform-bridge/v3 v3.144.0
 	gopkg.in/yaml.v3 v3.0.1
 )
@@ -149,7 +149,7 @@ require (
 	github.com/muesli/termenv v0.16.0 // indirect
 	github.com/natefinch/atomic v1.0.1 // indirect
 	github.com/oapi-codegen/nullable v1.2.0 // indirect
-	github.com/oapi-codegen/runtime v1.10.0 // indirect
+	github.com/oapi-codegen/runtime v1.10.1 // indirect
 	github.com/oklog/run v1.2.0 // indirect
 	github.com/olekukonko/cat v0.0.0-20250911104152-50322a0618f6 // indirect
 	github.com/olekukonko/errors v1.1.0 // indirect
